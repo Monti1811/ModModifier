@@ -1,0 +1,39 @@
+local damage = 34
+
+local function AddLeechLife(self,position,modifier)
+
+	local function LeechLife(inst,data)
+		if data and data.target and data.damageresolved then
+			local target = data.target
+			if inst.components.health ~= nil and not (target:HasTag("wall") or target:HasTag("engineering")) then
+				local leech = modifier * damage --data.damageresolved
+	        	inst.components.health:DoDelta(leech, false, "batbat")
+				if inst.components.sanity ~= nil then
+		        	inst.components.sanity:DoDelta(-.25 * leech)
+				end
+	   		end
+	   	end
+	end
+
+	local function GiveLeechLife(inst,owner)
+		local owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
+		inst:ListenForEvent("onhitother", LeechLife, owner)
+	end
+	local function TakeLeechLife(inst,owner)
+		local owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
+		inst:RemoveEventCallback("onhitother", LeechLife, owner)
+	end
+
+	self.inst.mod_modifier_equipfn[position] = GiveLeechLife
+	self.inst.mod_modifier_unequipfn[position] = TakeLeechLife
+
+	local owner = self.inst.components.inventoryitem.owner
+	if self.inst.components.equippable.isequipped == true and owner ~= nil then
+		GiveLeechLife(self.inst,owner)
+	end
+	local value = (math.floor(modifier * damage * 10))/10
+	local value_sanity = -(math.floor(modifier * damage * 2.5))/10
+	self.values_modified[position] = string.format(STRINGS.MOD_MODIFIER.VALUES.LEECH,(modifier >= 0 and "+" or "")..tostring(value), tostring(value_sanity))
+end
+
+return AddLeechLife

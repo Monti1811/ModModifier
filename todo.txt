@@ -1,0 +1,10 @@
+--there may be a bug when loading the game with equipped items with modifiers that use sourcemodifierlist, where the previous modifier is not correctly removed during load of the world.
+ex:
+[00:13:54]: 	K: 	116341 - regenbogenamulet	 V: 	table: 0000000020C4D3E0	
+[00:13:54]: 		K: 	modifiers	 V: 	table: 0000000020C4D980	
+[00:13:54]: 			K: 	mod_modifier_1163411	 V: 	0.2	
+[00:13:54]: 		K: 	onremove	 V: 	function: 00000000110FD070	
+[00:13:54]: 	K: 	118805 - regenbogenamulet(LIMBO)	 V: 	table: 000000006B35D460	
+[00:13:54]: 		K: 	modifiers	 V: 	table: 000000006B35DCD0	
+[00:13:54]: 			K: 	mod_modifier_1188051	 V: 	0.2	
+[00:13:54]: 		K: 	onremove	 V: 	function: 000000000C3377B0	

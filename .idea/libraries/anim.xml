@@ -1,0 +1,16 @@
+<component name="libraryTable">
+  <library name="anim">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/anim/chlorophyte_ore.zip!/" />
+      <root url="jar://$PROJECT_DIR$/anim/schatzkarte.zip!/" />
+      <root url="jar://$PROJECT_DIR$/anim/schatztruhe.zip!/" />
+      <root url="jar://$PROJECT_DIR$/anim/adamantit.zip!/" />
+      <root url="jar://$PROJECT_DIR$/anim/recycled.zip!/" />
+      <root url="jar://$PROJECT_DIR$/anim/luminite_ore.zip!/" />
+      <root url="jar://$PROJECT_DIR$/anim/anvil.zip!/" />
+      <root url="jar://$PROJECT_DIR$/anim/ui_anim_modifier.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

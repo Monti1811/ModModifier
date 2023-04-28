@@ -1,0 +1,202 @@
+local RANGE_MOD = TUNING.MOD_MODIFIER and TUNING.MOD_MODIFIER.RANGE_MOD or 1
+
+return {
+	MODIFIERS = {
+
+		SPEED = {
+
+			UNMOVING = 1 - 0.1 * RANGE_MOD,
+			SLOW = 1 - 0.05 * RANGE_MOD,
+			UNCHANGING = 1,
+			SWIFTLY = 1 + 0.05 * RANGE_MOD,
+			QUICK = 1 + 0.1 * RANGE_MOD,
+			SPEEDY = 1 + 0.15 * RANGE_MOD,
+			LIGHTNING = 1 + 0.2 * RANGE_MOD,
+			BREAKNECK = 1 + 0.3 * RANGE_MOD,
+			IMMEDIATE = 1 + 0.4 * RANGE_MOD,
+		},
+
+		DURABILITY = {
+
+			BRITTLE = 1 - 0.2 * RANGE_MOD,
+			FRAGILE = 1 - 0.1 * RANGE_MOD,
+			UNCHANGING = 1,
+			DURABLE = 1 + 0.1 * RANGE_MOD,
+			ROBUST = 1 + 0.2 * RANGE_MOD,
+			HARDENED = 1 + 0.3 * RANGE_MOD,
+			UNBREAKABLE = 1 + 0.4 * RANGE_MOD,
+			EVERLASTING = 1 + 0.6 * RANGE_MOD,
+			ADAMANTINE = 1 + 1 * RANGE_MOD,
+
+		},
+
+		DAMAGE = {
+
+			PATHETIC = -10 * RANGE_MOD,
+			WEAK = -5 * RANGE_MOD,
+			UNCHANGING = 0,
+			TOUGH = 5 * RANGE_MOD,
+			STRONG = 10 * RANGE_MOD,
+			BLOODY = 20 * RANGE_MOD,
+			BRUTAL = 30 * RANGE_MOD,
+			BARBAROUS = 50 * RANGE_MOD,
+			FEROCIOUS = 75 * RANGE_MOD,
+		},
+
+		ARMOR = {
+
+			BROKEN = 1 + 0.2 * RANGE_MOD,
+			THIN = 1 + 0.1 * RANGE_MOD,
+			UNCHANGING = 1,
+			LAYERED = 1 - 0.1 * RANGE_MOD,
+			THICK = 1 - 0.2 * RANGE_MOD,
+			SHIELDING = 1 - 0.3 * RANGE_MOD,
+			TURTLE = 1 - 0.4 * RANGE_MOD,
+			IRONCLAD = 1 - 0.55 * RANGE_MOD,
+			STEELPLATED = 1 - 0.7 * RANGE_MOD,
+		},
+
+		RANGE = {
+
+			TINY = 1 - 0.2 * RANGE_MOD,
+			SHORT = 1 - 0.1 * RANGE_MOD,
+			UNCHANGING = 1,
+			SIZABLE = 1 + 0.1 * RANGE_MOD,
+			LONG = 1 + 0.2 * RANGE_MOD,
+			GIANT = 1 + 0.3 * RANGE_MOD,
+			ENORMOUS = 1 + 0.4 * RANGE_MOD,
+			COLOSSAL = 1 + 0.6 * RANGE_MOD,
+			GARGANTUAN = 1 + 1 * RANGE_MOD,
+		},
+
+		COLDINSULATION = {
+
+			INEFFECTIVE = -80 * RANGE_MOD,
+			MELTING = -40 * RANGE_MOD,
+			UNCHANGING = 0,
+			COOL = 40 * RANGE_MOD,
+			COLD = 80 * RANGE_MOD,
+			FREEZING = 120 * RANGE_MOD,
+			BLIZZARD = 160 * RANGE_MOD,
+			GLACIAL = 240 * RANGE_MOD,
+			POLAR = 300 * RANGE_MOD,
+		},
+
+		HEATINSULATION = {
+
+			HOLERIDDEN = -80 * RANGE_MOD,
+			SWEATY = -40 * RANGE_MOD,
+			UNCHANGING = 0,
+			COZY = 40 * RANGE_MOD,
+			WARM = 80 * RANGE_MOD,
+			HOT = 120 * RANGE_MOD,
+			FIERY = 160 * RANGE_MOD,
+			INTENSE = 240 * RANGE_MOD,
+			BURNING = 300 * RANGE_MOD,
+		},
+		
+		WATERPROOFER = {
+
+			WET = -0.4 * RANGE_MOD,
+			DAMP = -0.2 * RANGE_MOD,
+			UNCHANGING = 0,
+			DRY = 0.2 * RANGE_MOD,
+			WAXY = 0.4 * RANGE_MOD,
+			WATERPROOF = 0.6 * RANGE_MOD,
+			LOTUS = 0.8 * RANGE_MOD,
+			SEALED = 1 * RANGE_MOD,
+			IMPERMEABLE = 1.2 * RANGE_MOD,
+		},
+
+		GLOWINGRANGE = {
+
+			SINISTER = 1 - 0.2 * RANGE_MOD,
+			DARK = 1 - 0.1 * RANGE_MOD,
+			UNCHANGING = 1,
+			GLOWY = 1 + 0.1 * RANGE_MOD,
+			SHINY = 1 + 0.2 * RANGE_MOD,
+			BRIGHT = 1 + 0.3 * RANGE_MOD,
+			BLINDING = 1 + 0.4 * RANGE_MOD,
+			SHINING = 1 + 0.6 * RANGE_MOD,
+			BLAZING = 1 + 1 * RANGE_MOD,
+		},
+
+		EFFICIENCY = {
+
+			LAZY = 1 - 0.2 * RANGE_MOD,
+			SLOPPY = 1 - 0.1 * RANGE_MOD,
+			UNCHANGING = 1,
+			WORKING = 1 + 0.1 * RANGE_MOD,
+			RELIABLE = 1 + 0.2 * RANGE_MOD,
+			EFFICIENT = 1 + 0.3 * RANGE_MOD,
+			PREMIUM = 1 + 0.4 * RANGE_MOD,
+			PROFITABLE = 1 + 0.6 * RANGE_MOD,
+			VIRTUOUS = 1 + 1 * RANGE_MOD,
+		},
+
+		SPACE = {
+
+			MINUSCULE = -2,
+			SMALL = -1,
+			UNCHANGING = 0,  --0
+			LARGE = 1,
+			COPIOUS = 1,
+			VAST = 2,
+			HUGE = 3,
+			MONUMENTAL = 4,
+			MAMMOTH = 5,
+ 		},
+
+ 		MAGIC = {
+
+			CLUMSY = "Fire",
+			INEXPERIENCED = "Teleport",
+			UNCHANGING = "Unchanging", 
+			APPRENTICE = "Light",
+			EXPERIENCED = "Heal",
+			ADEPT = "Lightning",
+			EXEMPLARY = "HeatCold",
+			MASTERFUL = "Summon",
+			UNSURPASSABLE = "Snare+Tentacle",
+ 		},
+
+ 		LEECH = {
+
+			SPITTING = - 0.15 * RANGE_MOD,
+			SPUTTERING = - 0.05 * RANGE_MOD,
+			UNCHANGING = 0,
+			SIPPING = 0.02 * RANGE_MOD,
+			DRINKING = 0.05 * RANGE_MOD,
+			GULPING = 0.1 * RANGE_MOD,
+			SIPHON = 0.2 * RANGE_MOD,
+			VAMPIRE = 0.35 * RANGE_MOD,
+			DRACULA = 0.5 * RANGE_MOD,
+ 		},
+
+ 		SANITYREGENERATION = {
+
+			INSANE = 		- 8/60 * RANGE_MOD, 
+			CRAZY = 		- 3/60 * RANGE_MOD,
+			UNCHANGING =	0,
+			SOOTHING = 		2/60 * RANGE_MOD,
+			CALMING = 		4/60 * RANGE_MOD,
+			PEACEFUL = 		6/60 * RANGE_MOD,
+			BLISSFUL = 		10/60 * RANGE_MOD,
+			EUPHORIC = 		15/60 * RANGE_MOD,
+			HEAVENLY = 		25/60 * RANGE_MOD,
+ 		},
+
+ 		HUNGERREDUCTION = {
+
+			FAMISHED = 		1 + 0.2 * RANGE_MOD,
+			STARVED = 		1 + 0.1 * RANGE_MOD,		
+			UNCHANGING = 	1,
+			SATED = 		1 - 0.1 * RANGE_MOD,
+			STUFFED = 		math.max(0, 1 - 0.2 * RANGE_MOD),
+			JADED = 		math.max(0, 1 - 0.3 * RANGE_MOD),
+			GORGED = 		math.max(0, 1 - 0.4 * RANGE_MOD),
+			GLUTTED = 		math.max(0, 1 - 0.55 * RANGE_MOD),
+			BURSTING = 		math.max(0, 1 - 0.7 * RANGE_MOD),
+ 		},
+	}
+}
