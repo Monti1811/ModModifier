@@ -2011,6 +2011,7 @@ AddClassPostConstruct("screens/playerhud", function(self)
 				self.controls.anvil_forging = nil
 			end
 			self.controls.anvil_forging = self.controls.top_root:AddChild(AnvilForging(self.owner, container))
+			self.controls.anvil_forging:SetPreviousDropdowns()
 			self.controls.anvil_forging:SetScale(GLOBAL.TUNING.MOD_MODIFIER.ANVIL_WIDGET)
 			self.controls.anvil_forging:SetPosition(0, -450 + Y_AXIS)
 			--Compability with UI Drag Zoom MirrorFlip[Client]

@@ -244,6 +244,21 @@ function DropDown:SetSelection(text)
     end
 end
 
+function DropDown:SetDropDown(text)
+    if text == nil then
+        return
+    end
+    for key, item in ipairs(self.items_data) do
+        if item.text == text then
+            self.items_data[key].isselected = true
+            self:SetSelection(text)
+            if self.onselectfn then
+                self.onselectfn(text)
+            end
+        end
+    end
+end
+
 function DropDown:SetPosition(x, y, z)
     self.fixed_root:SetPosition(x, y, z)
 end

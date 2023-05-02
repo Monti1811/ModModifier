@@ -294,6 +294,7 @@ local AnvilForging = Class(Widget,function(self, owner, anvil)
 
     local function OnSelectedAttribute(text)
         devprint("OnSelectedAttribute", text, string_to_item[text])
+        self.owner.attribute_dropdown = text
         self.curr_att_string = string_to_item[text] or "boneshard"
         self.curr_attribute = ingredients[self.curr_att_string]
         CheckForRandomMod()
@@ -302,6 +303,7 @@ local AnvilForging = Class(Widget,function(self, owner, anvil)
 
     local function OnSelectedSlot(text)
         devprint("OnSelectedSlot", text, ingredients_slot[tonumber(text)])
+        self.owner.slot_dropdown = text
         self.curr_slot_num = text and tonumber(text) or 1
         self.curr_slot = ingredients_slot[self.curr_slot_num]
         CreateIngredient(self, "ing_slot", self.curr_slot, button_positions[2])
@@ -310,6 +312,7 @@ local AnvilForging = Class(Widget,function(self, owner, anvil)
 
     local function OnSelectedBar(text)
         devprint("OnSelectedBar", text, stringbar[text])
+        self.owner.bar_dropdown = text
         self.curr_bar_num = text and stringbar[text] or 0
         self.curr_bar = ingredients_bar[self.curr_bar_num]
         CreateIngredient(self, "ing_bar", self.curr_bar, button_positions[3])
@@ -436,7 +439,7 @@ local function SetExpectedAttribute(self, att, isRandomMod, slot)
     end
     if isRandomMod then
         if att:find("randommodrealistic") then
-            print("randommodrealistic")
+            --devprint("randommodrealistic")
             local attributes = ""
             if item and item.replica.mod_modifier then
                 local possible_attributes = equipment_modifiers[item.replica.mod_modifier._realistic_attributes:value()]
@@ -507,6 +510,12 @@ function AnvilForging:UpdateCurrRecipe()
         self.forge_button:Disable()
         self.modifier_chances:Hide()
     end
+end
+
+function AnvilForging:SetPreviousDropdowns()
+    self.attribute_dropdown:SetDropDown(self.owner.attribute_dropdown)
+    self.slot_dropdown:SetDropDown(self.owner.slot_dropdown)
+    self.bar_dropdown:SetDropDown(self.owner.bar_dropdown)
 end
 
 return AnvilForging
