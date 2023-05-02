@@ -53,13 +53,17 @@ local function AddSpellFire(inst,pos)
     inst.UseUses = UseUses
     inst.mod_modifier_equipfn[pos] = function(inst,owner)
         local function DoRandomizedSpell(inst)
-            local target = FindEntity(inst, 20, nil, {"canlight"}, nil, nil) or owner
-            makefire(inst,target)
             if inst.randomized_spell ~= nil then
                 inst.randomized_spell:Cancel()
                 inst.randomized_spell = nil
             end
-            inst.randomized_spell = inst:DoTaskInTime(math.random(20,80),DoRandomizedSpell)
+            if inst.components.inventoryitem and
+                    inst.components.inventoryitem:IsHeldBy(owner) and
+                    inst.components.equippable:IsEquipped() then
+                local target = FindEntity(inst, 20, nil, {"canlight"}, nil, nil) or owner
+                makefire(inst,target)
+                inst.randomized_spell = inst:DoTaskInTime(math.random(20,80),DoRandomizedSpell)
+            end
         end
         inst.randomized_spell = inst:DoTaskInTime(math.random(20,80),DoRandomizedSpell)
     end
@@ -245,12 +249,17 @@ local function AddSpellTeleport(inst,pos)
     inst.UseUses = UseUses
     inst.mod_modifier_equipfn[pos] = function(inst,owner)
         local function DoRandomizedSpell(inst)
-            teleport_func(inst)
             if inst.randomized_spell ~= nil then
                 inst.randomized_spell:Cancel()
                 inst.randomized_spell = nil
             end
-            inst.randomized_spell = inst:DoTaskInTime(math.random(40,160),DoRandomizedSpell)
+            if inst.components.inventoryitem and
+                    inst.components.inventoryitem:IsHeldBy(owner) and
+                    inst.components.equippable:IsEquipped() then
+
+                teleport_func(inst)
+                inst.randomized_spell = inst:DoTaskInTime(math.random(40,160),DoRandomizedSpell)
+            end
         end
         inst.randomized_spell = inst:DoTaskInTime(math.random(40,160),DoRandomizedSpell)
     end
@@ -517,18 +526,26 @@ local function SpawnTentacle(pt)
         --tent:PushEvent("arrive")
         tent.sg:GoToState("attack_pre")
         tent.persists = false
+        tent.components.lootdropper:SetChanceLootTable(nil)
         tent:DoTaskInTime(60,tent.Remove)
 
     end
 end
 
 local function GetTentaclePoint(pos)
+    local count = 0
     local radius = 8
-    local alpha = 2 * math.pi * math.random()
-    local r = radius * math.sqrt(math.random())
-    local x = r * math.cos(alpha) + pos.x
-    local z = r * math.sin(alpha) + pos.z
-    return Vector3(x,0,z)
+    while count < 8 do
+        local alpha = 2 * math.pi * math.random()
+        local r = radius * math.sqrt(math.random())
+        local x = r * math.cos(alpha) + pos.x
+        local z = r * math.sin(alpha) + pos.z
+        local tent_pos = Vector3(x,0,z)
+        if TheWorld.Map:IsPassableAtPoint(tent_pos:Get()) then
+            return tent_pos
+        end
+        count = count + 1
+    end
 end
 
 local function MultiSpell(inst,target,pos,doer)
@@ -552,7 +569,9 @@ local function MultiSpell(inst,target,pos,doer)
         local positions = {}
         for i = 1,30 do
             local tent_pos = GetTentaclePoint(pos)
-            SpawnTentacle(tent_pos)
+            if tent_pos then
+                SpawnTentacle(tent_pos)
+            end
         end
         inst:UseUses(0.4)
     end
