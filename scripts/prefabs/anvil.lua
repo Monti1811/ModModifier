@@ -83,7 +83,7 @@ local function ReForge(inst, player, slot, attribute, recycled, realistic)
 	inst:DoTaskInTime(0.1, function()
 		if TUNING.MOD_MODIFIER.GIVEITEM == 1 then
 			player.components.inventory:GiveItem(item)
-		else
+		elseif TUNING.MOD_MODIFIER.GIVEITEM == 0 then
 			inst.components.container:DropItemBySlot(1)
 			inst.components.lootdropper:FlingItem(item)
 		end
