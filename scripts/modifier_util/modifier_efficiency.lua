@@ -40,11 +40,11 @@ local function AddEfficiency(self,position,modifier)
 		self.values_modified[position] = string.format(STRINGS.MOD_MODIFIER.VALUES.EFFICIENCY1,tostring(math.floor(modifier * 100)),"")
 	end
 	if self.inst.components.weapon then
-		self.inst.components.weapon.attackwearmultipliers:SetModifier(self.inst, (1/modifier),"mod_modifier_"..self.inst.GUID..position)
+		self.inst.components.weapon.attackwearmultipliers:SetModifier(self.inst, (1/modifier),"mod_modifier_"..self.inst.prefab..position)
 		self.values_modified[position] = string.format(STRINGS.MOD_MODIFIER.VALUES.EFFICIENCY2,tostring(math.floor(modifier * 100)))
 		self.inst.attack_speed_mod = modifier
 		remove_fns.weapon = function(self)
-			self.inst.components.weapon.attackwearmultipliers:RemoveModifier(self.inst,"mod_modifier_"..self.inst.GUID..position)
+			self.inst.components.weapon.attackwearmultipliers:RemoveModifier(self.inst,"mod_modifier_"..self.inst.prefab..position)
 		end
 	end
 	if self.inst.components.tool then
@@ -110,7 +110,7 @@ local function AddEfficiency(self,position,modifier)
 			end
 			self.data.actions = nil
 			if self.inst.components.weapon then
-				self.inst.components.weapon.attackwearmultipliers:RemoveModifier(self.inst,"mod_modifier_"..self.inst.GUID..position)
+				self.inst.components.weapon.attackwearmultipliers:RemoveModifier(self.inst,"mod_modifier_"..self.inst.prefab..position)
 			end
 			if self.inst.components.tool then
 				for action in pairs(tool_actions) do

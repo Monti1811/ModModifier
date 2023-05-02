@@ -16,11 +16,11 @@ local function AddLeechLife(self,position,modifier)
 	end
 
 	local function GiveLeechLife(inst,owner)
-		local owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
+		owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
 		inst:ListenForEvent("onhitother", LeechLife, owner)
 	end
 	local function TakeLeechLife(inst,owner)
-		local owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
+		owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
 		inst:RemoveEventCallback("onhitother", LeechLife, owner)
 	end
 

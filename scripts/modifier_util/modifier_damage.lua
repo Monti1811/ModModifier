@@ -1,14 +1,14 @@
 local function AddDamage(self,position,modifier)
 
 	local function GiveDamage(inst,owner)
-		local owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
+		owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
 		if owner ~= nil and owner.components.combat ~= nil and owner.sg ~= nil and owner.sg.currentstate.name ~= "shield_block_end" then
 			local old_bonus = owner.components.combat.damagebonus or 0
 			owner.components.combat.damagebonus = old_bonus + modifier
 		end
 	end
 	local function TakeDamage(inst,owner)
-		local owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
+		owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
 		if owner ~= nil and owner.components.combat ~= nil then
 			local old_bonus = owner.components.combat.damagebonus or 0
 			owner.components.combat.damagebonus = math.max(old_bonus - modifier,0)

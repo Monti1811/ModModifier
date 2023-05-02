@@ -1,15 +1,15 @@
 local function AddArmor(self,position,modifier)
 
 	local function GiveArmor(inst,owner)
-		local owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
+		owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
 		if owner ~= nil and owner.components.combat ~= nil and owner.sg ~= nil and owner.sg.currentstate.name ~= "shield_block_end" then
-			owner.components.combat.externaldamagetakenmultipliers:SetModifier(self.inst, modifier,"mod_modifier_"..self.inst.GUID..position)
+			owner.components.combat.externaldamagetakenmultipliers:SetModifier(self.inst, modifier,"mod_modifier_"..self.inst.prefab..position)
 		end
 	end
 	local function TakeArmor(inst,owner)
-		local owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
+		owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
 		if owner ~= nil and owner.components.combat ~= nil then
-			owner.components.combat.externaldamagetakenmultipliers:RemoveModifier(self.inst,"mod_modifier_"..self.inst.GUID..position)
+			owner.components.combat.externaldamagetakenmultipliers:RemoveModifier(self.inst,"mod_modifier_"..self.inst.prefab..position)
 		end
 	end
 	self.inst.mod_modifier_equipfn[position] = GiveArmor

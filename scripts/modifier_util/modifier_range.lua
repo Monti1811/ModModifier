@@ -1,7 +1,7 @@
 local function AddRange(self,position,modifier)
 
 	local function GiveRange(inst,owner)
-		local owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
+		owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
 		if owner ~= nil and owner.components.combat ~= nil and owner.sg ~= nil and owner.sg.currentstate.name ~= "shield_block_end" then
 			local old_attackrange = owner.components.combat.attackrange
 			local old_hitrange = owner.components.combat.hitrange
@@ -10,7 +10,7 @@ local function AddRange(self,position,modifier)
 		end
 	end
 	local function TakeRange(inst,owner)
-		local owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
+		owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
 		if owner ~= nil and owner.components.combat ~= nil then
 			local old_attackrange = owner.components.combat.attackrange
 			local old_hitrange = owner.components.combat.hitrange

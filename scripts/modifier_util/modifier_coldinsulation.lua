@@ -1,14 +1,14 @@
 local function AddColdInsulation(self,position,modifier)
 
 	local function GiveColdInsulation(inst,owner)
-		local owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
+		owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
 		if owner ~= nil and owner.components.temperature ~= nil and owner.sg ~= nil and owner.sg.currentstate.name ~= "shield_block_end" then
 			local old_winterinsulation = owner.components.temperature.inherentinsulation
 			owner.components.temperature.inherentinsulation = old_winterinsulation + modifier
 		end
 	end
 	local function TakeColdInsulation(inst,owner)
-		local owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
+		owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
 		if owner ~= nil and owner.components.temperature ~= nil then
 			local old_winterinsulation = owner.components.temperature.inherentinsulation
 			owner.components.temperature.inherentinsulation = old_winterinsulation - modifier

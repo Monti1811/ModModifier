@@ -36,7 +36,7 @@ local function ChangeDurability(self,modifier,remove)
 	end
 	if self.inst.components.perishable then
 		local old_max = self.inst.components.perishable.perishtime
-		local old_current = self.inst.components.perishable.perishremainingtime
+		--local old_current = self.inst.components.perishable.perishremainingtime
 		--devprint("ChangeDurability perishable",self.inst,modifier,self.initial_uses,self.initial_uses*(modifier-1),old_max + self.initial_uses * (modifier-1))
 		if remove then
 			self.inst.components.perishable:SetNewMaxPerishTime(old_max + self.initial_uses * modifier)
