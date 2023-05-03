@@ -1,17 +1,21 @@
 local function AddDamage(self,position,modifier)
 
 	local function GiveDamage(inst,owner)
+		--devprint("GiveDamage", inst, owner, owner.equip_event_casted, GetTimeReal(), position, modifier, owner.components.combat.damagebonus)
 		owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
-		if owner ~= nil and owner.components.combat ~= nil and owner.sg ~= nil and owner.sg.currentstate.name ~= "shield_block_end" then
+		if owner ~= nil and owner.components.combat ~= nil and owner.sg ~= nil and owner.sg.currentstate.name ~= "shield_block_end" and owner.equip_event_casted == nil then
 			local old_bonus = owner.components.combat.damagebonus or 0
 			owner.components.combat.damagebonus = old_bonus + modifier
+			--devprint("adding bonus", old_bonus, modifier,owner.components.combat.damagebonus)
 		end
+
 	end
 	local function TakeDamage(inst,owner)
+		--devprint("TakeDamage", inst, owner, owner.equip_event_casted, GetTimeReal())
 		owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
 		if owner ~= nil and owner.components.combat ~= nil then
 			local old_bonus = owner.components.combat.damagebonus or 0
-			owner.components.combat.damagebonus = math.max(old_bonus - modifier,0)
+			owner.components.combat.damagebonus = old_bonus - modifier
 		end
 	end
 	self.inst.mod_modifier_equipfn[position] = GiveDamage

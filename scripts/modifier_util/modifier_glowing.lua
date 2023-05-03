@@ -160,7 +160,7 @@ local function AddGlowing(self,position,modifier)
 	if TUNING.MOD_MODIFIER.GLOWING == 0 then
 		local function HeatRockLightOn(inst,owner,from_ground)
 			local owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
-			if owner ~= nil and owner.sg ~= nil and owner.sg.currentstate.name ~= "shield_block_end" then
+			if owner ~= nil and owner.sg ~= nil and owner.sg.currentstate.name ~= "shield_block_end" and owner.equip_event_casted == nil then
 				inst._modlight = SpawnPrefab("heatrocklight")
 				inst._modlight.entity:SetParent(owner.entity)
 				inst._modlight.Light:Enable(true)

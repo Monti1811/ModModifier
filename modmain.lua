@@ -54,6 +54,7 @@ local containers = require "containers"
 local unpack = GLOBAL.unpack
 local ImageButton = require "widgets/imagebutton"
 local Image = require "widgets/image"
+local EQUIPSLOTS = GLOBAL.EQUIPSLOTS
 
 ----------------------------------Modifiable Check Function-----------------------------------------------
 
@@ -916,6 +917,57 @@ local function AddModifier(inst)
 end
 
 AddPrefabPostInitAny(AddModifier)
+
+if EQUIPSLOTS.NECK or EQUIPSLOTS.BACK or EQUIPSLOTS.WAIST then
+	local function FixForExtraEquipSlots(inst)
+		inst:DoTaskInTime(0, function()
+			if not GLOBAL.TheWorld.ismastersim then
+				return inst
+			end
+			local function OnEquip()
+				inst.equip_event_casted = true
+				--devprint("onequip or unequip", inst.equip_event_casted)
+			end
+			--Add the listening events in first place so that they called first thing when the equip event is run
+			local function AddListener(t, event, inst, fn)
+				local listeners = t[event]
+				if not listeners then
+					listeners = {}
+					t[event] = listeners
+				end
+
+				local listener_fns = listeners[inst]
+				if not listener_fns then
+					listener_fns = {}
+					listeners[inst] = listener_fns
+				end
+
+				--source.event_listeners[event][self][1]
+
+				table.insert(listener_fns, 1,  fn)
+			end
+			if not inst.event_listeners then
+				inst.event_listeners = {}
+			end
+			AddListener(inst.event_listeners, "equip", inst, OnEquip)
+			AddListener(inst.event_listeners, "unequip", inst, OnEquip)
+			if not inst.event_listening then
+				inst.event_listening = {}
+			end
+			AddListener(inst.event_listening, "equip", inst, OnEquip)
+			AddListener(inst.event_listening, "unequip", inst, OnEquip)
+
+			--Remove the var after the equip fn have been run
+			local function RemoveVar()
+				inst.equip_event_casted = nil
+				--devprint("removing var", inst.equip_event_casted)
+			end
+			inst:ListenForEvent("equip", RemoveVar)
+			inst:ListenForEvent("unequip", RemoveVar)
+		end)
+	end
+	AddPlayerPostInit(FixForExtraEquipSlots)
+end
 
 -----------------------------------------Component changes-----------------------------------------
 
