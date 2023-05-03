@@ -1,7 +1,7 @@
 name = "Modifiers for Equippable Items"
 description = "Inspired by Terraria, here comes the modifiers for your weapons, clothes, amulets and more!\n\nUpdate 4.0 is out!\nComplete revamp of the forging process to make it easier. Check it out by clicking on the anvil!\n\nUpdate 3.0 is out!\nThe biggest update to date! Completely revamped the forging process, now you need to craft the items by standing near the anvil.\n4 new attributes: Magic,Lifeleech,Sanityaura and Hungerreduction. Have fun trying them out!\nYou can now disable specific attributes and disable the ability to have the same attribute twice on an item.\n\nUpdate 2.2 is out!\nAdded language config option and some small improvements.\n\nUpdate 2.1 is out! \nRework of the Efficiency Attribute to make it more valuable. Now especially good for fishing rods,tools and weapons."
 author = "Monti"
-version = "4.0.4 not found"
+version = "4.0.5"
 
 forumthread = ""
 api_version = 10
@@ -171,47 +171,6 @@ Title("Modifiers options",""),
         default = true,
     },
     {
-        name = "HAMMER_PRICE",
-        label = "Hammer Price",
-        hover = "Define if the hammer should be consumed entirely or only lose durability",
-        options = 
-        {
-            {description = "Use 1/16 Hammer", data = 0.0625},
-            {description = "Use 1/8 Hammer", data = 0.125},
-            {description = "Use 1/4 Hammer", data = 0.25},
-            {description = "Use 1/2 Hammer", data = 0.5},
-            {description = "Use 1 Hammer", data = 1}, 
-        },
-        default = 0.25,
-    },
-    {
-        name = "ITEM_QUANTITY_CONFIG",
-        label = "Reforge Price",
-        hover = "How difficult the Reforging should be",
-        options = 
-        {
-        	{description = "Easy", data = 0.3, hover = "50% of normal costs"}, 
-        	{description = "Normal", data = 0.6, hover = "100% of normal costs"},
-        	{description = "Difficult", data = 1, hover = "166% of normal costs"},
-        	{description = "Very Difficult", data = 1.5, hover = " 250% of normal costs"},
-        },
-        default = 0.6,
-    },
-    
-    {
-        name = "ANVIL",
-        label = "Anvil Price",
-        hover = "How difficult the anvil should be to make",
-        options = 
-        {
-        	{description = "Easy", data = 0, hover = "󰀝: 10 Flint/3 Boards/2 Cut Stones"}, 
-        	{description = "Normal", data = 1, hover = "󰀝: 3 Ropes/5 Goldnugget/5 Cut Stones"},
-        	{description = "Difficult", data = 2, hover = "󰀩: 10 Marmor/5 Red Gems/3 Purple Gems",},
-        	{description = "Very Difficult", data = 3, hover = "󰀀Ancient Psendoscience Station: 10 Moonrocks/5 Thulecite/5 Living Logs"},
-        },
-        default = 1,
-    },
-    {
         name = "MODIFIER",
         label = "Range of modifiers",
         hover = "Adjust the range of values that the modifiers can reach.",
@@ -334,6 +293,60 @@ Title("Modifiers options",""),
             {description = "Adamantite", data = 2, hover = "Can use adamantite or better ore to repair 100% of item"},
         },
         default = 2,
+    },
+Title("Anvil Options", ""),
+    {
+        name = "HAMMER_PRICE",
+        label = "Hammer Price",
+        hover = "Define if the hammer should be consumed entirely or only lose durability",
+        options =
+        {
+            {description = "Use 1/16 Hammer", data = 0.0625},
+            {description = "Use 1/8 Hammer", data = 0.125},
+            {description = "Use 1/4 Hammer", data = 0.25},
+            {description = "Use 1/2 Hammer", data = 0.5},
+            {description = "Use 1 Hammer", data = 1},
+        },
+        default = 0.25,
+    },
+    {
+        name = "ITEM_QUANTITY_CONFIG",
+        label = "Reforge Price",
+        hover = "How difficult the Reforging should be",
+        options =
+        {
+            {description = "Easy", data = 0.3, hover = "50% of normal costs"},
+            {description = "Normal", data = 0.6, hover = "100% of normal costs"},
+            {description = "Difficult", data = 1, hover = "166% of normal costs"},
+            {description = "Very Difficult", data = 1.5, hover = " 250% of normal costs"},
+        },
+        default = 0.6,
+    },
+
+    {
+        name = "ANVIL",
+        label = "Anvil Price",
+        hover = "How difficult the anvil should be to make",
+        options =
+        {
+            {description = "Easy", data = 0, hover = "󰀝: 10 Flint/3 Boards/2 Cut Stones"},
+            {description = "Normal", data = 1, hover = "󰀝: 3 Ropes/5 Goldnugget/5 Cut Stones"},
+            {description = "Difficult", data = 2, hover = "󰀩: 10 Marmor/5 Red Gems/3 Purple Gems",},
+            {description = "Very Difficult", data = 3, hover = "󰀀Ancient Psendoscience Station: 10 Moonrocks/5 Thulecite/5 Living Logs"},
+        },
+        default = 1,
+    },
+    {
+        name = "GIVEITEM",
+        label = "Forging Item Spawning",
+        hover = "Choose if the item should be thrown out of the anvil/should be given to you directly/stay in the anvil.",
+        options =
+        {
+            {description = "Thrown", data = 0, hover = "The item will be thrown after forging"},
+            {description = "Given", data = 1, hover = "The item will be given directly to you after forging"},
+            {description = "Stay", data = 2, hover = "The item will stay in the anvil after forging"},
+        },
+        default = 0,
     },
 Title("Ore Options", ""),    
     {
@@ -484,7 +497,7 @@ Title("HUD settings", ""),
     },
     default = 1,
     },
-{
+    {
     name = "ANVIL_WIDGET_POS_Y",
     label = "Position of anvil widget",
     hover = "Adjust the position of the y axis of the anvil widget that opens if you reforge an item.",
@@ -535,18 +548,7 @@ Title("Controller settings", ""),
         },
         default = 70,
     },
-    {
-        name = "GIVEITEM",
-        label = "Forging Item Spawning",
-        hover = "Choose if the item should be thrown out of the anvil/should be given to you directly/stay in the anvil.",
-        options = 
-        {
-            {description = "Thrown", data = 0, hover = "The item will be thrown after forging"}, 
-            {description = "Given", data = 1, hover = "The item will be given directly to you after forging"},
-            {description = "Stay", data = 2, hover = "The item will stay in the anvil after forging"},
-        },
-        default = 0,
-    },
+
 Title("Attribute Settings", ""),
     AttributeBool("Speed",1),
     AttributeBool("Durability",2),

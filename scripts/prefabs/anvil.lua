@@ -137,11 +137,19 @@ local function MakePrototyper(inst)
 end
 
 local function OnGetItem(inst,data)
-	MakePrototyper(inst)
+	local item = data.item
+	if item then
+		for i = 9,7,-1 do
+			if item:HasTag("mod_modified_"..i) then
+				inst:AddTag("recyclable_item")
+				return
+			end
+		end
+	end
 end
 
-local function OnLoseItem(inst,data)
-	inst:RemoveComponent("prototyper")
+local function OnLoseItem(inst)
+	inst:RemoveTag("recyclable_item")
 end
 
 ----------------------------------
@@ -252,8 +260,8 @@ local function fn()
 	inst.OnSave = onsave 
 	inst.OnLoad = onload
 
-	--inst:ListenForEvent("itemget",OnGetItem)
-	--inst:ListenForEvent("itemlose",OnLoseItem)
+	inst:ListenForEvent("itemget",OnGetItem)
+	inst:ListenForEvent("itemlose",OnLoseItem)
 
 	inst:DoTaskInTime(0,function(inst)
 		if not inst.components.container:IsEmpty() then

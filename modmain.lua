@@ -786,11 +786,8 @@ end)
 
 AddComponentAction("SCENE", "lootdropper", function(inst, doer, actions, right)
 	if right and inst:HasTag("anvil") then
-		local item = inst.replica.container and inst.replica.container:GetItemInSlot(1)
-		if item then
-			if item:HasTag("mod_modified_7") or item:HasTag("mod_modified_8") or item:HasTag("mod_modified_9") then
-				table.insert(actions, GLOBAL.ACTIONS.MODIFIER_RECYCLE)
-			end
+		if inst:HasTag("recyclable_item") then
+			table.insert(actions, GLOBAL.ACTIONS.MODIFIER_RECYCLE)
 		end
 	end
 end)
@@ -2062,7 +2059,7 @@ end)
 
 --Remove prototyper action appearing
 AddComponentAction("SCENE", "prototyper", function(inst, doer, actions, right)
-	if not right then
+	if not right and inst.prefab == "anvil" then
 		GLOBAL.RemoveByValue(actions, GLOBAL.ACTIONS.OPEN_CRAFTING)
 	end
 end)
