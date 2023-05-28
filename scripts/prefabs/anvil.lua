@@ -79,7 +79,7 @@ local function ReForge(inst, player, slot, attribute, recycled, realistic)
 	fx.Transform:SetPosition(inst.Transform:GetWorldPosition())
 	fx:SetMaterial("stone")
 
-	--Fling the new item with the modifier out, destroy all the remaining items and give the excess items back
+	--Fling the item with the new modifier out
 	inst:DoTaskInTime(0.1, function()
 		if TUNING.MOD_MODIFIER.GIVEITEM == 1 then
 			player.components.inventory:GiveItem(item)
@@ -92,10 +92,12 @@ local function ReForge(inst, player, slot, attribute, recycled, realistic)
 	inst.components.container:Close()
 
 	player:PushEvent("reforged_item",
-		{	item = item,
+		{
+			item = item,
 			mod = item.components.mod_modifier.numbers[slot],
-			att = item.components.mod_modifier.attributenumbers[slot], 
-			slot = slot})
+			att = item.components.mod_modifier.attributes[slot],
+			slot = slot
+		})
 
 end
 
@@ -131,10 +133,6 @@ local function onhit(inst, worker)
 end
 
 ----------------------------------
-
-local function MakePrototyper(inst)
-
-end
 
 local function OnGetItem(inst,data)
 	local item = data.item
@@ -218,9 +216,7 @@ local function fn()
 	inst.components.workable:SetOnFinishCallback(onhammered)
 	inst.components.workable:SetOnWorkCallback(onhit)
 
-	if inst.components.prototyper == nil then
-		inst:AddComponent("prototyper")
-	end
+	inst:AddComponent("prototyper")
 	inst.components.prototyper.trees = TUNING.PROTOTYPER_TREES.ANVIL_ONE
 	inst.components.prototyper.onactivate = function(inst, doer, recipe)
 		devprint("onactivate", inst, doer, recipe)
@@ -262,12 +258,6 @@ local function fn()
 
 	inst:ListenForEvent("itemget",OnGetItem)
 	inst:ListenForEvent("itemlose",OnLoseItem)
-
-	inst:DoTaskInTime(0,function(inst)
-		if not inst.components.container:IsEmpty() then
-			MakePrototyper(inst)
-		end
-	end)
 
 	return inst
 end

@@ -500,7 +500,7 @@ function AnvilForging:UpdateCurrRecipe()
         self.modifier_chances.recipe = self.curr_recipe
         self.modifier_chances:ShowChances(att, slot, bar)
         self.modifier_chances:Show()
-        if self.curr_recipe and self.owner.replica.builder:HasIngredients(self.curr_recipe) and has_item then
+        if self.curr_recipe and self.owner.replica.builder:HasIngredients(self.curr_recipe) and has_item and self.curr_slot_num then
             self.forge_button:Enable()
         else
             self.forge_button:Disable()
