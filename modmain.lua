@@ -924,7 +924,7 @@ if EQUIPSLOTS.NECK or EQUIPSLOTS.BACK or EQUIPSLOTS.WAIST then
 			if not GLOBAL.TheWorld.ismastersim then
 				return inst
 			end
-			local function OnEquip()
+			local function AddVar()
 				inst.equip_event_casted = true
 				--devprint("onequip or unequip", inst.equip_event_casted)
 			end
@@ -949,13 +949,13 @@ if EQUIPSLOTS.NECK or EQUIPSLOTS.BACK or EQUIPSLOTS.WAIST then
 			if not inst.event_listeners then
 				inst.event_listeners = {}
 			end
-			AddListener(inst.event_listeners, "equip", inst, OnEquip)
-			AddListener(inst.event_listeners, "unequip", inst, OnEquip)
+			AddListener(inst.event_listeners, "equip", inst, AddVar)
+			AddListener(inst.event_listeners, "unequip", inst, AddVar)
 			if not inst.event_listening then
 				inst.event_listening = {}
 			end
-			AddListener(inst.event_listening, "equip", inst, OnEquip)
-			AddListener(inst.event_listening, "unequip", inst, OnEquip)
+			AddListener(inst.event_listening, "equip", inst, AddVar)
+			AddListener(inst.event_listening, "unequip", inst, AddVar)
 
 			--Remove the var after the equip fn have been run
 			local function RemoveVar()
@@ -1711,20 +1711,22 @@ local anim_to_play = {
 	"glitch",
 }
 
+local point = 15.75
+
 local slot_pos = {
 	[1] = {{0,0},},
 
-	[2] = {{-14,0},
-		{14,0},},
+	[2] = {{-point,0},
+		{point,0},},
 
-	[3] = {{-14,0},
-		{14,-14},
-		{14,14},},
+	[3] = {{-point,0},
+		{point,-point},
+		{point,point},},
 
-	[4] = {{-14,14},
-		{-14,-14},
-		{14,14},
-		{14,-14},},
+	[4] = {{-point,point},
+		{-point,-point},
+		{point,point},
+		{point,-point},},
 }
 
 local should_hide = {[3] = true,[8] = true,[9] = true,}
@@ -1734,6 +1736,7 @@ local UIAnim = require "widgets/uianim"
 local change_bg_type = COLOURS_CONFIG == 4 or COLOURS_CONFIG == 5
 
 local function GiveBGColour(itemtile)
+	--devprint("GiveBGColour", itemtile, itemtile.is_currently_dragged, itemtile.item)
 	local drag = itemtile.is_currently_dragged
 	if itemtile.item and itemtile.item.replica.mod_modifier and itemtile.item.replica.mod_modifier.numbers then
 		local values = {}
@@ -1743,72 +1746,92 @@ local function GiveBGColour(itemtile)
 				table.insert(values,val)
 			end
 		end
-		local amount = math.min(#values or 1,4)
-		if change_bg_type then
-			if drag ~= true then
+		if #values > 0 then
+			local amount = math.min(#values,4)
+			if change_bg_type then
+				if drag == true then
+					for count = 1,amount do
+						if itemtile["mod_bg_colour_bg_color"..count] ~= nil then
+							itemtile["mod_bg_colour_bg_color"..count]:Hide()
+						end
+
+					end
+				else
+					for count = 1,amount do
+						if values[count] == 8 then
+							itemtile["mod_bg_colour_bg_color"..count] = itemtile:AddChild(Image("images/mod_modifier_images.xml", "rainbow.tex"))
+						elseif values[count] == 9 then
+							itemtile["mod_bg_colour_bg_color"..count] = itemtile:AddChild(Image("images/mod_modifier_images.xml", "glitch.tex"))
+						else
+							itemtile["mod_bg_colour_bg_color"..count] = itemtile:AddChild(Image("images/global.xml", "square.tex"))
+							local tint = modifier_colours2[values [count] ] or {0/ 255, 0/ 255, 0/ 255, 0.3}
+							tint[4] = 0.5
+							itemtile["mod_bg_colour_bg_color"..count]:SetTint(unpack(tint))
+						end
+						itemtile["mod_bg_colour_bg_color"..count]:MoveToBack()
+						itemtile["mod_bg_colour_bg_color"..count]:SetClickable(false)
+						itemtile["mod_bg_colour_bg_color"..count]:SetPosition(unpack(slot_pos[amount][count]))
+					end
+				end
+				for position in ipairs(values) do
+					local anim_scale = amount_of_mods[amount][position]
+					if drag ~= true then
+						itemtile["mod_bg_colour_bg_color"..position]:SetScale(anim_scale[1],anim_scale[2],1)
+					end
+				end
+			else
+				if drag == true then
+					if itemtile["mod_bg_colour_bg"] ~= nil then
+						itemtile["mod_bg_colour_bg"]:Hide()
+					end
+				else
+					itemtile["mod_bg_colour_bg"] = itemtile:AddChild(Image("images/mod_modifier_images.xml", "empty_border.tex"))
+					itemtile["mod_bg_colour_bg"]:SetClickable(false)
+					itemtile["mod_bg_colour_bg"]:MoveToBack()
+				end
 				for count = 1,amount do
-					if values[count] == 8 then
-						itemtile["mod_bg_colour_bg_color"..count] = itemtile:AddChild(Image("images/mod_modifier_images.xml", "rainbow.tex"))
-					elseif values[count] == 9 then
-						itemtile["mod_bg_colour_bg_color"..count] = itemtile:AddChild(Image("images/mod_modifier_images.xml", "glitch.tex"))
-					else
+					itemtile["mod_bg_colour"..count] = itemtile:AddChild(UIAnim())
+					itemtile["mod_bg_colour"..count]:GetAnimState():SetBank("ui_anim_modifier")
+					itemtile["mod_bg_colour"..count]:GetAnimState():SetBuild("ui_anim_modifier")
+					itemtile["mod_bg_colour"..count]:SetClickable(false)
+					itemtile["mod_bg_colour"..count]:MoveToBack()
+					itemtile["mod_bg_colour"..count]:SetPosition(unpack(slot_pos[amount][count]))
+				end
+				if drag == true then
+					for count = 1,amount do
+						if itemtile["mod_bg_colour_bg_color"..count] ~= nil then
+							itemtile["mod_bg_colour_bg_color"..count]:Hide()
+						end
+
+					end
+				else
+					for count = 1,amount do
 						itemtile["mod_bg_colour_bg_color"..count] = itemtile:AddChild(Image("images/global.xml", "square.tex"))
 						local tint = modifier_colours2[values [count] ] or {0/ 255, 0/ 255, 0/ 255, 0.3}
-						tint[4] = 0.5
 						itemtile["mod_bg_colour_bg_color"..count]:SetTint(unpack(tint))
+						itemtile["mod_bg_colour_bg_color"..count]:SetClickable(false)
+						itemtile["mod_bg_colour_bg_color"..count]:MoveToBack()
+						itemtile["mod_bg_colour_bg_color"..count]:SetPosition(unpack(slot_pos[amount][count]))
 					end
-					itemtile["mod_bg_colour_bg_color"..count]:MoveToBack()
-					itemtile["mod_bg_colour_bg_color"..count]:SetClickable(false)
-					itemtile["mod_bg_colour_bg_color"..count]:SetPosition(unpack(slot_pos[amount][count]))
 				end
-			end
-			for position,value in ipairs(values) do
-				local anim_scale = amount_of_mods[amount][position]
-				if drag ~= true then
-					itemtile["mod_bg_colour_bg_color"..position]:SetScale(anim_scale[1],anim_scale[2],1)
-				end
-			end
-		else
-			if drag ~= true then
-				itemtile["mod_bg_colour_bg"] = itemtile:AddChild(Image("images/mod_modifier_images.xml", "empty_border.tex"))
-				itemtile["mod_bg_colour_bg"]:SetClickable(false)
-				itemtile["mod_bg_colour_bg"]:MoveToBack()
-			end
-			for count = 1,amount do
-				itemtile["mod_bg_colour"..count] = itemtile:AddChild(UIAnim())
-				itemtile["mod_bg_colour"..count]:GetAnimState():SetBank("ui_anim_modifier")
-				itemtile["mod_bg_colour"..count]:GetAnimState():SetBuild("ui_anim_modifier")
-				itemtile["mod_bg_colour"..count]:SetClickable(false)
-				itemtile["mod_bg_colour"..count]:MoveToBack()
-				itemtile["mod_bg_colour"..count]:SetPosition(unpack(slot_pos[amount][count]))
-			end
-			if drag ~= true then
-				for count = 1,amount do
-					itemtile["mod_bg_colour_bg_color"..count] = itemtile:AddChild(Image("images/global.xml", "square.tex"))
-					local tint = modifier_colours2[values [count] ] or {0/ 255, 0/ 255, 0/ 255, 0.3}
-					itemtile["mod_bg_colour_bg_color"..count]:SetTint(unpack(tint))
-					itemtile["mod_bg_colour_bg_color"..count]:SetClickable(false)
-					itemtile["mod_bg_colour_bg_color"..count]:MoveToBack()
-					itemtile["mod_bg_colour_bg_color"..count]:SetPosition(unpack(slot_pos[amount][count]))
-				end
-			end
-			for position,value in ipairs(values) do
-				local anim_scale = amount_of_mods[amount][position]
-				if drag ~= true then
-					if should_hide[value] == true then
-						itemtile["mod_bg_colour_bg_color"..position]:Hide()
+				for position,value in ipairs(values) do
+					local anim_scale = amount_of_mods[amount][position]
+					if drag ~= true then
+						if should_hide[value] == true then
+							itemtile["mod_bg_colour_bg_color"..position]:Hide()
+						end
+						itemtile["mod_bg_colour_bg_color"..position]:SetScale(anim_scale[1],anim_scale[2],1)
 					end
-					itemtile["mod_bg_colour_bg_color"..position]:SetScale(anim_scale[1],anim_scale[2],1)
+					if anim_to_play[value] then
+						itemtile["mod_bg_colour"..position]:GetAnimState():PushAnimation(anim_to_play[value])
+					end
+					itemtile["mod_bg_colour"..position]:SetScale(anim_scale[1],anim_scale[2],1)
 				end
-				if anim_to_play[value] then
-					itemtile["mod_bg_colour"..position]:GetAnimState():PushAnimation(anim_to_play[value])
-				end
-				itemtile["mod_bg_colour"..position]:SetScale(anim_scale[1],anim_scale[2],1)
 			end
+			return
 		end
-		return
 	end
-	itemtile.inst:DoSimTaskInTime(1*GLOBAL.FRAMES,function() 
+	itemtile.inst:DoSimTaskInTime(1*GLOBAL.FRAMES,function()
 		GiveBGColour(itemtile)
 	end)
 end
@@ -1904,12 +1927,25 @@ if COLOURS_CONFIG ~= 0 then
 				return old_StartDrag(itemtile,...)
 			end
 			--DoSimTaskInTime as otherwise the values are not yet transmitted if the game is paused
-			itemtile.inst:DoSimTaskInTime(1*GLOBAL.FRAMES,function() 
+			--itemtile.inst:DoSimTaskInTime(1*GLOBAL.FRAMES,function()
 				GiveBGColour(itemtile)
-			end)
+			--end)
 		end
 	end)
 end
+
+local function InventoryBarPostInit(self)
+	local old_OnNewActiveItem = self.OnNewActiveItem
+	function self:OnNewActiveItem(item,...)
+		old_OnNewActiveItem(self, item, ...)
+		if self.hovertile ~= nil and self.hovertile.isactivetile then
+			--devprint("OnNewActiveItem hovertile", self, item, self.hovertile,self.hovertile.is_currently_dragged)
+			GiveBGColour(self.hovertile)
+		end
+	end
+end
+
+AddClassPostConstruct("widgets/inventorybar", InventoryBarPostInit)
 
 -------------------------------------Hoverer Colour Changes-------------------------------
 
@@ -1918,13 +1954,14 @@ end
 
 if change_name_color then
 	AddClassPostConstruct("widgets/hoverer",function(hoverer) --hoverer=self
+		--devprint("hoverer", hoverer, hoverer.owner,hoverer.inst)
 		hoverer.colourtablepos = 1
 		hoverer.random_colour = 1
 		hoverer.fn_change_random_colour = function()
 			hoverer.random_colour = math.random(1,#colour_table_rainbow)
-			hoverer.owner:DoTaskInTime(1,hoverer.fn_change_random_colour)
+			hoverer.inst:DoTaskInTime(1,hoverer.fn_change_random_colour)
 		end
-		hoverer.owner:DoTaskInTime(1,hoverer.fn_change_random_colour)
+		hoverer.inst:DoTaskInTime(1,hoverer.fn_change_random_colour)
 		local old_SetColour = hoverer.text.SetColour
 		hoverer.text.SetColour = function(self, colour1, colour2, colour3, colour4)
 			local colour = { colour1, colour2, colour3, colour4 }
@@ -2065,6 +2102,8 @@ AddClassPostConstruct("screens/playerhud", function(self)
 			self.controls.anvil_forging:SetPosition(0, -450 + Y_AXIS)
 			--Compability with UI Drag Zoom MirrorFlip[Client]
 			if GLOBAL.TUNING.DRAGZOOMUIMOD and GLOBAL.TUNING.DRAGZOOMUIMOD.processUI then
+				--self.controls.anvil_forging._DragZoomUIMod = {}
+				--self.controls.anvil_forging._DragZoomUIMod.disablezoom = true
 				GLOBAL.TUNING.DRAGZOOMUIMOD.processUI(self.controls.anvil_forging, "anvil_forging")
 			end
 			-- Set backpack button (necessary after reforging)
@@ -2124,6 +2163,27 @@ GLOBAL.ACTIONS.RUMMAGE.strfn = function(act, ...)
 	end
 	return old_RUMMAGE_strfn(act, ...)
 end
+
+--Remove zooming when scrolling on dropdowns
+local function IsCursorOnHUD()
+	local input = GLOBAL.TheInput
+	return input.hoverinst and input.hoverinst.Transform == nil and input.hoverinst.entity:IsVisible()
+end
+
+local function playercontroller_postinit(self)
+	local old_DoCameraControl = self.DoCameraControl
+	function self:DoCameraControl()
+		if not ((GLOBAL.TheInput:IsControlPressed(9--[[CONTROL_ZOOM_IN]]) or GLOBAL.TheInput:IsControlPressed(10--[[CONTROL_ZOOM_OUT]])) and IsCursorOnHUD() ) then
+			if old_DoCameraControl ~= nil then
+				old_DoCameraControl(self)
+			end
+		end
+
+	end
+
+end
+
+AddComponentPostInit("playercontroller",playercontroller_postinit)
 
 ---------------------------------------------------------------------------------------------------------
 
