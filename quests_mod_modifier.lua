@@ -9,6 +9,9 @@ local STRINGS = GLOBAL.STRINGS
 --Adding strings of the different languages for the quests so that I can use GLOBAL.GetQuestString
 local string = require "modifier_strings/strings_quests"
 local language = GLOBAL.TUNING.QUEST_COMPONENT.LANGUAGE or "en"
+if string[language] == nil then
+	language = "en"
+end
 for k,v in pairs(string[language]) do
 	STRINGS.QUEST_COMPONENT.QUESTS[k] = v
 end
@@ -16,7 +19,8 @@ end
 custom_functions["create x y times with rarity z with att a in slot b"] = function(player,amount,item,rarity,slot,attribute,quest_name)
 	local amnt = GetCurrentAmount(player,quest_name)
 	local function OnForged(inst,data)
-		if data and data.item and data.mod and data.slot and data.att then
+		--devprint("onForged", inst, data.item, data.slot, data.mod, data.att)
+		if data and data.item then
 			if item == nil or item == data.item.prefab then
 				if rarity == nil or rarity == data.mod then
 					if attribute == nil or attribute == data.att then
@@ -386,13 +390,12 @@ local quests = {
 	amount = 3,		
 	rewards = {
 		adamantit_ore = 5, 
-		},
-	--TODO: This is not working correctly
+	},
 	points = 500, 
 	start_fn = function(inst,amount,quest_name) 
 		local data = inst.components.quest_component.quests[quest_name] and inst.components.quest_component.quests[quest_name].custom_vars
 		local att = data and data.att or "damage"
-		custom_functions["create x y times with rarity z with att a in slot b"](inst,amount,nil,1,nil,att,quest_name)
+		custom_functions["create x y times with rarity z with att a in slot b"](inst,amount,nil,nil,nil,att,quest_name)
 	end, 
 	onfinished = nil, 
 	difficulty = 3,	
