@@ -17,23 +17,34 @@ local tool_actions = {
 	NET = 3,
 }
 
+local function HasHighConsumptionAction(self)
+	local high_consump_actions = {"DIG", "MINE", "NET"}
+	for _,action in pairs(high_consump_actions) do
+		if self.inst.components.finiteuses.consumption[ACTIONS[action]] then
+			return ACTIONS[action]
+		end
+	end
+end
+
 local function AddEfficiency(self,position,modifier)
 	local remove_fns = {}
 	local curr_actions = {}
+	self.old_consumption = {}
+	self.old_eff = {}
 	if self.inst.components.finiteuses then
 		if self.inst.components.finiteuses.consumption then
 			for k,v in pairs(actions) do
 				if self.inst.components.finiteuses.consumption[ACTIONS[v]] then
 					table.insert(curr_actions,v)
-					self.old_consumption = self.old_consumption or self.inst.components.finiteuses.consumption[ACTIONS[v]]
-					self.inst.components.finiteuses.consumption[ACTIONS[v]] = self.old_consumption * (1/modifier)
+					self.old_consumption[ACTIONS[v]] = self.old_consumption[ACTIONS[v]] or self.inst.components.finiteuses.consumption[ACTIONS[v]]
+					self.inst.components.finiteuses.consumption[ACTIONS[v]] = self.old_consumption[ACTIONS[v]] * (1/modifier)
 				end
 			end
 		end
 		remove_fns.finiteuses = function(self)
 			for _,v in ipairs(curr_actions) do
-				self.old_consumption = self.old_consumption or self.inst.components.finiteuses.consumption[ACTIONS[v]]
-				self.inst.components.finiteuses.consumption[ACTIONS[v]] = self.old_consumption * modifier
+				self.old_consumption[ACTIONS[v]] = self.old_consumption[ACTIONS[v]] or self.inst.components.finiteuses.consumption[ACTIONS[v]]
+				self.inst.components.finiteuses.consumption[ACTIONS[v]] = self.old_consumption[ACTIONS[v]] * modifier
 			end
 		end
 
@@ -54,10 +65,10 @@ local function AddEfficiency(self,position,modifier)
 		local remaining_actions = deepcopy(tool_actions)
 		for action in pairs(tool_actions) do
 			if self.inst.components.tool:CanDoAction(ACTIONS[action]) then
-				--devprint("setting action effectivity",self.old_eff, (modifier), self.inst.components.tool.actions[ACTIONS[action]] * (modifier))
-				self.old_eff = self.old_eff or self.inst.components.tool.actions[ACTIONS[action]]
-				if self.old_eff then
-					self.inst.components.tool:SetAction(ACTIONS[action], self.old_eff * modifier)
+				self.old_eff[ACTIONS[action]] = self.old_eff[ACTIONS[action]] or self.inst.components.tool.actions[ACTIONS[action]]
+				devprint("setting action effectivity",self.old_eff[ACTIONS[action]], (modifier), self.inst.components.tool.actions[ACTIONS[action]], self.old_eff[ACTIONS[action]] * (modifier))
+				if self.old_eff[ACTIONS[action]] then
+					self.inst.components.tool:SetAction(ACTIONS[action], self.old_eff[ACTIONS[action]] * modifier)
 				end
 				remaining_actions[action] = nil
 			end
@@ -66,7 +77,12 @@ local function AddEfficiency(self,position,modifier)
 			local function AddNewAction(inst, action)
 				if inst.components.finiteuses then
 					local amount = tool_actions[action.id] or 1
-					inst.components.finiteuses:SetConsumption(action, amount * (1/modifier) )
+					local high_consump_action = HasHighConsumptionAction(self)
+					if high_consump_action then
+						inst.components.finiteuses:SetConsumption(action, inst.components.finiteuses.consumption[high_consump_action] * amount / tool_actions[high_consump_action.id])
+					else
+						inst.components.finiteuses:SetConsumption(action, amount * (1/modifier) )
+					end
 				end
 				self.inst.components.tool:SetAction(action,1 * modifier)
 			end
@@ -116,9 +132,9 @@ local function AddEfficiency(self,position,modifier)
 				for action in pairs(tool_actions) do
 					if self.inst.components.tool:CanDoAction(ACTIONS[action]) then
 						--devprint("reset action effectivity",self.old_eff, (1/modifier), self.inst.components.tool.actions[ACTIONS[action]] * (1/modifier))
-						self.old_eff = self.old_eff or self.inst.components.tool.actions[ACTIONS[action]] * (1/modifier)
+						self.old_eff[ACTIONS[action]] = self.old_eff[ACTIONS[action]] or self.inst.components.tool.actions[ACTIONS[action]] * (1/modifier)
 						if self.old_eff then
-							self.inst.components.tool:SetAction(ACTIONS[action], self.old_eff)
+							self.inst.components.tool:SetAction(ACTIONS[action], self.old_eff[ACTIONS[action]])
 						end
 					end
 				end
