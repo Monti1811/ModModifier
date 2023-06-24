@@ -274,10 +274,13 @@ end
 --------------------------------------------------------------------------------------
 
 local function createlight(staff, target, pos)
+    if pos == nil then
+        return
+    end
     local prefab = (TheWorld.state.season == "winter" or TheWorld.state.season == "spring") and "stafflight" or "staffcoldlight"
     local light = SpawnPrefab(prefab)
     light.Transform:SetPosition(pos:Get())
-    staff:UseUses(0.2) --20%
+    staff:UseUses(0.4) --40%
 
     local caster = staff.components.inventoryitem.owner
     if caster ~= nil then
@@ -336,6 +339,9 @@ local function aoeSpell(inst, pos)
 end
 
 local function HealPlayers(inst,doer,pos)
+    if pos == nil then
+        return
+    end
     aoeSpell(inst, pos)
     inst:UseUses(0.2)
 end
@@ -363,7 +369,7 @@ local function createlightning(inst,target,pos)
     if target and target.components.health and target.prefab ~= "wx78" then
         target.components.health:DoDelta(-100)
     end
-    inst:UseUses(0.2)
+    inst:UseUses(0.15)
 end
 
 local function AddSpellLightning(inst)
@@ -390,13 +396,16 @@ local function AddReticuleHeatCold(inst)
 end
 
 local function SpawnSpell(inst,target,pos)
+    if pos == nil then
+        return
+    end
     local chance = math.random() 
     local prefab = chance < 0.5 and "deer_fire_circle" or "deer_ice_circle"
     local spell = SpawnPrefab(prefab)
     spell.Transform:SetPosition(pos.x, 0, pos.z)
     spell:DoTaskInTime(2, spell.TriggerFX)
     spell:DoTaskInTime(10, spell.KillFX)
-    inst:UseUses(0.3)
+    inst:UseUses(0.25)
 end
 
 local function AddSpellHeatCold(inst)
@@ -414,6 +423,9 @@ end
 
 --------------------------------------------------------------------------------------
 local function SummonDuelist(inst,target,pos)
+    if pos == nil then
+        return
+    end
     local caster = inst.components.inventoryitem.owner
     if caster ~= nil then
         local has_duelist = caster.components.petleash:HasPetWithTag("modifier_duelist")
@@ -566,8 +578,10 @@ local function MultiSpell(inst,target,pos,doer)
         end
     else
         --perhaps shadow tentacles that dont attack players
-        local positions = {}
-        for i = 1,30 do
+        if pos == nil then
+            return
+        end
+        for _ = 1,30 do
             local tent_pos = GetTentaclePoint(pos)
             if tent_pos then
                 SpawnTentacle(tent_pos)
