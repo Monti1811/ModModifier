@@ -15,7 +15,8 @@
         ".uploader-config.json",
         "modicon.png",
 		"todo.txt",
-		"release/"
+		"release/",
+        "images/**/*.png"
     ],
     "git_exclude": false,
     "change_note": "",
