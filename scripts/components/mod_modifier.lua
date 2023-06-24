@@ -20,27 +20,11 @@ local Magic = require("modifier_util/modifier_magic")
 local Leech = require("modifier_util/modifier_leech")
 local SanityRegeneration = require("modifier_util/modifier_sanityregeneration")
 local Hungerreduction = require("modifier_util/modifier_hungerreduction")
+local Preservation = require("modifier_util/modifier_preservation")
 
-local attributes_name = {
+local attributes_name = deepcopy(TUNING.MOD_MODIFIER.ATTRIBUTES_NAMES)
 
-	[1] = "speed",
-	[2] = "durability",
-	[3] = "damage",
-	[4] = "armor",
-	[5] = "range",
-	[6] = "coldinsulation",
-	[7] = "heatinsulation",
-	[8] = "waterproofer",
-	[9] = "glowingrange",
-	[10] = "efficiency",
-	[11] = "space",
-	[12] = "magic",
-	[13] = "leech",
-	[14] = "sanityregeneration",
-	[15] = "hungerreduction",
-}
-
-for i,att in pairs(attributes_name) do
+for i in pairs(attributes_name) do
 	if not TUNING.MOD_MODIFIER["ATTRIBUTE_"..i] then
 		attributes_name[i] = nil
 	end
@@ -176,6 +160,7 @@ local attributes_equipments = {
 	{"hand_tool","hand_speed","hand"},																		--leech
 	{"hat_light","hat","amulet_light","amulet","body","hand_light","hand","something_else"},				--sanityregeneration
 	{"hat_armor","hat","amulet_light","amulet","body_armor","body","something_else","backpack"},			--hungerreduction
+	{"backpack"},																							--preservation
 }
 
 local equipment_modifiers = {
@@ -199,7 +184,7 @@ end
 	amulet = 			{1,2,6,7,8,9,14,15},
 	body_armor = 		{1,2,4,6,7,8,15},
 	body = 				{1,2,6,7,8,14,15},
-	backpack = 			{6,7,8,11,15},
+	backpack = 			{6,7,8,11,15,16},
 	hand_tool = 		{2,3,5,10,12,13},
 	hand_speed = 		{1,2,3,5,10,12,13},
 	hand_light =		{2,3,5,9,14},
@@ -330,6 +315,7 @@ local ModFunctions = {
 	"ModLeech",
 	"ModSanityRegeneration",
 	"ModHungerReduction",
+	"ModPreservation",
 }
 
 local function ReturnToBeginning(self,position,reroll_mod)
@@ -527,6 +513,15 @@ function Mod_Modifier:ModHungerReduction(position,modifier)
 		return
 	end
 	Hungerreduction(self,position,modifier)
+	self:EndFn(position)
+end
+
+function Mod_Modifier:ModPreservation(position,modifier)
+	if self.inst.components.container == nil or CheckIfAlreadyHasAttribute(self.attributenumbers,16,position) or self.inst:HasTag("backpack") == false then
+		ReturnToBeginning(self,position)
+		return
+	end
+	Preservation(self,position,modifier)
 	self:EndFn(position)
 end
 

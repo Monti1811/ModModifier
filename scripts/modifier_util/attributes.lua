@@ -170,6 +170,16 @@ local attributes = {
 		"Gorged",
 
 	},
+
+	preservation = {
+		"Rotten",
+		"Decaying",
+		"Unchanging",
+		"Maintaining",
+		"Sustaining",
+		"Conserving",
+		"Prolonging",
+	}
 }
 
 local more_modifiers_table = {
@@ -189,6 +199,7 @@ local more_modifiers_table = {
 	leech = 				{"Vampire","Dracula",},
 	sanityregeneration = 	{"Euphoric","Heavenly",},
 	hungerreduction = 		{"Glutted","Bursting",},
+	preservation = 			{"Preserving","Refreshing",}
 }
 
 return {attributes = attributes , more_modifiers_table = more_modifiers_table}

@@ -198,5 +198,18 @@ return {
 			GLUTTED = 		math.max(0, 1 - 0.55 * RANGE_MOD),
 			BURSTING = 		math.max(0, 1 - 0.7 * RANGE_MOD),
  		},
+
+		PRESERVATION = {
+
+			ROTTEN = 		1 + 1 * RANGE_MOD,
+			DECAYING = 		1 + 0.5 * RANGE_MOD,
+			UNCHANGING = 	1,
+			MAINTAINING = 	1 - 0.1 * RANGE_MOD,
+			SUSTAINING = 	1 - 0.2 * RANGE_MOD,
+			CONSERVING = 	1 - 0.4 * RANGE_MOD,
+			PROLONGING = 	1 - 0.6 * RANGE_MOD,
+			PRESERVING = 	1 - 1 * RANGE_MOD,
+			REFRESHING = 	1 - 1.2 * RANGE_MOD,
+		},
 	}
 }

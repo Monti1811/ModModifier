@@ -1,3 +1,9 @@
+Update 5.0:
+
+Revamped the treasure chases! Now in 3 difficulties, scaled to the age of the server! But pay attention, this time difficult treasure chases are really difficult! New enemies and also more intelligent enemies as they don't attack each other.
+Another modifier was added! The spoilage rate of food in backpacks! If you reach a glitch modifier, the food may even get fresher ;)
+Russian language was added to the possible languages!
+
 Update 4.0:
 
 The forging process has been completed revamped to make it easier to forge (finally!). You can open a new window by clicking on the anvil and choosing the options you want while seeing the probabilities and the expected attribute directly. Recipes with bars were slightly nerved by requiring the attribute ingredients for each reforging.

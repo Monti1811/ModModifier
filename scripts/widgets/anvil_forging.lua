@@ -32,7 +32,7 @@ local equipment_modifiers = {
     amulet = 			{1,2,6,7,8,9,14,15},
     body_armor = 		{1,2,4,6,7,8,15},
     body = 				{1,2,6,7,8,14,15},
-    backpack = 			{6,7,8,11,15},
+    backpack = 			{6,7,8,11,15,16},
     hand_tool = 		{2,3,5,10,12,13},
     hand_speed = 		{1,2,3,5,10,12,13},
     hand_light =		{2,3,5,9,14},
@@ -40,24 +40,7 @@ local equipment_modifiers = {
     something_else = 	{1,2,6,7,8,14,15},
 }
 
-local attributes_name = {
-
-    [1] = "speed",
-    [2] = "durability",
-    [3] = "damage",
-    [4] = "armor",
-    [5] = "range",
-    [6] = "coldinsulation",
-    [7] = "heatinsulation",
-    [8] = "waterproofer",
-    [9] = "glowingrange",
-    [10] = "efficiency",
-    [11] = "space",
-    [12] = "magic",
-    [13] = "leech",
-    [14] = "sanityregeneration",
-    [15] = "hungerreduction",
-}
+local attributes_name = TUNING.MOD_MODIFIER.ATTRIBUTES_NAMES
 
 local attribute_to_num = table.invert(attributes_name)
 

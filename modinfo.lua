@@ -1,7 +1,7 @@
 name = "Modifiers for Equippable Items"
 description = "Inspired by Terraria, here comes the modifiers for your weapons, clothes, amulets and more!\n\nUpdate 4.0 is out!\nComplete revamp of the forging process to make it easier. Check it out by clicking on the anvil!\n\nUpdate 3.0 is out!\nThe biggest update to date! Completely revamped the forging process, now you need to craft the items by standing near the anvil.\n4 new attributes: Magic,Lifeleech,Sanityaura and Hungerreduction. Have fun trying them out!\nYou can now disable specific attributes and disable the ability to have the same attribute twice on an item.\n\nUpdate 2.2 is out!\nAdded language config option and some small improvements.\n\nUpdate 2.1 is out! \nRework of the Efficiency Attribute to make it more valuable. Now especially good for fishing rods,tools and weapons."
 author = "Monti"
-version = "4.1"
+version = "5.0"
 
 forumthread = ""
 api_version = 10
@@ -365,6 +365,8 @@ Title("Ore Options", ""),
             {description = "30%", data = 0.30},
             {description = "40%", data = 0.4},
             {description = "60%", data = 0.6},
+            {description = "80%", data = 0.8},
+            {description = "100%", data = 1, hover = "Well duh!!!"},
         },
         default = 0.2,
     },
@@ -420,6 +422,7 @@ Title("Hunts options", ""),
         },
         default = 0.05,
     },
+    Bool("HUNTS_BOSSES","Treasure Map Drops from Bosses", "Adjust if treasure maps should drop from bosses.", false),
     {
         name = "TREASURECHASEDIST",
         label = "Allowed distance of enemies during chase",
@@ -566,6 +569,6 @@ Title("Attribute Settings", ""),
     AttributeBool("Leech",13),
     AttributeBool("Sanity Aura",14),
     AttributeBool("Hunger Reduction",15),
-
+    AttributeBool("Preservation",16),
 
 }
