@@ -94,6 +94,42 @@ end
 
 AddCustomGoals(new_goals,"Modifiers for Equippable Items")
 
+local function MakeQuest(name, victim, amount, rewards, points, start_fn, end_fn, difficulty, tex, atlas, variable, custom_vars)
+	local quest = {
+		{
+			name = name,
+			victim = victim,
+			counter_name = GetQuestString(name, "COUNTER"),
+			description = GetQuestString(name, "DESCRIPTION"),
+			amount = amount,
+			rewards = rewards,
+			points = points,
+			start_fn = start_fn,
+			onfinished = end_fn,
+			difficulty = difficulty,
+			tex = tex,
+			atlas = atlas or "images/mod_modifier_images.xml",
+			custom_vars_fn = custom_vars,
+		}
+	}
+	if variable then
+		quest.variable_fn = function(inst,var_quest,data)
+			if data and data.scale and GLOBAL.tonumber(data.scale) > 1 then
+				local scale = math.max(math.min(5,GLOBAL.tonumber(data.scale)),2)
+				local vars = variable[1]
+				local var_rewards = variable[2]
+				var_quest.amount = vars[scale][1]
+				var_quest.points = vars[scale][2]
+				var_quest.rewards = var_rewards[scale]
+				var_quest.hovertext = GetQuestString(name,"HOVER",vars[scale][1])
+				var_quest.scale = {scale}
+				var_quest.difficulty = scale
+			end
+			return var_quest
+		end
+	end
+end
+
 local quests = {
 	--1
 	{
@@ -133,8 +169,8 @@ local quests = {
 		hammer = 2
 		}, 
 	points = 200, 
-	start_fn = function(inst) 
-		custom_functions["build x y times"](inst,1,"anvil","The Blacksmith")
+	start_fn = function(inst, amount, quest_name)
+		custom_functions["build x y times"](inst, amount, "anvil", quest_name)
 	end, 
 	onfinished = nil, 
 	difficulty = 2,	
@@ -232,7 +268,7 @@ local quests = {
 		trident = 1,
 		}, 
 	points = 500, 
-	start_fn = function(inst) 
+	start_fn = function(inst, amount, quest_name)
 		local function GetModifier(item)
 			if item and item.components.mod_modifier and item.components.mod_modifier.numbers and GLOBAL.next(item.components.mod_modifier.numbers) ~= nil then
 				local ret = math.max(GLOBAL.unpack(item.components.mod_modifier.numbers)) >= 7 and 1 or 0
@@ -245,9 +281,9 @@ local quests = {
 				local head = inst.components.inventory:GetEquippedItem(GLOBAL.EQUIPSLOTS.HEAD)
 				local body = inst.components.inventory:GetEquippedItem(GLOBAL.EQUIPSLOTS.BODY)
 				local hands = inst.components.inventory:GetEquippedItem(GLOBAL.EQUIPSLOTS.HANDS)
-				local amount = GetModifier(head) + GetModifier(body) + GetModifier(hands)
-				inst:PushEvent("quest_update",{quest = "The Prepared Adventurer",set_amount = amount})
-				if amount >= 3 then
+				local num = GetModifier(head) + GetModifier(body) + GetModifier(hands)
+				inst:PushEvent("quest_update",{quest = "The Prepared Adventurer",set_amount = num})
+				if num >= 3 then
 					inst:RemoveEventCallback("equip",OnEquip)
 				end
 			end
@@ -281,7 +317,7 @@ local quests = {
 		["Random Item"] = "",
 		}, 
 	points = 125, 
-	start_fn = function(inst) 
+	start_fn = function(inst, amount, quest_name)
 		local function GetModifier(item)
 			if item and item.components.mod_modifier and item.components.mod_modifier.numbers and GLOBAL.next(item.components.mod_modifier.numbers) ~= nil then
 				local ret = math.min(GLOBAL.unpack(item.components.mod_modifier.numbers)) == 1 and 1 or 0
@@ -294,9 +330,9 @@ local quests = {
 				local head = inst.components.inventory:GetEquippedItem(GLOBAL.EQUIPSLOTS.HEAD)
 				local body = inst.components.inventory:GetEquippedItem(GLOBAL.EQUIPSLOTS.BODY)
 				local hands = inst.components.inventory:GetEquippedItem(GLOBAL.EQUIPSLOTS.HANDS)
-				local amount = GetModifier(head) + GetModifier(body) + GetModifier(hands)
-				inst:PushEvent("quest_update",{quest = "The Unprepared Adventurer",set_amount = amount})
-				if amount >= 3 then
+				local num = GetModifier(head) + GetModifier(body) + GetModifier(hands)
+				inst:PushEvent("quest_update",{quest = "The Unprepared Adventurer",set_amount = num})
+				if num >= 3 then
 					inst:RemoveEventCallback("equip",OnEquip)
 				end
 			end
@@ -307,6 +343,7 @@ local quests = {
 			end)
 		end
 		inst:ListenForEvent("equip",_OnEquip)
+		_OnEquip(inst)
 		local function OnForfeitedQuest(inst)
 			inst:RemoveEventCallback("equip",_OnEquip)
 		end
@@ -359,7 +396,12 @@ local quests = {
 	tex = "schatzkarte.tex",
 	atlas = "images/mod_modifier_images.xml",
 	hovertext = GetQuestString("The Treasure Hunter","HOVER",1),
-	custom_vars_fn = MakeScalable,
+	custom_vars_fn = function(inst, amount, quest_name)
+		--Make quest only scalable such that it returns either the max or one before
+		return MakeScalable(inst, amount, quest_name, function(max_scale)
+			return math.random(math.max(max_scale-1, 1), max_scale)
+		end)
+	end,
 	variable_fn = function(inst,quest,data)
 		if data and data.scale and GLOBAL.tonumber(data.scale) > 1 then
 			local scale = math.max(math.min(5,GLOBAL.tonumber(data.scale)),2)
@@ -456,7 +498,140 @@ local quests = {
 	atlas = "images/mod_modifier_images.xml",
 	hovertext = GetQuestString("The Fixer","HOVER"),
 	},
-
+	--11
+	{
+		name = "A Specific Treasure",
+		victim = "",
+		counter_name = GetQuestString("A Specific Treasure","COUNTER", string[language]["A Specific Treasure"][1]),
+		description = GetQuestString("A Specific Treasure","DESCRIPTION", string[language]["A Specific Treasure"][1]),
+		amount = 1,
+		rewards = {
+			adamantit_ore = 1,
+		},
+		points = 125,
+		start_fn = function(inst,amount,quest_name)
+			local current = GetCurrentAmount(inst,quest_name)
+			local data = inst.components.quest_component.quests[quest_name] and inst.components.quest_component.quests[quest_name].custom_vars
+			local chase_diff = data and data.scale or 1
+			local function OnWin(inst, diff)
+				if diff == chase_diff then
+					current = current + 1
+					inst:PushEvent("quest_update",{quest = quest_name,amount = 1})
+					if current >= amount then
+						inst:RemoveEventCallback("won_treasurechase",OnWin)
+					end
+				end
+			end
+			inst:ListenForEvent("won_treasurechase",OnWin)
+			local function OnForfeitedQuest(inst)
+				inst:RemoveEventCallback("won_treasurechase",OnWin)
+			end
+			OnForfeit(inst,OnForfeitedQuest,quest_name)
+		end,
+		onfinished = ScaleEnd,
+		difficulty = 1,
+		tex = "schatzkarte.tex",
+		atlas = "images/mod_modifier_images.xml",
+		hovertext = GetQuestString("A Specific Treasure","HOVER", string[language]["A Specific Treasure"][1]),
+		custom_vars_fn = function(inst, amount, quest_name)
+			return {scale = math.random(1,3)}
+		end,
+		variable_fn = function(inst,quest,data)
+			if data and data.scale and GLOBAL.tonumber(data.scale) > 1 then
+				local scale = GLOBAL.tonumber(data.scale)
+				local vars = {{1,125},{3,500},{5,1500}}
+				local rewards = {
+					{adamantit_ore = 2},
+					{adamantit_ore = 4, recycled_7 = 1},
+					{adamantit_ore = 8, recycled_7 = 2, recycled_8 = 1},
+				}
+				if TUNING.MOD_MODIFIER.MAX_AMOUNT_MODIFIERS > 2 then
+					rewards[2].chlorophyte_ore = 1
+					if TUNING.MOD_MODIFIER.MAX_AMOUNT_MODIFIERS > 3 then
+						rewards[3].luminite_ore = 1
+					else
+						rewards[3].chlorophyte_ore = 1
+					end
+				end
+				quest.difficulty = vars[scale][1]
+				quest.points = vars[scale][2]
+				quest.rewards = rewards[scale]
+				quest.hovertext = GetQuestString(quest.name,"HOVER",string[language]["A Specific Treasure"][scale])
+				quest.description = GetQuestString(quest.name,"DESCRIPTION",string[language]["A Specific Treasure"][scale])
+				quest.counter_name = GetQuestString(quest.name,"COUNTER",string[language]["A Specific Treasure"][scale])
+				quest.scale = {scale}
+			end
+			return quest
+		end,
+	},
+	--12
+	{
+		name = "The Ore Trader",
+		victim = "",
+		counter_name = GetQuestString("The Ore Trader","COUNTER", string[language]["The Ore Trader"][1]),
+		description = GetQuestString("The Ore Trader","DESCRIPTION", string[language]["The Ore Trader"][1]),
+		amount = 5,
+		rewards = {
+			adamantit_ore = 1,
+		},
+		points = 125,
+		start_fn = function(inst,amount,quest_name)
+			local data = inst.components.quest_component.quests[quest_name] and inst.components.quest_component.quests[quest_name].custom_vars
+			local scale = data and data.scale or 1
+			local ore = {
+				"goldnugget",
+				"adamantite_ore",
+				"chlorophyte_ore",
+			}
+			custom_functions["trade x amount of item y with pigking"](inst, amount, ore[scale], quest_name)
+		end,
+		difficulty = 1,
+		tex = "goldnugget.tex",
+		atlas = "images/mod_modifier_images.xml",
+		hovertext = GetQuestString("The Ore Trader","HOVER", string[language]["The Ore Trader"][1]),
+		custom_vars_fn = function(inst, amount, quest_name)
+			--TODO maybe add a way to trade something such that you can receive adamantite ore
+			return {scale = math.random(2,TUNING.MOD_MODIFIER.MAX_AMOUNT_MODIFIERS - 1)}
+		end,
+		variable_fn = function(inst,quest,data)
+			if data and data.scale and GLOBAL.tonumber(data.scale) > 1 then
+				local scale = GLOBAL.tonumber(data.scale)
+				local vars = {{1,125},{3,500},{5,1500}}
+				local rewards = {
+					{adamantit_ore = 1},
+					{chlorophyte_ore = 1, recycled_7 = 1},
+					{luminite_ore = 1, recycled_8 = 1},
+				}
+				quest.difficulty = vars[scale][1]
+				quest.points = vars[scale][2]
+				quest.rewards = rewards[scale]
+				quest.hovertext = GetQuestString(quest.name,"HOVER",string[language]["The Ore Trader"][scale])
+				quest.description = GetQuestString(quest.name,"DESCRIPTION",string[language]["The Ore Trader"][scale])
+				quest.counter_name = GetQuestString(quest.name,"COUNTER",string[language]["The Ore Trader"][scale])
+				local texes = {"adamantit_ore.tex", "chlorophyte_ore.tex"}
+				quest.tex = texes[scale-1]
+				quest.atlas = "images/mod_modifier_images.xml"
+			end
+			return quest
+		end,
+	}
 }
+
+
+local function RemoveQuest(tab,quest_name)
+	for k,v in ipairs(tab) do
+		if v.name == quest_name then
+			table.remove(tab,k)
+		end
+	end
+end
+
+if GLOBAL.TUNING.MOD_MODIFIER.FINISHED == 0 then
+	RemoveQuest(quests, "The Fixer")
+end
+
+if GLOBAL.TUNING.MOD_MODIFIER.MAX_AMOUNT_MODIFIERS < 3 then
+	RemoveQuest(quests, "The Ore Trader")
+end
 
 AddQuests(quests)

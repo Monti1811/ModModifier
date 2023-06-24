@@ -39,6 +39,7 @@ local function make_ore(name,anim,repairvalue)
 
     inst:AddComponent("tradable")
     inst.components.tradable.rocktribute = 9
+    inst.components.tradable.goldvalue = 3
 
     inst:AddComponent("bait")
 
