@@ -1,3 +1,5 @@
+local treasurechase_fns = require("modifier_util/treasurechase_fns")
+
 local assets =
 {
 	Asset("ANIM", "anim/schatztruhe.zip"),
@@ -7,151 +9,68 @@ local assets =
 local prefabs =
 {
 	"collapse_small",
+	"treasurechasechest",
+	"redgem",
+	"bluegem",
+	"purplegem",
+	"gears",
+	"marble",
+	"pigskin",
+	"multitool_axe_pickaxe",
+	"shovel_lunarplant",
+	"pickaxe_lunarplant",
+	"firestaff",
+	"icestaff",
+	"telestaff",
+	"minerhat",
+	"walrus_tusk",
+	"yellowgem",
+	"greengem",
+	"orangegem",
+	"yellowamulet",
+	"orangeamulet",
+	"greenamulet",
+	"dragonfruit",
+	"butter",
+	"powcake_spice_garlic",
+	"powcake_spice_sugar",
+	"powcake_spice_chili",
+	"powcake_spice_salt",
+	"sword_lunarplant",
+	"armor_lunarplant",
+	"lunarplanthat",
+	"staff_lunarplant",
+	"gift",
+	"opalpreciousgem",
+	"greenstaff",
+	"orangestaff",
+	"yellowstaff",
+	"opalstaff",
+	"armordragonfly",
+	"eyeturret_item",
+	"mandrake",
+	"alterguardianhat",
+	"armordreadstone",
+	"dreadstonehat",
+	"beequeenhat",
+	"purebrilliance",
+	"lunarplant_husk",
+	"soil_amender_fermented",
+
 }
-
-local treasure_list = {
-
-	beforeday100 = {
-		{"adamantit_ore", TUNING.MOD_MODIFIER.ADAMANTIT, 7},
-		{"redgem", 0.1, 10},
-		{"bluegem", 0.1, 10},
-		{"purplegem", 0.1, 10},
-		{"livinglog", 0.1, 10},
-		{"gears", 0.25, 6},
-	},
-
-	afterday100 = {
-		{"adamantit_ore", TUNING.MOD_MODIFIER.ADAMANTIT, 15},
-		{"yellowgem", 0.1, 3},
-		{"greengem", 0.1, 2},
-		{"orangegem", 0.1, 2},
-		{"livinglog", 0.1, 8},
-		{"gears", 0.25, 4},
-		{"dragonfruit", 0.3, 4},
-		{"yellowamulet", 0.05, 3},
-		{"orangeamulet", 0.05, 3},
-		{"purpleamulet", 0.05, 3},
-	},
-}
-
-local opponents_list = {
-
-	beforeday100 = {
-	
-		bosses = {
-
-		"spiderqueen",
-		"warg",
-
-		},
-
-		epics = {
-
-		
-		"leif",
-		"rook",
-		"bishop",
-		"knight",
-		"pigguard",
-
-		},
-
-		opponents = {
-
-		"spider",
-		"spider_warrior",
-		"spider_spitter",
-		"hound",
-		"frog",
-		"bee",
-
-		},
-
-	},
-
-	afterday100 = {
-	
-		bosses = {
-
-		"stalker",
-		"spat"
-
-		},
-
-		epics = {
-
-		"spiderqueen",
-		"leif",
-		"rook",
-		"bishop",
-		"knight",
-		"pigguard",
-		"koalefant_summer",
-		"warg",
-
-		},
-
-		opponents = {
-
-		"spider",
-		"spider_warrior",
-		"spider_spitter",
-		"spider_hider",
-		"spider_dropper",
-		"spider_moon",
-		"merm",
-		"mermguard",
-		"tentacle",
-		"tallbird",
-		"hound",
-		"clayhound",
-		"mutatedhound",
-		"walrus",
-		"bunnyman",
-		"beeguard",
-		"mushgnome",
-		"lightninggoat",
-
-		},
-
-	},
-}
-
-
-local digupfns = {
-	dig_up1 = function() end,
-	dig_up2 = function() end,
-	dig_up3 = function() end,
-	dig_up4 = function() end,
-	dig_up5 = function() end,
-}
-
-local function SpawnEnemies(inst,quantity,tab,wave)
-	local pos = Vector3(inst.Transform:GetWorldPosition())
-	for count = 1,quantity do
-		local _enemy = tab[math.random(1,#tab)]
-		local enemy = SpawnPrefab(_enemy)
-		if enemy.prefab == "lightninggoat" then
-			enemy:PushEvent("lightningstrike")
-		end
-   		enemy.persists = false
-		enemy.treasurechase_loc = pos
-		table.insert(wave,enemy)
-	end
-end
 
 local function NoHoles(pt)
 	local ents = TheSim:FindEntities(pt.x, pt.y, pt.z, 1, {"structure"})
 	if next(ents) == nil then
-    	return not TheWorld.Map:IsPointNearHole(pt)
-    else
-    	return false
-    end
+		return not TheWorld.Map:IsPointNearHole(pt)
+	else
+		return false
+	end
 end
 
 
 local function GetSpawnPoint(pt)
-	--print("GetSpawnPoint",pt)
+	--devprint("GetSpawnPoint",pt)
 	if not TheWorld.Map:IsAboveGroundAtPoint(pt:Get()) then
 		pt = FindNearbyLand(pt, 1) or pt
 	end
@@ -163,75 +82,141 @@ local function GetSpawnPoint(pt)
 	end
 end
 
-local function CheckWave(inst,num,digger)
-	for k,v in ipairs(inst["wave"..num]) do
-		local pos = GetSpawnPoint(inst:GetPosition()) or inst:GetPosition()
-		v.Transform:SetPosition(pos:Get())
-		if digger and v.components.combat then
-			v.components.combat:SetTarget(digger)
-		end
-	end
 
-	inst["check_wave"..num] = inst:DoPeriodicTask(3, function(inst)
+local treasure_list = TUNING.MOD_MODIFIER.TREASURE_LIST
+local opponents_list = TUNING.MOD_MODIFIER.TREASURECHASE_OPPONENT_LIST
+local diff_enemies = TUNING.MOD_MODIFIER.TREASURECHASE_DIFF_ENEMIES
 
-		digger = digger or GetClosestInstWithTag("player",inst,30)
-		local isdead = 0
-		for _,v in ipairs(inst["wave"..num]) do
-			if not v:IsValid() or not v.components.health or v.components.health:IsDead() then
-				isdead = isdead + 1
-			elseif v:IsValid() and v.components.combat then
-				if digger then
-					v.components.combat:SetTarget(digger)
-				end
-				if TUNING.MOD_MODIFIER.TREASURECHASEDIST > 0 and v.treasurechase_loc and v:GetDistanceSqToPoint(v.treasurechase_loc:Get()) > TUNING.MOD_MODIFIER.TREASURECHASEDIST then
-					SpawnPrefab("small_puff").Transform:SetPosition(v.Transform:GetWorldPosition()) 
-					v.Transform:SetPosition(v.treasurechase_loc:Get())
-				end
-			end
-		end
-		--[[for k,v in ipairs(inst["wave"..num]) do
-			print(k,v)
-			if v.components.health then
-				print("is dead:",v.components.health:IsDead())
-			end
-		end
-		print(isdead,#inst["wave"..num])]]
-		if isdead == #inst["wave"..num] then
-
-			inst:DoTaskInTime(5, digupfns["dig_up"..(num+1)] ,digger)
-			if inst["check_wave"..num] ~= nil then
-				inst["check_wave"..num]:Cancel()
-				inst["check_wave"..num] = nil
-			end	
-		end
-
-	end)
+local function MoreThanXDays(x, days)
+	return days > x and 1 or 0
 end
 
-digupfns.dig_up4 = function(inst)
-	TheNet:Announce("You won!")
-	if inst.check_wave3 ~= nil then
-		inst.check_wave3:Cancel()
-		inst.check_wave3 = nil
+local function getRandomDiff()
+	local days = TheWorld.state.cycles
+	local difficulties = {
+		[1] = math.max(200 - days * 4,0),
+		[2] = math.max(days * 2 - MoreThanXDays(50, days) * days * 4, 20),
+		[3] = math.min(math.max(days - 30, 0),80),
+	}
+	local res = weighted_random_choice(difficulties)
+	return res
+end
+
+local function SetDifficulty(inst, diff)
+	inst.diff = diff or getRandomDiff()
+end
+
+local function ChangeCombat(enemy)
+	enemy:AddTag("enemy_ally")
+	local old_CanTarget = enemy.replica.combat.CanTarget
+	enemy.replica.combat.CanTarget = function(self, target)
+		if target:HasTag("enemy_ally") then
+			return false
+		end
+		return old_CanTarget(self, target)
+	end
+	local old_DoAreaAttack = enemy.components.combat.DoAreaAttack
+	enemy.components.combat.DoAreaAttack = function(self, target, range, weapon, validfn, stimuli, excludetags, ...)
+		excludetags = excludetags or {}
+		table.insert(excludetags, "enemy_ally")
+		return old_DoAreaAttack(self, target, range, weapon, validfn, stimuli, excludetags, ...)
+	end
+	local old_targetfn = enemy.components.combat.targetfn
+	enemy.components.combat.targetfn = function(inst, ...)
+		local res = { old_targetfn(inst, ...) }
+		if res[1] and res[1]:HasTag("enemy_ally") then
+			return nil
+		end
+		return unpack(res)
+	end
+end
+
+local function MakeEnemyKind(enemy)
+	ChangeCombat(enemy)
+	if enemy.components.commander then
+		local old_AddSoldier = enemy.components.commander.AddSoldier
+		enemy.components.commander.AddSoldier = function(self, ent, ...)
+			old_AddSoldier(self, ent, ...)
+			ChangeCombat(ent)
+		end
+	end
+	if enemy.components.leader then
+		local old_AddFollower = enemy.components.leader.AddFollower
+		enemy.components.leader.AddFollower = function(self, follower, ...)
+			if self.followers[follower] == nil and follower.components.follower ~= nil then
+				ChangeCombat(follower)
+			end
+			old_AddFollower(self, follower, ...)
+		end
+	end
+end
+
+local function DebugMakeEnemies(inst, enemy_table)
+	enemy_table = enemy_table or opponents_list
+	local pos = Vector3(inst.Transform:GetWorldPosition())
+	for _, diff in ipairs(enemy_table) do
+		for type, enemies in pairs(diff) do
+			for _, prefab in ipairs(enemies) do
+				local enemy = SpawnPrefab(prefab)
+				if treasurechase_fns[prefab] ~= nil then
+					treasurechase_fns[prefab](enemy)
+				end
+				enemy.persists = false
+				enemy.treasurechase_loc = pos
+				MakeEnemyKind(enemy)
+				local pos_spawn = GetSpawnPoint(inst:GetPosition()) or inst:GetPosition()
+				enemy.Transform:SetPosition(pos_spawn:Get())
+			end
+		end
+	end
+end
+
+local function SpawnEnemies(inst,quantity,tab,wave)
+	if quantity == 0 then
+		return
+	end
+	local pos = Vector3(inst.Transform:GetWorldPosition())
+	for _ = 1,quantity do
+		local enemy_prefab = tab[math.random(1,#tab)]
+		local enemy = SpawnPrefab(enemy_prefab)
+		if treasurechase_fns[enemy_prefab] ~= nil then
+			treasurechase_fns[enemy_prefab](enemy)
+		end
+   		enemy.persists = false
+		enemy.treasurechase_loc = pos
+		MakeEnemyKind(enemy)
+		table.insert(wave,enemy)
+	end
+end
+
+local function Win(inst)
+	TheNet:Announce(STRINGS.MOD_MODIFIER.TREASURECHASE.ANNOUNCE_WIN)
+	if inst["check_wave"..inst.diff] ~= nil then
+		inst["check_wave"..inst.diff]:Cancel()
+		inst["check_wave"..inst.diff] = nil
 	end
 	SpawnPrefab("shadow_puff_large_front").Transform:SetPosition(inst:GetPosition():Get())
 	SpawnPrefab("collapse_small").Transform:SetPosition(inst:GetPosition():Get())
-	local chest = SpawnPrefab("treasurechest")
+	local chest = SpawnPrefab("treasurechasechest")
 	local pos = inst:GetPosition()
 	chest.Transform:SetPosition(pos:Get())
 	if chest.components.container then
-		local list = TheWorld.state.cycles < 100 and treasure_list.beforeday100 or treasure_list.afterday100
-		for k, v in pairs(list) do
-			for i = 1, v[3] do
+		local list = treasure_list[inst.diff]
+		for _, v in pairs(list) do
+			for _ = 1, v[3] do
 				if math.random() < v[2] then
-					chest.components.container:GiveItem(SpawnPrefab(v[1]))
+					local item = SpawnPrefab(v[1])
+					if v[4] ~= nil then
+						v[4](item)
+					end
+					chest.components.container:GiveItem(item)
 				end
 			end
 		end
 		if TUNING.MOD_MODIFIER.MORE_MODIFIERS == 1 then
 			local chance1 = math.random() * 100
-			local mod_8 = 0.16 * TUNING.MOD_MODIFIER.CHANCE_8 * TUNING.MOD_MODIFIER.PROB_HUNTS_BOSSES
-			local mod_9 = 0.16 * TUNING.MOD_MODIFIER.CHANCE_9 * TUNING.MOD_MODIFIER.PROB_HUNTS_BOSSES
+			local mod_8 = 0.16 * TUNING.MOD_MODIFIER.CHANCE_8 * TUNING.MOD_MODIFIER.PROB_HUNTS_BOSSES * inst.diff/2
+			local mod_9 = 0.16 * TUNING.MOD_MODIFIER.CHANCE_9 * TUNING.MOD_MODIFIER.PROB_HUNTS_BOSSES * inst.diff/2
 			local mod_num 
 			if chance1 < mod_8 then
 				mod_num = 8
@@ -245,110 +230,105 @@ digupfns.dig_up4 = function(inst)
 				if item_boss ~= nil and item_boss.components.mod_modifier then
 					local slot = 1
 					item_boss.components.mod_modifier:ChangeModifier(slot,nil,mod_num)
-					chest.components.container:GiveItem(item_boss)
+					local bundle = SpawnPrefab("gift")
+					bundle.components.unwrappable:WrapItems({ item_boss })
+					item_boss:Remove()
+					chest.components.container:GiveItem(bundle)
 				end
 			end
 		end
 	end
-	chest:RemoveComponent("burnable")
-	chest:RemoveComponent("propagator")
-	local players = TheSim:FindEntities(pos.x,pos.y,pos.z,30,{"player"})
-	for k,v in ipairs(players) do
-		if v.components.talker then
-			v.components.talker:Say(STRINGS.MOD_MODIFIER.TREASURECHASE.WIN)
+
+	for _, player in ipairs(AllPlayers) do
+		if inst:IsNear(player, 40) then
+			if player.components.talker then
+				player.components.talker:Say(STRINGS.MOD_MODIFIER.TREASURECHASE.WIN)
+			end
+			player:PushEvent("won_treasurechase", inst.diff)
 		end
-		v:PushEvent("won_treasurechase")
 	end
 	inst:Remove()
 end
 
+local dig_up_fn = function() end
 
-digupfns.dig_up3 = function(inst, digger) 
-	TheNet:Announce("The final Wave starts now! Kill all enemies!") 
-	inst.AnimState:PlayAnimation("wave3")
-	
-	if inst.check_wave2 ~= nil then
-		inst.check_wave2:Cancel()
-		inst.check_wave2 = nil
+local function CheckWave(inst,num,digger)
+	devprint("CheckWave", inst, num, digger)
+	for _,v in ipairs(inst["wave"..num]) do
+		if v:IsValid() then
+			local pos = GetSpawnPoint(inst:GetPosition()) or inst:GetPosition()
+			v.Transform:SetPosition(pos:Get())
+			if digger and v.components.combat then
+				v.components.combat:SetTarget(digger)
+			end
+		end
 	end
 
-	SpawnPrefab("shadow_puff_large_front").Transform:SetPosition(inst:GetPosition():Get())
-	--wave 1
-	digger = digger or GetClosestInstWithTag("player",inst,20)
+	inst["check_wave"..num] = inst:DoPeriodicTask(3, function(inst)
 
-	local count_enemies = math.random(math.floor(TUNING.MOD_MODIFIER.HUNTS*4),math.ceil(TUNING.MOD_MODIFIER.HUNTS*5))
-	local count_epics = math.random(math.floor(TUNING.MOD_MODIFIER.HUNTS*1),math.ceil(TUNING.MOD_MODIFIER.HUNTS*2))
-	local count_boss = math.random(math.floor(TUNING.MOD_MODIFIER.HUNTS*0),math.ceil(TUNING.MOD_MODIFIER.HUNTS*1))
+		digger = digger or FindClosestPlayerToInst(inst, 40, true)
+		local isdead = 0
+		for _,v in ipairs(inst["wave"..num]) do
+			if not v:IsValid() or not v.components.health or v.components.health:IsDead() then
+				isdead = isdead + 1
+			elseif v:IsValid() and v.components.combat then
+				if digger then
+					v.components.combat:SetTarget(digger)
+				end
+				if TUNING.MOD_MODIFIER.TREASURECHASEDIST > 0 and v.treasurechase_loc and v:GetDistanceSqToPoint(v.treasurechase_loc:Get()) > TUNING.MOD_MODIFIER.TREASURECHASEDIST then
+					SpawnPrefab("small_puff").Transform:SetPosition(v.Transform:GetWorldPosition())
+					v.Transform:SetPosition(v.treasurechase_loc:Get())
+				end
+			end
+		end
+		--[[for k,v in ipairs(inst["wave"..num]) do
+			print(k,v)
+			if v.components.health then
+				print("is dead:",v.components.health:IsDead())
+			end
+		end
+		print(isdead,#inst["wave"..num])]]
+		if isdead == #inst["wave"..num] then
+			if num == inst.diff + 1 then
+				inst:DoTaskInTime(5, Win)
+			else
+				inst:DoTaskInTime(5, dig_up_fn, num + 1, digger)
+			end
+			if inst["check_wave"..num] ~= nil then
+				inst["check_wave"..num]:Cancel()
+				inst["check_wave"..num] = nil
+			end
+			inst["wave"..num] = {}
+		end
 
-	if TheWorld.state.cycles < 100 then
-		SpawnEnemies(inst,count_enemies,opponents_list.beforeday100.opponents,inst.wave3)
-		SpawnEnemies(inst,count_epics,opponents_list.beforeday100.epics,inst.wave3)
-		SpawnEnemies(inst,count_boss,opponents_list.beforeday100.bosses,inst.wave3)
-	else
-		SpawnEnemies(inst,count_enemies,opponents_list.afterday100.opponents,inst.wave3)
-		SpawnEnemies(inst,count_epics,opponents_list.afterday100.epics,inst.wave3)
-		SpawnEnemies(inst,count_boss,opponents_list.afterday100.bosses,inst.wave3)
-	end
-
-	CheckWave(inst,3,digger)
+	end)
 end
 
-digupfns.dig_up2 = function(inst, digger) 
-	TheNet:Announce("Wave 2 starts now! Kill all enemies!")
-	inst.AnimState:PlayAnimation("wave2")
-
-	if inst.check_wave1 ~= nil then
-		inst.check_wave1:Cancel()
-		inst.check_wave1 = nil
-	end
-
-	SpawnPrefab("shadow_puff_large_front").Transform:SetPosition(inst:GetPosition():Get())
-	--wave 1
-	digger = digger or GetClosestInstWithTag("player",inst,20)
-
-	local count_enemies = math.random(math.floor(TUNING.MOD_MODIFIER.HUNTS*4),math.ceil(TUNING.MOD_MODIFIER.HUNTS*5))
-	local count_epics = math.random(math.floor(TUNING.MOD_MODIFIER.HUNTS*1),math.ceil(TUNING.MOD_MODIFIER.HUNTS*2))
-	local count_boss = math.random(math.floor(TUNING.MOD_MODIFIER.HUNTS*0),math.ceil(TUNING.MOD_MODIFIER.HUNTS*1))
-
-	if TheWorld.state.cycles < 100 then
-		SpawnEnemies(inst,count_enemies,opponents_list.beforeday100.opponents,inst.wave2)
-		SpawnEnemies(inst,count_epics,opponents_list.beforeday100.epics,inst.wave2)
-		--SpawnEnemies(inst,count_boss,opponents_list.beforeday100.bosses,inst.wave2)
-	else
-		SpawnEnemies(inst,count_enemies,opponents_list.afterday100.opponents,inst.wave2)
-		SpawnEnemies(inst,count_epics,opponents_list.afterday100.epics,inst.wave2)
-		--SpawnEnemies(inst,count_boss,opponents_list.afterday100.bosses,inst.wave2)
-	end
-
-	CheckWave(inst,2,digger)
-end
-
-digupfns.dig_up1 = function(inst, digger) 
+dig_up_fn = function(inst, num, digger)
+	devprint("dig_up_fn", inst, num, digger)
 	inst.waves_started = true
-	TheNet:Announce("Wave 1 starts now! Kill all enemies!")
-	SpawnPrefab("shadow_puff_large_front").Transform:SetPosition(inst:GetPosition():Get())
-	inst.AnimState:PlayAnimation("wave1")
-	--wave 1
-	digger = digger or GetClosestInstWithTag("player",inst,20)
-
-	local count_enemies = math.random(math.floor(TUNING.MOD_MODIFIER.HUNTS*4),math.ceil(TUNING.MOD_MODIFIER.HUNTS*6))
-	local count_epics = math.random(math.floor(TUNING.MOD_MODIFIER.HUNTS*0.5),math.ceil(TUNING.MOD_MODIFIER.HUNTS*2))
-	local count_boss = math.random(math.floor(TUNING.MOD_MODIFIER.HUNTS*0.5),math.ceil(TUNING.MOD_MODIFIER.HUNTS*1))
-
-	if TheWorld.state.cycles < 100 then
-		SpawnEnemies(inst,count_enemies,opponents_list.beforeday100.opponents,inst.wave1)
-		--SpawnEnemies(inst,count_epics,opponents_list.beforeday100.epics,inst.wave1)
-		--SpawnEnemies(inst,count_boss,opponents_list.beforeday100.bosses,inst.wave1)
+	inst.current_wave = num
+	if num == inst.diff + 1 then
+		TheNet:Announce(STRINGS.MOD_MODIFIER.TREASURECHASE.FINAL_WAVE)
 	else
-		SpawnEnemies(inst,count_enemies,opponents_list.afterday100.opponents,inst.wave1)
-		--SpawnEnemies(inst,count_epics,opponents_list.afterday100.epics,inst.wave1)
-		--SpawnEnemies(inst,count_boss,opponents_list.afterday100.bosses,inst.wave1)
+		TheNet:Announce(string.format(STRINGS.MOD_MODIFIER.TREASURECHASE.WAVE, num))
 	end
 
-	CheckWave(inst,1,digger)
+	SpawnPrefab("shadow_puff_large_front").Transform:SetPosition(inst:GetPosition():Get())
+	inst.AnimState:PlayAnimation("wave"..num.."_loop")
+
+	digger = digger or FindClosestPlayerToInst(inst, 40, true)
+
+	for k, v in pairs(opponents_list[inst.diff]) do
+		local amount = diff_enemies[inst.diff][num] and diff_enemies[inst.diff][num][k]
+		if amount then
+			local count = math.random(amount[1],amount[2])
+			SpawnEnemies(inst,count, v, inst["wave"..num])
+		end
+	end
+
+	CheckWave(inst, num, digger)
 end
-
-
 
 local function init(inst)
     if inst.icon == nil  then
@@ -356,37 +336,29 @@ local function init(inst)
         inst.icon.MiniMapEntity:SetIsFogRevealer(true)
         inst.icon:TrackEntity(inst)
     end
-    if TUNING.MOD_MODIFIER.FIRE_HOUNDS_ENABLED then
-		table.insert(opponents_list.beforeday100.opponents, "firehound")
-		table.insert(opponents_list.afterday100.opponents, "firehound")
-	end
-
-	if TUNING.MOD_MODIFIER.ICE_HOUNDS_ENABLED then
-		table.insert(opponents_list.beforeday100.opponents, "icehound")
-		table.insert(opponents_list.afterday100.opponents, "icehound")
+	if inst.diff == nil then
+		SetDifficulty(inst)
 	end
 end
 
 
 local function onsave(inst, data)
-	if inst.check_wave1 ~= nil then
-		data.check_wave1 = true
-	end
-	if inst.check_wave2 ~= nil then
-		data.check_wave2 = true
-	end
-	if inst.check_wave3 ~= nil then
-		data.check_wave3 = true
-	end
+	data.wave_num = inst.current_wave
+	data.difficulty = inst.diff
 end
 
 local function onload (inst,data)
 	if data ~= nil then
-		if data.check_wave1 ~= nil then
-			digupfns.dig_up1(inst)
-		end
-		if data.check_wave2 ~= nil then
-			digupfns.dig_up2(inst)
+		if data.difficulty ~= nil then
+			inst.diff = data.difficulty
+			if data.wave_num ~= nil then
+				inst:DoTaskInTime(5, function()
+					local digger = FindClosestPlayerToInst(inst, 20, true)
+					if digger then
+						dig_up_fn(inst, data.wave_num, digger)
+					end
+				end)
+			end
 		end
 	end
 end
@@ -411,7 +383,7 @@ local function fn(Sim)
 
     inst.AnimState:SetBank("schatztruhe")
     inst.AnimState:SetBuild("schatztruhe")
-    inst.AnimState:PlayAnimation("anim")
+    inst.AnimState:PlayAnimation("anim_loop")
 	
 	
 	inst.entity:SetPristine()
@@ -427,23 +399,27 @@ local function fn(Sim)
    	inst.wave1 = {}
  	inst.wave2 = {}
 	inst.wave3 = {}
+	inst.wave4 = {}
 
     inst:AddComponent("workable")
 	inst.components.workable:SetWorkAction(ACTIONS.DIG)
 	inst.components.workable:SetWorkLeft(8)
 	inst.components.workable:SetOnFinishCallback(function(inst, digger)
 		if inst.waves_started == false then 
-			digupfns.dig_up1(inst, digger)
+			dig_up_fn(inst, 1, digger)
 		end
 	end)
 	--Don't reactivate it!!! It will make problems if you restart the server during a wave
 	--inst.components.workable.savestate = true
 	
-	--inst.OnSave = onsave 
-    --inst.OnLoad = onload
+	inst.OnSave = onsave
+    inst.OnLoad = onload
+
+	inst.SetDifficulty = SetDifficulty
+	inst.DebugMakeEnemies = DebugMakeEnemies
 
 	inst:DoTaskInTime(0, init)
     return inst
 end
 
-return Prefab( "schatztruhe", fn, assets, prefabs )
+return Prefab("schatztruhe", fn, assets, prefabs)

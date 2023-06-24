@@ -15,13 +15,16 @@ local offsets = {
 }
 
 local function CheckForPassable(pt)
+    if rawget(_G, "IsOnWater") ~= nil and IsOnWater(pt.x, pt.y, pt.z, true, nil, true, true) then
+        return false
+    end
     for k, v in ipairs(offsets) do
         local passable = TheWorld.Map:IsPassableAtPoint(pt.x + v[1],pt.y + v[2],pt.z)
         if not passable then
             return false
         end
     end
-    local structures = TheSim:FindEntities(pt.x, pt.y, pt.z, 6, {"structure","birdblocker"})
+    local structures = TheSim:FindEntities(pt.x, pt.y, pt.z, 3, nil, nil, {"structure","birdblocker"})
     if #structures > 0 then
         return false
     end
@@ -29,16 +32,11 @@ local function CheckForPassable(pt)
 end 
 
 local function onread(inst,reader)
-    local old_treasures = TheSim:FindFirstEntityWithTag("schatztruhe")
-    if old_treasures ~= nil then
-        reader.components.talker:Say(STRINGS.MOD_MODIFIER.TREASURECHASE.ANOTHER_CHASE)
-        reader.sg:GoToState("idle")
-        return
-    end
 
     local pos = reader:GetPosition()
-    local offset = FindWalkableOffset(pos, math.random() * 360 * math.pi, math.random(300, 800), 500,nil,nil,CheckForPassable)
+    local offset = FindWalkableOffset(pos, math.random() * 360 * math.pi, math.random(300, 800), 500, false, nil, CheckForPassable)
     local treasure = SpawnPrefab("schatztruhe")
+    treasure:SetDifficulty(inst.diff)
     if offset then
         local spawn_pos = pos + offset
         treasure.Transform:SetPosition(spawn_pos:Get())
@@ -62,8 +60,39 @@ local function onread(inst,reader)
     inst:DoTaskInTime(1, function(inst) 
         inst:Remove() 
         reader.sg:GoToState("idle")
-        reader.components.talker:Say(STRINGS.MOD_MODIFIER.TREASURECHASE.LOOK_MAP)
+        --reader.components.talker:Say(STRINGS.MOD_MODIFIER.TREASURECHASE.LOOK_MAP)
     end)
+end
+
+local function MoreThanXDays(x, days)
+    return days > x and 1 or 0
+end
+
+local function getRandomDiff()
+    local days = TheWorld.state.cycles
+    local difficulties = {
+        [1] = math.max(200 - days * 4,0),
+        [2] = math.max(days * 2 - MoreThanXDays(50, days) * days * 4, 20),
+        [3] = math.min(math.max(days - 30, 0),80),
+    }
+    local res = weighted_random_choice(difficulties)
+    --devprint("getRandomDiff", difficulties[1],difficulties[2],difficulties[3], res)
+    return res
+end
+
+local function SetDifficulty(inst, diff)
+    inst.diff = diff or getRandomDiff()
+    inst.components.named:SetName(string.format("%s: %s", STRINGS.NAMES.SCHATZKARTE, STRINGS.MOD_MODIFIER.NAMES["SCHATZKARTE_DIFF_"..inst.diff]))
+end
+
+local function init(inst)
+    if inst.diff == nil then
+        SetDifficulty(inst)
+    end
+    if TheWorld.schatzkarten_zahl == nil then
+        TheWorld.schatzkarten_zahl = 0
+    end
+    TheWorld.schatzkarten_zahl = TheWorld.schatzkarten_zahl + 1
 end
 
 
@@ -88,13 +117,19 @@ local function fn(Sim)
 	inst.entity:SetPristine()
     if not TheWorld.ismastersim then
         return inst
-    end	
+    end
+
+    inst:AddComponent("named")
 	
     inst:AddComponent("simplebook")
     inst.components.simplebook.onreadfn = onread
     inst:AddComponent("inspectable")
 
     inst:AddComponent("inventoryitem")
+
+    inst.SetDifficulty = SetDifficulty
+
+    inst:DoTaskInTime(0, init)
 
 
     return inst
