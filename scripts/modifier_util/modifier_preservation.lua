@@ -39,7 +39,10 @@ local function AddPreservation(self,position,modifier)
         end
     end
 
-    self.values_modified[position] = string.format(STRINGS.MOD_MODIFIER.VALUES.PRESERVATION,tostring(math.floor(modifier * 100)))
+    local val = math.floor(modifier * 100)
+    val = self.inst:HasTag("fridge") and val * TUNING.PERISH_FRIDGE_MULT or val
+
+    self.values_modified[position] = string.format(STRINGS.MOD_MODIFIER.VALUES.PRESERVATION,tostring(val))
 end
 
 return AddPreservation
