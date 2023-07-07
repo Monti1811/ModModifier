@@ -140,7 +140,7 @@ end)
 
 local function TotalTable(table)
 	local max = 0
-	for k,v in pairs(table) do
+	for _,v in pairs(table) do
 		max = max + v
 	end
 	return max

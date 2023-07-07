@@ -70,11 +70,7 @@ end
 
 local function getRandomDiff()
     local days = TheWorld.state.cycles
-    local difficulties = {
-        [1] = math.max(200 - days * 4,0),
-        [2] = math.max(days * 2 - MoreThanXDays(50, days) * days * 4, 20),
-        [3] = math.min(math.max(days - 30, 0),80),
-    }
+    local difficulties = TUNING.MOD_MODIFIER.HUNTS_DIFF_FN[TUNING.MOD_MODIFIER.HUNTS_DIFFICULTY](days)
     local res = weighted_random_choice(difficulties)
     --devprint("getRandomDiff", difficulties[1],difficulties[2],difficulties[3], res)
     return res

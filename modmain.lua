@@ -91,6 +91,7 @@ GLOBAL.TUNING.MOD_MODIFIER.REALISTIC = GetModConfigData("REALISTIC") or 1
 GLOBAL.TUNING.MOD_MODIFIER.GLOWING = GetModConfigData("GLOWING") or 1
 GLOBAL.TUNING.MOD_MODIFIER.ADAMANTIT = GetModConfigData("ADAMANTIT") or 0.2
 GLOBAL.TUNING.MOD_MODIFIER.HUNTS = GetModConfigData("HUNTS") or 1
+GLOBAL.TUNING.MOD_MODIFIER.HUNTS_DIFFICULTY = GetModConfigData("HUNTS_DIFFICULTY") or 1
 GLOBAL.TUNING.MOD_MODIFIER.HUNTS_PROB = GetModConfigData("HUNTS_PROB") or 0.05
 GLOBAL.TUNING.MOD_MODIFIER.HUNTS_BOSSES = GetModConfigData("HUNTS_BOSSES")
 GLOBAL.TUNING.MOD_MODIFIER.FINISHED = GetModConfigData("FINISHED") or 0
@@ -343,14 +344,23 @@ end
 --STRINGS.TABS.ANVIL = "Reforging"
 
 local anvil_config = {placer = "anvil_placer",min_spacing = 3,atlas = "images/map_icons/anvil.xml",image = "anvil.tex"}
-local anvil = AddRecipe2("anvil", 
-	ANVIL_CONFIG == 0 and { 	Ingredient("flint", 10 ),	Ingredient("boards", 3),	Ingredient("cutstone", 2)} 		or
-	ANVIL_CONFIG == 1 and { 	Ingredient("rope", 3 ),		Ingredient("cutstone", 5),	Ingredient("goldnugget", 5)} 	or
-	ANVIL_CONFIG == 2 and { 	Ingredient("marble", 10 ),	Ingredient("redgem", 5),	Ingredient("purplegem", 3)} 	or
-	{ 	Ingredient("moonrocknugget", 10 ),Ingredient("thulecite", 5),Ingredient("livinglog", 5)}, 
-	(ANVIL_CONFIG == 0 or ANVIL_CONFIG == 1) and GLOBAL.TECH.SCIENCE_TWO or
-	ANVIL_CONFIG == 2 and GLOBAL.TECH.MAGIC_THREE or
-	GLOBAL.TECH.ANCIENT_FOUR,anvil_config,{"CRAFTING_STATION","STRUCTURES","PROTOTYPERS"})
+local ingredients = {
+	[0] = {Ingredient("flint", 10 ),	Ingredient("boards", 3),	Ingredient("cutstone", 2)},
+	[1] = {Ingredient("rope", 3 ),		Ingredient("cutstone", 5),	Ingredient("goldnugget", 5)},
+	[2] = {Ingredient("marble", 10 ),	Ingredient("redgem", 5),	Ingredient("purplegem", 3)},
+	[3] = {Ingredient("moonrocknugget", 10 ),Ingredient("thulecite", 5),Ingredient("livinglog", 5)},
+}
+local tech = {
+	[0] = GLOBAL.TECH.SCIENCE_TWO,
+	[1] = GLOBAL.TECH.SCIENCE_TWO,
+	[2] = GLOBAL.TECH.MAGIC_THREE,
+	[3] = GLOBAL.TECH.ANCIENT_FOUR,
+}
+local anvil = AddRecipe2("anvil",
+	ingredients[ANVIL_CONFIG],
+	tech[ANVIL_CONFIG],
+	anvil_config,
+	{"STRUCTURES", "PROTOTYPERS",})
 
 local anvilitemlist = GLOBAL.TUNING.MOD_MODIFIER.ANVILITEMLIST
 
@@ -1375,18 +1385,19 @@ end)]]
 -------------------------------------------Stategraph changes-------------------------------
 
 --Used to change the attack speed of weapons with efficiency attribute
-AddStategraphPostInit("wilson", function(sg)
+AddStategraphPostInit("wilson_client", function(sg)
 	local _attack = sg.states["attack"]
 	local _onenter = _attack.onenter
 	_attack.onenter = function(inst,...)
 		_onenter(inst,...)
-		local weapon = inst.components.inventory and inst.components.inventory:GetEquippedItem(GLOBAL.EQUIPSLOTS.HANDS)
-		if weapon and weapon.attack_speed_mod then 
-			local speed = weapon.attack_speed_mod
+		local weapon = inst.replica.inventory and inst.replica.inventory:GetEquippedItem(GLOBAL.EQUIPSLOTS.HANDS)
+		--devprint("on enter attack state", weapon, weapon and weapon.attack_speed_mod)
+		if weapon and weapon:HasTag("faster_attacker") and weapon.replica.mod_modifier and weapon.replica.mod_modifier._attackspeed then
+			local speed = weapon.replica.mod_modifier._attackspeed:value()
+			--devprint("attack state", speed, inst.sg.timeout, (inst.sg.timeout or 0.5)/speed)
 			inst.sg:SetTimeout((inst.sg.timeout or 0.5)/speed)
 			inst.AnimState:SetDeltaTimeMultiplier(speed)
-			--devprint(tostring(inst.sg.timeout/speed))
-			for k, v in pairs(_attack.timeline) do
+			for _, v in pairs(_attack.timeline) do
 				v.time = v.time/speed
 			end
 		end
@@ -1394,11 +1405,11 @@ AddStategraphPostInit("wilson", function(sg)
 	end
 	local _onexit = _attack.onexit
 	_attack.onexit = function(inst,...)
-		local weapon = inst.components.inventory and inst.components.inventory:GetEquippedItem(GLOBAL.EQUIPSLOTS.HANDS)
-		if weapon and weapon.attack_speed_mod then 
-			local speed = weapon.attack_speed_mod
+		local weapon = inst.replica.inventory and inst.replica.inventory:GetEquippedItem(GLOBAL.EQUIPSLOTS.HANDS)
+		if weapon and weapon:HasTag("faster_attacker") and weapon.replica.mod_modifier and weapon.replica.mod_modifier._attackspeed then
+			local speed = weapon.replica.mod_modifier._attackspeed:value()
 			inst.AnimState:SetDeltaTimeMultiplier(1)
-			for k, v in pairs(_attack.timeline) do
+			for _, v in pairs(_attack.timeline) do
 				v.time = v.time*speed
 			end
 		end
@@ -1480,8 +1491,8 @@ local function AddToBoss(inst)
 	for count = 1,maxhealth,2000 do
 		inst.components.lootdropper:AddChanceLoot("adamantit_ore", GLOBAL.TUNING.MOD_MODIFIER.ADAMANTIT)
 	end
-	if GLOBAL.TUNING.MOD_MODIFIER.HUNTS_BOSSES then
-		inst.components.lootdropper:AddChanceLoot("schatzkarte", GLOBAL.TUNING.MOD_MODIFIER.HUNTS_PROB)
+	if GLOBAL.TUNING.MOD_MODIFIER.HUNTS_BOSSES > 0 then
+		inst.components.lootdropper:AddChanceLoot("schatzkarte", GLOBAL.TUNING.MOD_MODIFIER.HUNTS_BOSSES)
 	end
 
 	if GLOBAL.TUNING.MOD_MODIFIER.MORE_MODIFIERS == 1 and inst.components.combat then
@@ -1713,6 +1724,60 @@ local function krampus_sack_fn(inst)
 	krampus_sack:Remove()
 end
 
+
+
+local function MoreThanXDays(x, days)
+	return days > x and 1 or 0
+end
+
+
+TUNING.MOD_MODIFIER.HUNTS_DIFF_FN = {
+	[1] = function(days) return {
+		[1] = math.max(200 - days * 4,0),
+		[2] = math.max(days * 2 - MoreThanXDays(50, days) * days * 4, 30),
+		[3] = math.min(math.max(days - 30, 0), 70),
+	} end,
+	[2] = function(days) return {
+		[1] = math.max(200 - days * 4, 50),
+		[2] = math.min(math.max(days/2, 0), 30),
+		[3] = math.min(math.max(days - 30, 0), 20),
+	} end,
+	[3] = function(days) return {
+		[1] = math.max(100 - days * 4,5),
+		[2] = math.min(math.max(days * 2, 0), 75),
+		[3] = math.min(math.max(days - 30, 0), 20),
+	} end,
+	[4] = function(days) return {
+		[1] = math.max(200 - days * 4,0),
+		[2] = math.max(days * 2 - MoreThanXDays(50, days) * days * 4, 10),
+		[3] = math.min(math.max(days - 30, 0), 90),
+	} end,
+	[5] = function() return {
+		[1] = 1,
+	} end,
+	[6] = function() return {
+		[1] = 7,
+		[2] = 2,
+		[3] = 1,
+	} end,
+	[7] = function() return {
+		[2] = 1,
+	} end,
+	[8] = function() return {
+		[1] = 1,
+		[2] = 7,
+		[3] = 2,
+	} end,
+	[9] = function() return {
+		[3] = 1,
+	} end,
+	[10] = function() return {
+		[1] = 1,
+		[2] = 2,
+		[3] = 7,
+	} end,
+}
+
 TUNING.MOD_MODIFIER.TREASURE_LIST = {
 
 	--easy =
@@ -1771,7 +1836,13 @@ TUNING.MOD_MODIFIER.TREASURE_LIST = {
 		{"beequeenhat", 0.05, 1},
 		{"purebrilliance", 0.2, 10},
 		{"lunarplant_husk", 0.2, 10},
+		{"horrorfuel", 0.2, 10},
+		{"voidcloth", 0.2, 10},
 		{"soil_amender_fermented", 0.2, 5},
+		{"voidclothhat", 0.1, 2},
+		{"armor_voidcloth", 0.1, 2},
+		{"voidcloth_scythe", 0.1, 1},
+		{"voidcloth_umbrella", 0.1, 1},
 	},
 }
 

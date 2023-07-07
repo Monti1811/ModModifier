@@ -99,7 +99,6 @@ local function MakeChest(name, bank, build, indestructible, master_postinit, pre
     local default_assets =
     {
         Asset("ANIM", "anim/"..build..".zip"),
-        Asset("ANIM", "anim/ui_chest_3x2.zip"),
     }
     assets = assets ~= nil and JoinArrays(assets, default_assets) or default_assets
 
