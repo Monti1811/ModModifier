@@ -36,6 +36,8 @@ local Mod_Modifier = Class(function(self, inst)
 	self._reticule = net_string(inst.GUID,"mod_modifier.reticule","reticule_dirty")
 	self._scale = net_float(inst.GUID,"mod_modifier.scale","scale_dirty")
 	self._scale:set(1)
+	self._attackspeed = net_float(inst.GUID,"mod_modifier.attackspeed","attackspeed_dirty")
+	self._attackspeed:set(1)
 	self._realistic_attributes = net_string(inst.GUID,"mod_modifier.realistic_attributes")
 
 	self.inst:ListenForEvent("scale_dirty", OnScaleDirty)

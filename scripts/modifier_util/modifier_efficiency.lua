@@ -33,7 +33,7 @@ local function AddEfficiency(self,position,modifier)
 	self.old_eff = {}
 	if self.inst.components.finiteuses then
 		if self.inst.components.finiteuses.consumption then
-			for k,v in pairs(actions) do
+			for _,v in pairs(actions) do
 				if self.inst.components.finiteuses.consumption[ACTIONS[v]] then
 					table.insert(curr_actions,v)
 					self.old_consumption[ACTIONS[v]] = self.old_consumption[ACTIONS[v]] or self.inst.components.finiteuses.consumption[ACTIONS[v]]
@@ -54,8 +54,42 @@ local function AddEfficiency(self,position,modifier)
 		self.inst.components.weapon.attackwearmultipliers:SetModifier(self.inst, (1/modifier),"mod_modifier_"..self.inst.prefab..position)
 		self.values_modified[position] = string.format(STRINGS.MOD_MODIFIER.VALUES.EFFICIENCY2,tostring(math.floor(modifier * 100)))
 		self.inst.attack_speed_mod = modifier
+		self.inst:AddTag("faster_attacker")
+		self.inst.replica.mod_modifier._attackspeed:set(modifier)
+		local origin_state
+		local function GiveAttackSpeed(inst, owner)
+			owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
+			if owner ~= nil and owner.components.combat ~= nil and owner.sg ~= nil and owner.sg.currentstate.name ~= "shield_block_end" and owner.equip_event_casted == nil then
+				owner.components.combat:SetAttackPeriod(owner.components.combat.min_attack_period / modifier)
+				origin_state = owner.sg.sg.states["attack"]
+				local new_state = deepcopy(origin_state)
+				local _onenter = new_state.onenter
+				new_state.onenter = function(inst,...)
+					_onenter(inst,...)
+					inst.sg:SetTimeout((inst.sg.timeout or 0.5)/modifier)
+					inst.AnimState:SetDeltaTimeMultiplier(modifier)
+				end
+				for _, v in pairs(new_state.timeline) do
+					v.time = v.time/modifier
+				end
+				owner.sg.sg.states["attack"] = new_state
+			end
+		end
+		self.inst.mod_modifier_equipfn[position] = GiveAttackSpeed
+		self.inst.mod_modifier_unequipfn[position] = function(inst, owner)
+			owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
+			if owner ~= nil and owner.components.combat ~= nil then
+				owner.components.combat:SetAttackPeriod(owner.components.combat.min_attack_period * modifier)
+				owner.sg.sg.states["attack"] = origin_state
+			end
+		end
+		local owner = self.inst.components.inventoryitem.owner
+		if self.inst.components.equippable.isequipped == true and owner ~= nil then
+			GiveAttackSpeed(self.inst,owner)
+		end
 		remove_fns.weapon = function(self)
 			self.inst.components.weapon.attackwearmultipliers:RemoveModifier(self.inst,"mod_modifier_"..self.inst.prefab..position)
+			self.inst:RemoveTag("faster_attacker")
 		end
 	end
 	if self.inst.components.tool then
