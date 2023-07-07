@@ -17,12 +17,13 @@ for k,v in pairs(string[language]) do
 end
 
 custom_functions["create x y times with rarity z with att a in slot b"] = function(player,amount,item,rarity,slot,attribute,quest_name)
+	rarity = rarity == type(number) and {rarity = true} or rarity
 	local amnt = GetCurrentAmount(player,quest_name)
 	local function OnForged(inst,data)
 		--devprint("onForged", inst, data.item, data.slot, data.mod, data.att)
 		if data and data.item then
 			if item == nil or item == data.item.prefab then
-				if rarity == nil or rarity == data.mod then
+				if rarity == nil or rarity[data.mod] then
 					if attribute == nil or attribute == data.att then
 						if slot == nil or slot == data.slot then
 							amnt = amnt + 1
@@ -614,7 +615,30 @@ local quests = {
 			end
 			return quest
 		end,
-	}
+	},
+	--13
+	{
+		name = "Lucky Guy",
+		victim = "",
+		counter_name = GetQuestString("Lucky Guy","COUNTER"),
+		description = GetQuestString("Lucky Guy","DESCRIPTION", 3, 3),
+		amount = 3,
+		rewards = {
+			recycled_8 = 1,
+			adamantit_ore = 4,
+		},
+		points = 2500,
+		start_fn = function(inst,amount,quest_name)
+			custom_functions["create x y times with rarity z with att a in slot b"](inst,amount,nil,
+					{[7] = true, [8] = true, [9] = true},
+					nil,nil,quest_name)
+		end,
+		onfinished = nil,
+		difficulty = 4,
+		tex = "anvil.tex",
+		atlas = "images/map_icons/anvil.xml",
+		hovertext = GetQuestString("Lucky Guy","HOVER", 3),
+	},
 }
 
 

@@ -76,6 +76,12 @@ return {
 			COUNTER = "%s",
 			HOVER = "Trade 5 %s to the pig king",
 		},
+		["Lucky Guy"] = {
+			NAME = "Lucky Guy",
+			DESCRIPTION = "I myself am quite a lucky guy, if I can say so... But I still couldn't manage to receive %s golden items. In my entire 40 years of my life I was only able to craft a single golden item. I think the constant is glitched, but if somebody can show me that it's still possible to achieve %s golden items, I will reward you!",
+			COUNTER = "Golden Items forged",
+			HOVER = "Forge %s golden items",
+		},
 	},
 	de = {
 		["The Legendary Weapon"] = {
@@ -153,6 +159,12 @@ return {
 			DESCRIPTION = "Der Schweinekönig hat verkündet, dass er 5 %s haben will! Wer als Erster seinen Wunsch erfüllt, wird mit einer großen Belohnung belohnt!",
 			COUNTER = "%s",
 			HOVER = "Handel mit 5 %s an den Schweinekönig",
+		},
+		["Lucky Guy"] = {
+			NAME = "Der Glückspilz",
+			DESCRIPTION = "Ich selbst bin ein ziemlicher Glückspilz, wenn ich das so sagen darf... Aber ich habe es trotzdem nicht geschafft, %s goldene Gegenstände zu erhalten. In den ganzen 40 Jahren meines Lebens habe ich nur einen einzigen goldenen Gegenstand herstellen können. Ich glaube, die Konstante ist geglitched, aber wenn mir jemand zeigen kann, dass es immer noch möglich ist, %s goldene Gegenstände zu erhalten, werde ich dich belohnen!",
+			COUNTER = "Goldene Gegenstände geschmiedet",
+			HOVER = "Schmiede %s goldene Gegenstände",
 		},
 	},
 	es = {
@@ -232,6 +244,12 @@ return {
 			COUNTER = "%s",
 			HOVER = "Comercio 5 %s al rey cerdo",
 		},
+		["Lucky Guy"] = {
+			NAME = "Tipo con suerte",
+			DESCRIPTION = "Yo mismo soy un tipo bastante afortunado, si puedo decirlo... Pero aún así no pude conseguir %s objetos dorados. En todos mis 40 años de vida sólo he sido capaz de crear un único objeto dorado. Creo que la constante tiene un glitch, pero si alguien puede demostrarme que todavía es posible conseguir %s objetos dorados, ¡le recompensaré!",
+			COUNTER = "Objetos de oro forjados",
+			HOVER = "Forja %s objetos de oro",
+		},
 	},
 	ch = {
 		["The Legendary Weapon"] = {
@@ -309,6 +327,12 @@ return {
 			DESCRIPTION = "猪王宣称他要5%s！谁先实现他的愿望，谁就能获得丰厚的奖励！谁能第一个实现他的愿望，谁就能获得丰厚的奖励!",
 			COUNTER = "%s",
 			HOVER = "向猪王交易5%s的股份",
+		},
+		["Lucky Guy"] = {
+			NAME = "幸运的家伙",
+			DESCRIPTION = "我自己是一个相当幸运的人，如果我可以这么说的话......但我仍然无法获得%的黄金物品。在我整个40年的生活中，我只能制作一件黄金物品。我认为这个常量是有缺陷的，但如果有人能告诉我仍然有可能获得%s黄金物品，我将奖励你！\"！",
+			COUNTER = "锻造的黄金物品",
+			HOVER = "锻造%s黄金物品",
 		},
 	},
 	fr = {
@@ -388,6 +412,12 @@ return {
 			COUNTER = "%s",
 			HOVER = "Échanger 5 %s avec le roi des porcs",
 		},
+		["Lucky Guy"] = {
+			NAME = "Le chanceux",
+			DESCRIPTION = "Je suis moi-même assez chanceux, si je puis dire... Mais je n'ai toujours pas réussi à recevoir %s d'objets en or. En 40 ans de vie, je n'ai réussi à fabriquer qu'un seul objet en or. Je pense que la constante est glitchée, mais si quelqu'un peut me montrer qu'il est encore possible d'obtenir %s d'objets en or, je vous récompenserai !",
+			COUNTER = "Objets en or forgés",
+			HOVER = "Forger %s objets en or",
+		},
 	},
 	ru = {
 		["The Legendary Weapon"] = {
@@ -465,6 +495,12 @@ return {
 			DESCRIPTION = "Король свиней объявил, что хочет получить 5 %s! Тот, кто первым исполнит его желание, получит большую награду!",
 			COUNTER = "%s",
 			HOVER = "Торговля 5 %s пользу свиного короля",
+		},
+		["Lucky Guy"] = {
+			NAME = "Счастливый парень",
+			DESCRIPTION = "Я сам довольно везучий парень, если можно так сказать... Но мне так и не удалось получить %s золотых предметов. За все 40 лет моей жизни я смог создать только один золотой предмет. Я думаю, что константа глючит, но если кто-то сможет показать мне, что все еще возможно получить %s золотых предметов, я вознагражу вас!",
+			COUNTER = "Золотые изделия кованые",
+			HOVER = "Выковать %s золотых изделий",
 		},
 	},
 }
