@@ -469,6 +469,10 @@ function Mod_Modifier:ModSpace(position,modifier)
 	local slots = containers.params[self.inst.prefab] and #containers.params[self.inst.prefab].widget.slotpos or self.inst.components.container.numslots
 	self.count = slots + modifier
 	self:SetBackpackSpace()
+	self.remove_fn[position] = function(self)
+		self.count = slots
+		self:SetBackpackSpace()
+	end
 	self.values_modified[position] = string.format(STRINGS.MOD_MODIFIER.VALUES.SPACE,(modifier > 0 and "+" or "")..tostring(modifier))
 	self:EndFn(position)
 end
