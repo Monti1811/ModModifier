@@ -195,7 +195,6 @@ local function alterguardian_phase3(enemy)
     enemy.event_listeners["phasetransition"] = nil
     enemy.event_listening["phasetransition"] = nil
     enemy.components.health:SetMaxHealth(4000)
-    --TODO: Wagstaff appears
     enemy:ListenForEvent("death", function()
         enemy:DoTaskInTime(0, function()
             if enemy:IsValid() then
@@ -264,6 +263,69 @@ local function moonmaw_dragonfly(enemy)
     enemy.components.health:SetMaxHealth(4000)
 end
 
+local function moonpig(enemy)
+    enemy:DoTaskInTime(2,function()
+        for _, node in ipairs(enemy.brain.bt.root.children) do
+            --Stop werepigs from dying
+            if node.name == "Parallel" and node.children[1].name == "Lost Moonbase" then
+                node.children[1].fn = function() return false end
+            end
+            --Stop werepigs from petrifying lavae
+            if node.name == "Parallel" and node.children[1].name == "Petrify" then
+                node.children[1].fn = function() return false end
+            end
+            --Stop werepigs from attacking moon base
+            if node.name == "Parallel" and node.children[1].name == "MoonCharge" then
+                node.children[1].fn = function() return false end
+            end
+        end
+    end)
+end
+
+local function mossling(enemy)
+    enemy.mother_dead = true
+    if enemy.components.herdmember.task then
+        enemy.components.herdmember.task:Cancel()
+        enemy.components.herdmember.task = nil
+    end
+    if enemy.worldstatewatching and enemy.worldstatewatching.isspring then
+        enemy:StopWatchingWorldState("ispring",enemy.worldstatewatching.isspring[1])
+    end
+    if enemy.shouldGoAway then
+        enemy.shouldGoAway = nil
+    end
+end
+
+local function lavae(enemy)
+    enemy:DoTaskInTime(2,function()
+        for _, node in ipairs(enemy.brain.bt.root.children) do
+            --Stop lavae from going home
+            if node.name == "Parallel" and node.children[1].name == "Reset Fight" then
+                node.children[1].fn = function() return false end
+            end
+        end
+    end)
+    enemy.components.combat:SetKeepTargetFunction(function(inst, target)
+        return inst.components.combat:CanTarget(target) and target:HasTag("player")
+    end)
+    enemy.components.combat:SetRetargetFunction(3, function(inst)
+        return FindEntity(
+                inst, TUNING.HOUND_TARGET_DIST,
+                function(guy)
+                    return guy:HasTag("player") and inst.components.combat:CanTarget(guy)
+                end, nil, { "wall", "enemy_ally" }) or nil
+    end)
+    if enemy.components.timer:TimerExists("selfdestruct") then
+        enemy.components.timer:SetTimeLeft("selfdestruct", 10000000)
+    else
+        enemy.components.timer:StartTimer("selfdestruct", 10000000)
+    end
+end
+
+local function monkey(enemy)
+    enemy:PushEvent("ms_forcenightmarestate", { duration = 10000000 })
+end
+
 
 return {
     lightninggoat = lightninggoat,
@@ -285,4 +347,8 @@ return {
     hoodedwidow = hoodedwidow,
     rook = rook,
     moonmaw_dragonfly = moonmaw_dragonfly,
+    moonpig = moonpig,
+    mossling = mossling,
+    lavae = lavae,
+    monkey = monkey,
 }

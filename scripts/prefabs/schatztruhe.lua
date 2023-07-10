@@ -148,20 +148,28 @@ local function MakeEnemyKind(enemy)
 end
 
 local function DebugMakeEnemies(inst, enemy_table)
-	enemy_table = enemy_table or opponents_list
 	local pos = Vector3(inst.Transform:GetWorldPosition())
-	for _, diff in ipairs(enemy_table) do
-		for type, enemies in pairs(diff) do
-			for _, prefab in ipairs(enemies) do
-				local enemy = SpawnPrefab(prefab)
-				if treasurechase_fns[prefab] ~= nil then
-					treasurechase_fns[prefab](enemy)
+	local function SpawnEnemy(prefab)
+		local enemy = SpawnPrefab(prefab)
+		if treasurechase_fns[prefab] ~= nil then
+			treasurechase_fns[prefab](enemy)
+		end
+		enemy.persists = false
+		enemy.treasurechase_loc = pos
+		MakeEnemyKind(enemy)
+		local pos_spawn = GetSpawnPoint(inst:GetPosition()) or inst:GetPosition()
+		enemy.Transform:SetPosition(pos_spawn:Get())
+	end
+	if enemy_table then
+		for _, prefab in ipairs(enemy_table) do
+			SpawnEnemy(prefab)
+		end
+	else
+		for _, diff in ipairs(opponents_list) do
+			for type, enemies in pairs(diff) do
+				for _, prefab in ipairs(enemies) do
+					SpawnEnemy(prefab)
 				end
-				enemy.persists = false
-				enemy.treasurechase_loc = pos
-				MakeEnemyKind(enemy)
-				local pos_spawn = GetSpawnPoint(inst:GetPosition()) or inst:GetPosition()
-				enemy.Transform:SetPosition(pos_spawn:Get())
 			end
 		end
 	end

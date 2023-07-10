@@ -1897,7 +1897,7 @@ TUNING.MOD_MODIFIER.TREASURECHASE_OPPONENT_LIST = {
 			"bat",
 			"molebat",
 			"squid",
-			-- "monkey", TODO make shadow version added
+			"monkey",
 		},
 
 	},
@@ -1927,9 +1927,13 @@ TUNING.MOD_MODIFIER.TREASURECHASE_OPPONENT_LIST = {
 			"worm",
 			"lightninggoat",
 			"grassgator",
-			-- "moonpig", TODO is directly killed
-			--"mossling", TODO Check that this works!
-			--"lavae", TODO check if this works
+			"moonpig",
+			"mossling",
+			"lavae",
+			"shadowthrall_wings",
+			"shadowthrall_horns",
+			"shadowthrall_hands",
+			"fused_shadeling",
 		},
 
 		opponents = {
@@ -1986,6 +1990,10 @@ TUNING.MOD_MODIFIER.TREASURECHASE_OPPONENT_LIST = {
 			"shadow_knight",
 			"shadow_bishop",
 			"shadow_rook",
+			"shadowthrall_wings",
+			"shadowthrall_horns",
+			"shadowthrall_hands",
+			"fused_shadeling",
 		},
 
 		opponents = {
