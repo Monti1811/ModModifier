@@ -1,5 +1,5 @@
 name = "Modifiers for Equippable Items"
-description = "Inspired by Terraria, here comes the modifiers for your weapons, clothes, amulets and more!\n\nUpdate 4.0 is out!\nComplete revamp of the forging process to make it easier. Check it out by clicking on the anvil!\n\nUpdate 3.0 is out!\nThe biggest update to date! Completely revamped the forging process, now you need to craft the items by standing near the anvil.\n4 new attributes: Magic,Lifeleech,Sanityaura and Hungerreduction. Have fun trying them out!\nYou can now disable specific attributes and disable the ability to have the same attribute twice on an item.\n\nUpdate 2.2 is out!\nAdded language config option and some small improvements.\n\nUpdate 2.1 is out! \nRework of the Efficiency Attribute to make it more valuable. Now especially good for fishing rods,tools and weapons."
+description = "Inspired by Terraria, here comes the modifiers for your weapons, clothes, amulets and more!\n\nUpdate 5.0: Revamped the treasure chases! Now in 3 difficulties, scaled to the age of the server! New and smarter enemies ! Another modifier was added, spoilage rate! Russian language was added to the possible languages!\n\nUpdate 4.0 is out!\nComplete revamp of the forging process to make it easier. Check it out by clicking on the anvil!\n\nUpdate 3.0 is out!\nThe biggest update to date! Completely revamped the forging process, now you need to craft the items by standing near the anvil.\n4 new attributes: Magic,Lifeleech,Sanityaura and Hungerreduction. Have fun trying them out!\nYou can now disable specific attributes and disable the ability to have the same attribute twice on an item.\n\nUpdate 2.2 is out!\nAdded language config option and some small improvements.\n\nUpdate 2.1 is out! \nRework of the Efficiency Attribute to make it more valuable. Now especially good for fishing rods,tools and weapons."
 author = "Monti"
 version = "5.0"
 
@@ -222,7 +222,7 @@ Title("Modifiers options",""),
     },
     {
         name = "CHANCE_8",
-        label = "Chance of getting Modifier Rainbow",
+        label = "Chance of Modifier Rainbow",
         hover = "Define the chances of getting a modifier of level Rainbow.",
         options = 
         {
@@ -241,7 +241,7 @@ Title("Modifiers options",""),
     },
     {
         name = "CHANCE_9",
-        label = "Chance of getting Modifier Glitch",
+        label = "Chance of Modifier Glitch",
         hover = "Define the chances of getting a modifier of level Glitch.",
         options = 
         {
@@ -393,10 +393,10 @@ Title("Hunts options", ""),
         hover = "Adjust which difficulty of treasure maps is found, percentages shown are when the server is old (E = Easy, M = Medium, D = Difficult).",
         options =
         {
-            {description = "Balanced", data = 1, hover = "Maps are adjusted to age of server (E=0,M=30,D=70)"},
-            {description = "Balanced Easy", data = 2, hover = "Maps are adjusted to age of server in direction easy (E=50,M=30,D=20)"},
-            {description = "Balanced Medium", data = 3, hover = "Maps are adjusted to age of server in direction medium (E=5,M=75,D=20)"},
-            {description = "Balanced Difficult", data = 4, hover = "Maps are adjusted to age of server in direction difficult (E=0,M=10,D=90)"},
+            {description = "Balanced", data = 1, hover = "Adjusted to age of server (E=0,M=30,D=70), will reach these gradually"},
+            {description = "Balanced Easy", data = 2, hover = "Adjusted to age of server, trend easy (E=50,M=30,D=20), will reach these gradually"},
+            {description = "Balanced Medium", data = 3, hover = "Adjusted to age of server, trend medium (E=5,M=75,D=20), will reach these gradually"},
+            {description = "Balanced Difficult", data = 4, hover = "Adjusted to age of server, trend difficult (E=0,M=10,D=90), will reach these gradually"},
             {description = "Only Easy", data = 5, hover = "Only easy treasure chases"},
             {description = "Mostly Easy", data = 6, hover = "Mostly easy treasure chases (E=70,M=20,D=10)"},
             {description = "Only Medium", data = 7, hover = "Only medium treasure chases"},
@@ -412,6 +412,7 @@ Title("Hunts options", ""),
         hover = "Adjust the amount of enemies of the treasure chases.",
         options = 
         {
+            {description = "Too Easy", data = 0.1, hover = "10% of enemies"},
             {description = "Very Easy", data = 0.3, hover = "30% of enemies"},
             {description = "Easy", data = 0.6, hover = "60% of enemies"},
             {description = "Normal", data = 1, hover = "100% of enemies "},

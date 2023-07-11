@@ -234,6 +234,7 @@ local dont_index = {
 	quagmire_network = true,
 	lavaarena_network = true,
 	rnelevitator = true,
+	snowball_throwable = true,
 }
 
 --Function to create an already nicely formatted list of all possible magic items
@@ -275,12 +276,19 @@ if GLOBAL.TUNING.MOD_MODIFIER.DEV_MODE then
 		end
 		not_prefabs_file:write("}\nreturn all_prefabs")	
 		print("now writing the changes")
-		devdumptable(prefabs)
-		local file = GLOBAL.io.open("prefabs.txt","w") 
+		local a = {}
+		for n in pairs(prefabs) do table.insert(a, n) end
+		table.sort(a)
+		local file = GLOBAL.io.open("prefabs.txt","w")
+		print(file)
 		file:write("local all_prefabs = {\n")
-		for k in pairs(prefabs) do
+		local string = "local all_prefabs = {\n"
+		for _,k in ipairs(a) do
+			string = string.."\n\t"..k.." = true,"
 			file:write("\t"..k.." = true,\n")	
-		end	
+		end
+		string = string.."}\nreturn all_prefabs"
+		print(string)
 		file:write("}\nreturn all_prefabs")	
 		file:close()
 	end)
