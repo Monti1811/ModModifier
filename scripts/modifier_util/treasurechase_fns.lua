@@ -270,7 +270,7 @@ local function moonpig(enemy)
             if node.name == "Parallel" and node.children[1].name == "Lost Moonbase" then
                 node.children[1].fn = function() return false end
             end
-            --Stop werepigs from petrifying lavae
+            --Stop werepigs from petrifying
             if node.name == "Parallel" and node.children[1].name == "Petrify" then
                 node.children[1].fn = function() return false end
             end
@@ -312,8 +312,8 @@ local function lavae(enemy)
         return FindEntity(
                 inst, TUNING.HOUND_TARGET_DIST,
                 function(guy)
-                    return guy:HasTag("player") and inst.components.combat:CanTarget(guy)
-                end, nil, { "wall", "enemy_ally" }) or nil
+                    return inst.components.combat:CanTarget(guy)
+                end, { "player" }) or nil
     end)
     if enemy.components.timer:TimerExists("selfdestruct") then
         enemy.components.timer:SetTimeLeft("selfdestruct", 10000000)

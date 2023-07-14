@@ -23,6 +23,7 @@ local Hungerreduction = require("modifier_util/modifier_hungerreduction")
 local Preservation = require("modifier_util/modifier_preservation")
 
 local attributes_name = deepcopy(TUNING.MOD_MODIFIER.ATTRIBUTES_NAMES)
+local has_more_modifiers = TUNING.MOD_MODIFIER.MORE_MODIFIERS == 0
 
 for i in pairs(attributes_name) do
 	if not TUNING.MOD_MODIFIER["ATTRIBUTE_"..i] then
@@ -81,7 +82,7 @@ local function initialdurability(self)
 end
 
 local function MoreModifiers(self)
-	if TUNING.MOD_MODIFIER.MORE_MODIFIERS == 0 then 
+	if has_more_modifiers then
 		return
 	end
 	for k,v in pairs(attributes) do
@@ -868,7 +869,7 @@ function Mod_Modifier:SetAllValues(tab)
 		if tab.modifiers then
 			self.modifiers = tab.modifiers
 		end
-		for count = 1,max_modifiers do
+		for count = 1, self.max_modifiers do
 			self:ChooseEquipment(count)
 		end
 	end
@@ -888,8 +889,13 @@ local function CheckIfAttributeExists(att)
 	end
 end
 
+local amount_modifiers = has_more_modifiers and 9 or 7
 function Mod_Modifier:ChangeModifier(position,att,num)
 	devprint("Mod_Modifier:ChangeModifier",position,att,num)
+	-- Set modifier num in between 1 and 9
+	if num then
+		num = math.min(amount_modifiers, math.max(1, num))
+	end
 	--Add a check to know that the item is currently being changed
 	self.reforged = true
 	--Remove all functions/values that were saved from the previous modifier (if they exist)
@@ -925,12 +931,12 @@ function Mod_Modifier:ChangeModifier(position,att,num)
 		self:ChooseEquipment(position)
 	elseif att then
 		local att_num = CheckIfAttributeExists(att)
-		devprint(att_num)
+		--devprint(att_num)
 		if att_num then
 			self.attributenumbers[position] = att_num
 			self.attributes[position] = att
 		else
-			devprint("giving random attribute")
+			--devprint("giving random attribute")
 			GiveRandomAttribute(self,position)
 		end
 		--devprint("before")
@@ -1006,7 +1012,7 @@ function Mod_Modifier:OnLoad(data)
 		end
 		if data.attributenumbers ~= nil then
 			self.attributenumbers = data.attributenumbers
-			for k,v in ipairs(self.attributenumbers) do
+			for _, v in ipairs(self.attributenumbers) do
 				if v == 2 then --check if is durability modifier and add the variable onloaded to set the correct durability
 					self.onloaded = true
 				end
@@ -1044,8 +1050,7 @@ function Mod_Modifier:OnLoad(data)
 			if table.contains(self.attributenumbers, 11) and self.inst.components.equippable and self.inst.components.equippable:IsEquipped() then
 				local owner = self.inst.components.inventoryitem.owner
 				if owner then
-					self.inst.components.equippable.onunequipfn(self.inst, owner)
-					self.inst.components.equippable.onequipfn(self.inst, owner)
+					self.inst.components.container:Open()
 				end
 			end
 

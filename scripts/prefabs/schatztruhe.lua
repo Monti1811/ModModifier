@@ -87,10 +87,6 @@ local treasure_list = TUNING.MOD_MODIFIER.TREASURE_LIST
 local opponents_list = TUNING.MOD_MODIFIER.TREASURECHASE_OPPONENT_LIST
 local diff_enemies = TUNING.MOD_MODIFIER.TREASURECHASE_DIFF_ENEMIES
 
-local function MoreThanXDays(x, days)
-	return days > x and 1 or 0
-end
-
 local function getRandomDiff()
 	local days = TheWorld.state.cycles
 	local difficulties = TUNING.MOD_MODIFIER.HUNTS_DIFF_FN[TUNING.MOD_MODIFIER.HUNTS_DIFFICULTY](days)

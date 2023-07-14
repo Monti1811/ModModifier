@@ -32,7 +32,9 @@ local function CheckForPassable(pt)
 end 
 
 local function onread(inst,reader)
-
+    if inst.hasread then
+        return
+    end
     local pos = reader:GetPosition()
     local offset = FindWalkableOffset(pos, math.random() * 360 * math.pi, math.random(300, 800), 500, false, nil, CheckForPassable)
     local treasure = SpawnPrefab("schatztruhe")
@@ -55,17 +57,13 @@ local function onread(inst,reader)
         end
     end 
 
-
+    inst.hasread = true
     
     inst:DoTaskInTime(1, function(inst) 
         inst:Remove() 
         reader.sg:GoToState("idle")
         --reader.components.talker:Say(STRINGS.MOD_MODIFIER.TREASURECHASE.LOOK_MAP)
     end)
-end
-
-local function MoreThanXDays(x, days)
-    return days > x and 1 or 0
 end
 
 local function getRandomDiff()

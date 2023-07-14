@@ -60,8 +60,8 @@ local function ReForge(inst, player, slot, attribute, recycled, realistic)
 		if not table.contains(possible_attributes,attribute_list[attribute]) then
 			chosen_attribute_num,attribute = item.components.mod_modifier:GiveRealisticAttribute()
 		end
-		devprint(chosen_attribute_num,attribute)
-		devdumptable(possible_attributes)
+		--devprint(chosen_attribute_num,attribute)
+		--devdumptable(possible_attributes)
 	end
 	devprint("SetNewModifiers",item,slot,attribute, recycled and highermodifier[recycled])
 	SetNewModifiers(item,slot,attribute, recycled and highermodifier[recycled])
@@ -222,7 +222,7 @@ local function fn()
 		devprint("onactivate", inst, doer, recipe)
 		if recipe then
 			local recipe_values = string.split(recipe.name, "@")
-			devdumptable(recipe_values)
+			--devdumptable(recipe_values)
 			local slot = tonumber(recipe_values[2])
 			local recycled = tonumber(recipe_values[3])
 			if recipe_values[1] == "randommodrealistic" then
@@ -239,9 +239,8 @@ local function fn()
 				--devprint("random_mod", inst,doer,slot,attribute)
 				ReForge(inst,doer,slot,attribute,recycled)
 			else
-
 				local attribute = TUNING.MOD_MODIFIER.ANVILITEMLIST[recipe_values[1]] and TUNING.MOD_MODIFIER.ANVILITEMLIST[recipe_values[1]][1]
-				devprint(recipe.name,slot,attribute,recipe.recycled)
+				--devprint(recipe.name,slot,attribute,recipe.recycled)
 				ReForge(inst,doer,slot,attribute,recycled)
 			end
 		end
