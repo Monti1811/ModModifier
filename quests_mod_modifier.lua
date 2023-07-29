@@ -17,7 +17,8 @@ for k,v in pairs(string[language]) do
 end
 
 custom_functions["create x y times with rarity z with att a in slot b"] = function(player,amount,item,rarity,slot,attribute,quest_name)
-	rarity = rarity == type(number) and {rarity = true} or rarity
+	rarity = type(rarity) == "number" and {rarity = true} or rarity
+	devprint("custom_functions[\"create x y times with rarity z with att a in slot b\"]", player,amount,item,rarity,slot,attribute,quest_name)
 	local amnt = GetCurrentAmount(player,quest_name)
 	local function OnForged(inst,data)
 		--devprint("onForged", inst, data.item, data.slot, data.mod, data.att)
@@ -230,7 +231,7 @@ local quests = {
 	description = GetQuestString("The Forging Apprentice","DESCRIPTION"),
 	amount = 3,		
 	rewards = {
-		adamantit_ore = 1, 
+		adamantit_ore = 2,
 		hammer = 1,
 		}, 
 	points = 125, 
@@ -586,7 +587,7 @@ local quests = {
 			}
 			custom_functions["trade x amount of item y with pigking"](inst, amount, ore[scale], quest_name)
 		end,
-		difficulty = 1,
+		difficulty = 3,
 		tex = "goldnugget.tex",
 		atlas = "images/mod_modifier_images.xml",
 		hovertext = GetQuestString("The Ore Trader","HOVER", string[language]["The Ore Trader"][1]),

@@ -143,13 +143,13 @@ return {
 			HOVER = "Repariere 5 Gegenstände mit Adamantit-Erz",
 		},
 		["A Specific Treasure"] = {
-			"einfach",
-			"mittel",
-			"schwierig",
+			"Einfache",
+			"Mittlere",
+			"Schwierige",
 			NAME = "Ein besonderer Schatz",
 			DESCRIPTION = "Ich habe einen Informanten, der mich wissen ließ, dass es eine Schatzkarte gibt, die als %s eingestuft ist. Ich möchte, dass du herausfindest, ob die Gerüchte wahr sind! Finde den Schatz und besiege alle Monster, die ihn verteidigen!",
-			COUNTER = "%s-Schatzsuche",
-			HOVER = "Gewinn 1 %s Schatzsuche",
+			COUNTER = "%s Schatzsuche",
+			HOVER = "Gewinne 1 %s Schatzsuche",
 		},
 		["The Ore Trader"] = {
 			"Goldklumpen",
@@ -396,7 +396,7 @@ return {
 		},
 		["A Specific Treasure"] = {
 			"facile",
-			"moyen",
+			"moyenne",
 			"difficile",
 			NAME = "Un trésor spécifique",
 			DESCRIPTION = "J'ai un informateur qui m'a fait savoir qu'il existe une carte au trésor qui est classée comme %s. Je veux que vous découvriez si les rumeurs sont vraies ! Trouvez le trésor et battez tous les monstres qui le défendent !",
