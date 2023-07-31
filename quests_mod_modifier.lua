@@ -132,6 +132,15 @@ local function MakeQuest(name, victim, amount, rewards, points, start_fn, end_fn
 	end
 end
 
+local function customUnpack(tab)
+	local i, v = GLOBAL.next(tab)
+	if not i or not v then
+		return
+	end
+	tab[i] = nil
+	return v, customUnpack(tab)
+end
+
 local quests = {
 	--1
 	{
@@ -273,7 +282,7 @@ local quests = {
 	start_fn = function(inst, amount, quest_name)
 		local function GetModifier(item)
 			if item and item.components.mod_modifier and item.components.mod_modifier.numbers and GLOBAL.next(item.components.mod_modifier.numbers) ~= nil then
-				local ret = math.max(GLOBAL.unpack(item.components.mod_modifier.numbers)) >= 7 and 1 or 0
+				local ret = math.max(customUnpack(GLOBAL.shallowcopy(item.components.mod_modifier.numbers))) >= 7 and 1 or 0
 				return ret
 			end
 			return 0
@@ -322,7 +331,7 @@ local quests = {
 	start_fn = function(inst, amount, quest_name)
 		local function GetModifier(item)
 			if item and item.components.mod_modifier and item.components.mod_modifier.numbers and GLOBAL.next(item.components.mod_modifier.numbers) ~= nil then
-				local ret = math.min(GLOBAL.unpack(item.components.mod_modifier.numbers)) == 1 and 1 or 0
+				local ret = math.min(customUnpack(GLOBAL.shallowcopy(item.components.mod_modifier.numbers))) == 1 and 1 or 0
 				return ret
 			end
 			return 0

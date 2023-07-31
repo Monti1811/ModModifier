@@ -1,7 +1,7 @@
 name = "Modifiers for Equippable Items"
 description = "Inspired by Terraria, here comes the modifiers for your weapons, clothes, amulets and more!\n\nUpdate 5.0: Revamped the treasure chases! Now in 3 difficulties, scaled to the age of the server! New and smarter enemies ! Another modifier was added, spoilage rate! Russian language was added to the possible languages!\n\nUpdate 4.0 is out!\nComplete revamp of the forging process to make it easier. Check it out by clicking on the anvil!\n\nUpdate 3.0 is out!\nThe biggest update to date! Completely revamped the forging process, now you need to craft the items by standing near the anvil.\n4 new attributes: Magic,Lifeleech,Sanityaura and Hungerreduction. Have fun trying them out!\nYou can now disable specific attributes and disable the ability to have the same attribute twice on an item.\n\nUpdate 2.2 is out!\nAdded language config option and some small improvements.\n\nUpdate 2.1 is out! \nRework of the Efficiency Attribute to make it more valuable. Now especially good for fishing rods,tools and weapons."
 author = "Monti"
-version = "5.0"
+version = "5.0.2"
 
 forumthread = ""
 api_version = 10
