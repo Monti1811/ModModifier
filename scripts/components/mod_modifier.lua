@@ -23,7 +23,7 @@ local Hungerreduction = require("modifier_util/modifier_hungerreduction")
 local Preservation = require("modifier_util/modifier_preservation")
 
 local attributes_name = deepcopy(TUNING.MOD_MODIFIER.ATTRIBUTES_NAMES)
-local has_more_modifiers = TUNING.MOD_MODIFIER.MORE_MODIFIERS == 0
+local has_more_modifiers = TUNING.MOD_MODIFIER.MORE_MODIFIERS == 1
 
 for i in pairs(attributes_name) do
 	if not TUNING.MOD_MODIFIER["ATTRIBUTE_"..i] then
@@ -81,8 +81,8 @@ local function initialdurability(self)
 	end
 end
 
-local function MoreModifiers(self)
-	if has_more_modifiers then
+local function MoreModifiers()
+	if not has_more_modifiers then
 		return
 	end
 	for k,v in pairs(attributes) do
@@ -122,7 +122,7 @@ local Mod_Modifier = Class(function(self, inst)
     self.data = {}
     self.remove_fn = {}
 
-    MoreModifiers(self)
+    MoreModifiers()
 
 end,
 nil,

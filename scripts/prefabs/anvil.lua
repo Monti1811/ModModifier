@@ -40,7 +40,8 @@ local attribute_list = {
 
 local function SetNewModifiers(item,slot,chosen_attribute,chances)
 	local mod_num = chances and weighted_random_choice(chances) or nil
-	--print("SetNewModifiers",item,slot,chosen_attribute,chances,mod_num)
+	devprint("SetNewModifiers",item,slot,chosen_attribute,chances,mod_num)
+	--devdumptable(chances)
 	item.components.mod_modifier:ChangeModifier(slot,chosen_attribute,mod_num)
 end
 
@@ -63,7 +64,7 @@ local function ReForge(inst, player, slot, attribute, recycled, realistic)
 		--devprint(chosen_attribute_num,attribute)
 		--devdumptable(possible_attributes)
 	end
-	devprint("SetNewModifiers",item,slot,attribute, recycled and highermodifier[recycled])
+	--devprint("SetNewModifiers",item,slot,attribute, recycled and highermodifier[recycled])
 	SetNewModifiers(item,slot,attribute, recycled and highermodifier[recycled])
 
 	if not TUNING.MOD_MODIFIER.DURABILITY then
