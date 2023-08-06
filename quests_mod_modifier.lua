@@ -588,10 +588,10 @@ local quests = {
 		points = 125,
 		start_fn = function(inst,amount,quest_name)
 			local data = inst.components.quest_component.quests[quest_name] and inst.components.quest_component.quests[quest_name].custom_vars
-			local scale = data and data.scale or 1
+			local scale = data and data.scale or 2
 			local ore = {
 				"goldnugget",
-				"adamantite_ore",
+				"adamantit_ore",
 				"chlorophyte_ore",
 			}
 			custom_functions["trade x amount of item y with pigking"](inst, amount, ore[scale], quest_name)
