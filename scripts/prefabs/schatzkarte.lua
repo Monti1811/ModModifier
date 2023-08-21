@@ -89,6 +89,17 @@ local function init(inst)
     TheWorld.schatzkarten_zahl = TheWorld.schatzkarten_zahl + 1
 end
 
+local function OnSave(inst, data)
+    data.diff = inst.diff
+end
+
+local function OnLoad(inst,data)
+    if data ~= nil then
+        if data.difficulty ~= nil then
+            inst.diff = data.difficulty
+        end
+    end
+end
 
 local function fn(Sim)
 	local inst = CreateEntity()
@@ -124,6 +135,9 @@ local function fn(Sim)
     inst.SetDifficulty = SetDifficulty
 
     inst:DoTaskInTime(0, init)
+
+    inst.OnLoad = OnLoad
+    inst.OnSave = OnSave
 
 
     return inst

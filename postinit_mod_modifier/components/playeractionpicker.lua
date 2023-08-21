@@ -1,0 +1,42 @@
+if GLOBAL.TUNING.MOD_MODIFIER.RETICULE then
+
+    -- We need to still to let the player do the normal castspell for a target if they also have an aoe spell, this is done here
+    local function getAOEAction(all_actions)
+        for index, action in ipairs(all_actions) do
+            if action.action == GLOBAL.ACTIONS.CASTSPELL then
+                return action
+            end
+        end
+    end
+
+    AddComponentPostInit("playeractionpicker", function(self)
+        local old_DoGetMouseActions = self.DoGetMouseActions
+        function self:DoGetMouseActions(position, target, spellbook, ...)
+            local lmb, rmb = old_DoGetMouseActions(self, position, target, spellbook, ...)
+            if rmb == nil then
+                local isaoetargeting = self.inst.components.playercontroller:IsAOETargeting()
+                local wantsdualaoetargeting = not isaoetargeting and self.inst.components.playercontroller:HasDualAOETargeting()
+                if position == nil then
+                    if GLOBAL.TheInput:GetHUDEntityUnderMouse() ~= nil then
+                        return
+                    end
+                    if isaoetargeting then
+                        position = self.inst.components.playercontroller:GetAOETargetingPos()
+                    else
+                        position = GLOBAL.TheInput:GetWorldPosition()
+                        target = target or GLOBAL.TheInput:GetWorldEntityUnderMouse()
+                    end
+                end
+                local cansee
+                if target ~= nil then
+                    cansee = target == self.inst or GLOBAL.CanEntitySeeTarget(self.inst, target)
+                    if cansee and wantsdualaoetargeting then
+                        local all_actions = self:GetRightClickActions(position, target, spellbook)
+                        rmb = getAOEAction(all_actions)
+                    end
+                end
+            end
+            return lmb, rmb
+        end
+    end)
+end

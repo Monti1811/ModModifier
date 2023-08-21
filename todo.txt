@@ -1,10 +1,20 @@
---there may be a bug when loading the game with equipped items with modifiers that use sourcemodifierlist, where the previous modifier is not correctly removed during load of the world.
-ex:
-[00:13:54]: 	K: 	116341 - regenbogenamulet	 V: 	table: 0000000020C4D3E0	
-[00:13:54]: 		K: 	modifiers	 V: 	table: 0000000020C4D980	
-[00:13:54]: 			K: 	mod_modifier_1163411	 V: 	0.2	
-[00:13:54]: 		K: 	onremove	 V: 	function: 00000000110FD070	
-[00:13:54]: 	K: 	118805 - regenbogenamulet(LIMBO)	 V: 	table: 000000006B35D460	
-[00:13:54]: 		K: 	modifiers	 V: 	table: 000000006B35DCD0	
-[00:13:54]: 			K: 	mod_modifier_1188051	 V: 	0.2	
-[00:13:54]: 		K: 	onremove	 V: 	function: 000000000C3377B0	
+more modifier ideas:
+-crit chance
+-leveling items
+-dodge chance
+-like magic but for melee special abilities
+
+
+
+HOWTO:
+add new attributes:
+	-add AttributeBool to modinfo.lua
+	-add strings in VALUES, RECIPES and ATTRIBUTES
+	-add file that does the mod in modifier_util.lua and require it in mod_modifier.lua
+	-add attribute to GLOBAL.TUNING.MOD_MODIFIER.ANVILITEMLIST
+	-add attribute to GLOBAL.TUNING.MOD_MODIFIER.ATTRIBUTES_NAMES
+	-add the realistic equipments to attributes_equipments in mod_modifier.lua
+	-add attribute name to ModFunctions in mod_modifier.lua
+	-add function named like attribute in ModFunctions in mod_modifier.lua
+	-add values of attribute to modifier_tuning.lua
+	-add names of attributes to attributes and more_modifiers_table in attributes.lua
