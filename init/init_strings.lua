@@ -1,6 +1,3 @@
-local require = GLOBAL.require
-local STRINGS = GLOBAL.STRINGS
-
 --------------------------Strings----------------------------------------------
 
 local strings = require("modifier_strings/strings")

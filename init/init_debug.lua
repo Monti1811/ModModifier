@@ -1,5 +1,3 @@
-local EQUIPSLOTS = GLOBAL.EQUIPSLOTS
-
 local output = false
 
 ------------------------------------Debug helpers------------------------------------------------------

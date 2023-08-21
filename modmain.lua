@@ -39,6 +39,7 @@ modimport("init/init_colours.lua")
 modimport("init/init_loading_tips.lua")
 modimport("init/init_treasurechases.lua")
 modimport("init/init_widgets.lua")
+modimport("init/init_mod_modifier.lua")
 
 --All bigger postinits
 modimport("postinit/postinit_bosses.lua")
@@ -63,6 +64,7 @@ modimport("postinit/components/sewing.lua")
 
 --All prefab postinits
 modimport("postinit/prefabs/world.lua")
+modimport("postinit/prefabs/player.lua")
 
 --All screen postinits
 modimport("postinit/screens/playerhud.lua")

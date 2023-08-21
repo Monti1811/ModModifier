@@ -1,4 +1,3 @@
-local COLOURS_CONFIG = GetModConfigData("COLOURS")
 local unpack = GLOBAL.unpack
 
 -----------------------------------------ItemTile Colour Changes---------------------------------

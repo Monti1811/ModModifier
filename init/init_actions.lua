@@ -1,5 +1,3 @@
-local EQUIPSLOTS = GLOBAL.EQUIPSLOTS
-
 ----------------------------Actions---------------------------------------------------
 
 local MODIFIER_REPAIR = GLOBAL.Action({ mount_valid=false, encumbered_valid=false })

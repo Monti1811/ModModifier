@@ -1,7 +1,16 @@
+require = GLOBAL.require
+STRINGS = GLOBAL.STRINGS
+Vector3 = GLOBAL.Vector3
+containers = require "containers"
+unpack = GLOBAL.unpack
+Image = require "widgets/image"
+EQUIPSLOTS = GLOBAL.EQUIPSLOTS
+TUNING = GLOBAL.TUNING
+
 -------------------------------Mod Configs-------------------------------------
 
-local COLOURS_CONFIG = GetModConfigData("COLOURS")
-local ANVIL_CONFIG = GetModConfigData("ANVIL")
+COLOURS_CONFIG = GetModConfigData("COLOURS")
+ANVIL_CONFIG = GetModConfigData("ANVIL")
 GLOBAL.TUNING.MOD_MODIFIER = {}
 GLOBAL.TUNING.MOD_MODIFIER.CHANCE_MODIFIER = GetModConfigData("CHANCE_MODIFIER") or 1
 GLOBAL.TUNING.MOD_MODIFIER.CHANCE_MODIFIER2 = GetModConfigData("CHANCE_MODIFIER2") or 0.05
