@@ -48,12 +48,13 @@ local function AddModifier(inst)
 
     inst.mod_modifier_equipfn = {}
     inst.mod_modifier_unequipfn = {}
+    inst.mod_modifier_active = {}
 
     inst:DoTaskInTime(0.1, function(inst)
         if inst.components.mod_modifier.already_tried_to_add_mod ~= true then
-            if inst.components.mod_modifier.hasmods[1] ~= true and math.random() <= GLOBAL.TUNING.MOD_MODIFIER.CHANCE_MODIFIER then
+            if inst.components.mod_modifier.hasmods[1] ~= true and math.random() <= TUNING.MOD_MODIFIER.CHANCE_MODIFIER then
                 inst.components.mod_modifier:AddModifier(1)
-                if GLOBAL.TUNING.MOD_MODIFIER.MAX_AMOUNT_MODIFIERS > 1 and inst.components.mod_modifier.hasmods[2] ~= true and math.random() <= GLOBAL.TUNING.MOD_MODIFIER.CHANCE_MODIFIER2 then
+                if TUNING.MOD_MODIFIER.MAX_AMOUNT_MODIFIERS > 1 and inst.components.mod_modifier.hasmods[2] ~= true and math.random() <= TUNING.MOD_MODIFIER.CHANCE_MODIFIER2 then
                     inst.components.mod_modifier:AddModifier(2)
                 end
             end
@@ -65,8 +66,11 @@ local function AddModifier(inst)
     local old_onequip = inst.components.equippable.onequipfn or function() end
     local function OnEquip(inst,owner,...)
         local ret = old_onequip(inst,owner,...)
-        for _,fn in pairs(inst.mod_modifier_equipfn) do
-            fn(inst,owner,...)
+        for position,fn in pairs(inst.mod_modifier_equipfn) do
+            if not inst.mod_modifier_active[position] then
+                fn(inst,owner,...)
+                inst.mod_modifier_active[position] = true
+            end
         end
         return ret
     end
@@ -76,8 +80,11 @@ local function AddModifier(inst)
     local old_onunequip = inst.components.equippable.onunequipfn or function() end
     local function OnUnEquip(inst,owner,...)
         local ret = old_onunequip(inst,owner,...)
-        for _,fn in pairs(inst.mod_modifier_unequipfn) do
-            fn(inst,owner,...)
+        for position,fn in pairs(inst.mod_modifier_unequipfn) do
+            if inst.mod_modifier_active[position] then
+                fn(inst,owner,...)
+                inst.mod_modifier_active[position] = nil
+            end
         end
         return ret
     end

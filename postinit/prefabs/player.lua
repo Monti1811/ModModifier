@@ -1,3 +1,4 @@
+--[[
 if EQUIPSLOTS.NECK or EQUIPSLOTS.BACK or EQUIPSLOTS.WAIST then
     local function FixForExtraEquipSlots(inst)
         inst:DoTaskInTime(0, function()
@@ -46,3 +47,4 @@ if EQUIPSLOTS.NECK or EQUIPSLOTS.BACK or EQUIPSLOTS.WAIST then
     end
     AddPlayerPostInit(FixForExtraEquipSlots)
 end
+]]

@@ -2,7 +2,7 @@ local function AddArmor(self,position,modifier)
 
 	local function GiveArmor(inst,owner)
 		owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
-		if owner ~= nil and owner.components.combat ~= nil and owner.sg ~= nil and owner.sg.currentstate.name ~= "shield_block_end" and owner.equip_event_casted == nil then
+		if owner ~= nil and owner.components.combat ~= nil then
 			owner.components.combat.externaldamagetakenmultipliers:SetModifier(self.inst, modifier,"mod_modifier_"..self.inst.prefab..position)
 		end
 	end

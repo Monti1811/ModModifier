@@ -2,7 +2,7 @@ local function AddSanityRegeneration(self,position,modifier)
 
 	local function GiveSanityAura(inst,owner)
 		owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
-		if owner ~= nil and owner.components.sanity ~= nil and owner.sg ~= nil and owner.sg.currentstate.name ~= "shield_block_end" and owner.equip_event_casted == nil then
+		if owner ~= nil and owner.components.sanity ~= nil then
 			owner.components.sanity.externalmodifiers:SetModifier(inst,modifier,"mod_modifier_"..self.inst.prefab..position)
 		end
 	end
