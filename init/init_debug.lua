@@ -119,6 +119,9 @@ end
 function GLOBAL.c_changemodifier(pos,att,mod,inst)
     if not inst then
         inst = GLOBAL.ConsoleWorldEntityUnderMouse()
+        if not inst then
+            return
+        end
     end
     if inst.components.mod_modifier == nil then
         print("[Modifier]",inst,"is not modifiable!")

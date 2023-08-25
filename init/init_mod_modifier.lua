@@ -15,7 +15,7 @@ local function AddModifier(inst)
 
     --Reticule needs to be added at start of game, I tried to find a way to add it dynamically but I always
     --got crashes related to desync of client and server
-    --I created a list of all prefabs that can have the magic modifier, unfortunaly it needs to be fixed as I don't
+    --I created a list of all prefabs that can have the magic modifier, unfortunately it needs to be fixed as I don't
     --know of a way to to that dynamically.
     if GLOBAL.TUNING.MOD_MODIFIER.RETICULE and possible_magic_items[inst.prefab] then
         if inst.components.mod_modifier_aoetargeting == nil then
