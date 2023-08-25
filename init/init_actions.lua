@@ -79,6 +79,21 @@ MODIFIER_RECYCLE.priority = 10
 
 AddAction(MODIFIER_RECYCLE)
 
+local REFINE_WEAPON = GLOBAL.Action({ mount_valid=true, rmb=true })
+REFINE_WEAPON.id = "REFINE_WEAPON_MOD_MODIFIER"
+REFINE_WEAPON.priority = 5
+REFINE_WEAPON.str = "Refine"
+REFINE_WEAPON.fn =  function(act)
+    if act.invobject ~= nil then
+        if act.target and act.target.components.mod_modifier_leveler then
+            act.target.components.mod_modifier_leveler:UseItemToRefine(act.invobject)
+            return true
+        end
+    end
+end
+REFINE_WEAPON.priority = 15
+AddAction(REFINE_WEAPON)
+
 
 if GLOBAL.TUNING.MOD_MODIFIER.RETICULE then
     --castaoe action changed to run from spellcaster
@@ -174,6 +189,25 @@ AddComponentAction("SCENE", "prototyper", function(inst, doer, actions, right)
         GLOBAL.RemoveByValue(actions, GLOBAL.ACTIONS.OPEN_CRAFTING)
     end
 end)
+
+-- Check for compability with repairable items, need to press inspect to level it up
+AddComponentAction("USEITEM","inventoryitem",function(inst, doer, target, actions, right)
+    if target:HasTag("mod_modifier_leveler") and target:HasTag("refine_with_"..inst.prefab) and not target:HasTag("max_level") then
+        if target:HasTag("mod_modified_repairable") then
+            if not doer.components.playercontroller.isclientcontrollerattached and
+                    (
+                            doer.components.playercontroller:IsControlPressed(GLOBAL.CONTROL_FORCE_INSPECT)
+                    ) then
+                table.insert(actions, REFINE_WEAPON)
+            end
+        else
+            table.insert(actions, REFINE_WEAPON)
+        end
+    end
+end)
+
+AddStategraphActionHandler("wilson", GLOBAL.ActionHandler(REFINE_WEAPON, "doshortaction"))
+AddStategraphActionHandler("wilson_client", GLOBAL.ActionHandler(REFINE_WEAPON, "doshortaction"))
 
 -------------------------------------------- Action Strings -----------------------------------
 

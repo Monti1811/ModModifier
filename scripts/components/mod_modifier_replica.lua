@@ -40,6 +40,12 @@ local Mod_Modifier = Class(function(self, inst)
 	self._attackspeed:set(1)
 	self._realistic_attributes = net_string(inst.GUID,"mod_modifier.realistic_attributes")
 
+	--Leveling attribute
+	self.mod_modifier_leveler_curr_exp = net_float(self.inst.GUID, "mod_modifier_leveler.curr_exp")
+	self.mod_modifier_leveler_max_exp = net_float(self.inst.GUID, "mod_modifier_leveler.max_exp")
+	self.mod_modifier_leveler_curr_lvl = net_shortint(self.inst.GUID, "mod_modifier_leveler.curr_lvl")
+	self.mod_modifier_leveler_max_lvl = net_shortint(self.inst.GUID, "mod_modifier_leveler.max_lvl")
+
 	self.inst:ListenForEvent("scale_dirty", OnScaleDirty)
 	if not TheWorld.ismastersim then
 		self.inst:ListenForEvent("count_dirty", OnCountDirty)
@@ -90,8 +96,17 @@ local function CustomWidgetSetup(container,widget)
 	container:SetNumSlots(widget.slotpos ~= nil and #widget.slotpos or 0)
 
 	if container.classified ~= nil then
-		container.classified:InitializeSlots(container:GetNumSlots())
+		-- If the container is already initialized (container.classified._slottasks ~= nil), which it mostly is, we want to reattach the opener to reload the classified
+		if container.classified._slottasks ~= nil then
+			local opener = container.opener
+			container:DetachOpener()
+			container:AttachOpener(opener)
+		else
+			container.classified:InitializeSlots(container:GetNumSlots())
+		end
+
 	end
+
 	if container.issidewidget then
 		if container._onputininventory == nil then
 			container._owner = nil
@@ -117,13 +132,59 @@ local function CustomWidgetSetup(container,widget)
 	end
 end
 
-local containers = require "containers" 
+local containers = require "containers"
+
+local normationytab = { [8] = -10,[12] = -35}
+local normationytab2 = { [6] = 0, [8] = 0,[12] = -25, [14] = 10}
 
 local function BackPackWith3Rows(container,widget,count,init_space)
 	init_space = widget.baseslots or init_space
 	widget.slotpos = {}
 
-	widget.pos = Vector3(-100, -100, 0)	
+
+	widget.pos = Vector3(10 - 25, -50, 0)
+	widget.bgscale = {x = 1.4, y = math.ceil(count/3) / (init_space/2), z = 0}
+	devprint(widget.pos)
+	devdumptable(widget.bgscale)
+
+	local maxycount = (count % 3 == 0 and count/3-1) or math.floor((count + 2)/3) - 1
+	devprint("maxycount", count, maxycount)
+	local adjust = normationytab2[init_space] or 0
+	local normationx = -213 + (75/2)
+	local normationy = -17 + (75*maxycount/2) + adjust
+
+	if count % 3 == 0 then
+		for y = 0, (count / 3 - 1) do
+			table.insert(widget.slotpos, Vector3(normationx, -75 * y + 22 + normationy, 0))
+			table.insert(widget.slotpos, Vector3(normationx + 75, -75 * y + 22 + normationy, 0))
+			table.insert(widget.slotpos, Vector3(normationx -75, -75 * y + 22 + normationy, 0))
+		end
+	elseif count % 3 == 1 then
+		for y = 0, ((count - 4 ) / 3) do
+			table.insert(widget.slotpos, Vector3(normationx, -75 * y + 22 + normationy, 0))
+			table.insert(widget.slotpos, Vector3(normationx + 75, -75 * y + 22 + normationy, 0))
+			table.insert(widget.slotpos, Vector3(normationx -75, -75 * y + 22 + normationy, 0))
+		end
+		table.insert(widget.slotpos, Vector3(normationx, -75 * ((count+2)/3 -1) + 22 + normationy, 0))
+	else
+		for y = 0, ((count - 5 ) / 3) do
+			table.insert(widget.slotpos, Vector3(normationx, -75 * y + 22 + normationy, 0))
+			table.insert(widget.slotpos, Vector3(normationx + 75, -75 * y + 22 + normationy, 0))
+			table.insert(widget.slotpos, Vector3(normationx -75, -75 * y + 22 + normationy, 0))
+		end
+		table.insert(widget.slotpos, Vector3(normationx + -37.5, -75 * ((count+1)/3 -1) + 22 + normationy, 0))
+		table.insert(widget.slotpos, Vector3(normationx + 37.5, -75 * ((count+1)/3 -1) + 22 + normationy, 0))
+	end
+
+	CustomWidgetSetup(container,widget,count)
+end
+
+
+local function BackPackWith3RowsCustom(container,widget,count,init_space)
+	init_space = widget.baseslots or init_space
+	widget.slotpos = {}
+
+	widget.pos = Vector3(-100, -100, 0)
 	widget.bgscale = {x = 1, y = math.ceil(count/3) / (init_space/3) , z = 0}
 	devdumptable(widget.bgscale)
 
@@ -155,8 +216,6 @@ local function BackPackWith3Rows(container,widget,count,init_space)
 	CustomWidgetSetup(container,widget,count)
 end
 
-local normationytab = { [8] = -10,[12] = -35}
-
 function Mod_Modifier:SetBackpackSpace(count)
 	self.count = count or self.count
 	local container = self.inst.replica.container
@@ -169,6 +228,9 @@ function Mod_Modifier:SetBackpackSpace(count)
 	local space_y = math.ceil(self.count/2) / (init_space/2)
 
 	if widget.is3rows == true then
+		BackPackWith3RowsCustom(container,widget,self.count,init_space)
+		return
+	elseif self.count > 18 then
 		BackPackWith3Rows(container,widget,self.count,init_space)
 		return
 	end

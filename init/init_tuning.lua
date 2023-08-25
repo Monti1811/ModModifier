@@ -41,7 +41,7 @@ MOD_MODIFIER.NO_SAME_MODS = GetModConfigData("NO_SAME_MODS")
 MOD_MODIFIER.RETICULE = GetModConfigData("RETICULE")
 MOD_MODIFIER.ANVIL_WIDGET = GetModConfigData("ANVIL_WIDGET")
 
-for i = 1,16 do
+for i = 1,17 do
     MOD_MODIFIER["ATTRIBUTE_"..i] = GetModConfigData("ATTRIBUTE_"..i)
 end
 
@@ -63,6 +63,7 @@ MOD_MODIFIER.ANVILITEMLIST = {
     petals = 				{"sanityregeneration",	14,	10},
     slurper_pelt = 			{"hungerreduction",		15,	4},
     saltrock = 				{"preservation", 		16, 6},
+    adamantit_ore = 		{"leveling", 		    17, 3},
 }
 
 MOD_MODIFIER.ATTRIBUTES_NAMES = {
@@ -83,6 +84,7 @@ MOD_MODIFIER.ATTRIBUTES_NAMES = {
     [14] = "sanityregeneration",
     [15] = "hungerreduction",
     [16] = "preservation",
+    [17] = "leveling",
 }
 
 local attributes_name = MOD_MODIFIER.ATTRIBUTES_NAMES

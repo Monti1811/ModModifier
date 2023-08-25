@@ -21,6 +21,7 @@ local Leech = require("modifier_util/modifier_leech")
 local SanityRegeneration = require("modifier_util/modifier_sanityregeneration")
 local Hungerreduction = require("modifier_util/modifier_hungerreduction")
 local Preservation = require("modifier_util/modifier_preservation")
+local Leveling = require("modifier_util/modifier_leveling")
 
 local attributes_name = deepcopy(TUNING.MOD_MODIFIER.ATTRIBUTES_NAMES)
 local has_more_modifiers = TUNING.MOD_MODIFIER.MORE_MODIFIERS == 1
@@ -66,19 +67,128 @@ local function CheckIfAlreadyHasAttribute(tab,att,position)
 	return false
 end
 
-local function initialdurability(self)
-	if self.inst.components.finiteuses then
-		self.initial_uses = self.inst.components.finiteuses.total
+local function initialvalues(self)
+	if self.initial_values ~= nil then
+		return
 	end
-	if self.inst.components.fueled then
-		self.initial_uses = self.inst.components.fueled.maxfuel
+	local components = self.inst.components
+	self.initial_values = {}
+	local initial_values = self.initial_values
+	if components.finiteuses then
+		if initial_values.finiteuses == nil then
+			initial_values.finiteuses = {}
+		end
+		initial_values.finiteuses.total = components.finiteuses.total
+		initial_values.finiteuses.consumption = {}
+		for action, consumption in pairs(components.finiteuses.consumption) do
+			initial_values.finiteuses.consumption[action.id] = consumption
+		end
 	end
-	if self.inst.components.perishable then
-		self.initial_uses = self.inst.components.perishable.perishtime
+	if components.fueled then
+		if initial_values.fueled == nil then
+			initial_values.fueled = {}
+		end
+		initial_values.fueled.total = components.fueled.maxfuel
 	end
-	if self.inst.components.armor then
-		self.initial_uses = self.inst.components.armor.maxcondition
+	if components.perishable then
+		if initial_values.perishable == nil then
+			initial_values.perishable = {}
+		end
+		initial_values.perishable.total = components.perishable.perishtime
 	end
+	if components.armor then
+		if initial_values.armor == nil then
+			initial_values.armor = {}
+		end
+		initial_values.armor.total = components.armor.maxcondition
+		initial_values.armor.absorb_percent = components.armor.absorb_percent
+	end
+	if components.insulator then
+		if initial_values.insulator == nil then
+			initial_values.insulator = {}
+		end
+		initial_values.insulator.insulation = components.insulator.insulation
+	end
+	if components.weapon then
+		if initial_values.weapon == nil then
+			initial_values.weapon = {}
+		end
+		initial_values.weapon.damage = components.weapon.damage
+		initial_values.weapon.attackrange = components.weapon.attackrange
+		initial_values.weapon.hitrange = components.weapon.hitrange
+	end
+	--Only check backpacks, other types may make problems (see slingshot)
+	if components.container and self.inst:HasTag("backpack") then
+		if initial_values.container == nil then
+			initial_values.container = {}
+		end
+		initial_values.container.numslots = components.container.numslots
+		--initial_values.container.widget = deepcopy(components.container.widget)
+	end
+	if components.heater then
+		if initial_values.heater == nil then
+			initial_values.heater = {}
+		end
+		initial_values.heater.equippedheat = components.heater.equippedheat
+	end
+	if components.equippable then
+		if initial_values.equippable == nil then
+			initial_values.equippable = {}
+		end
+		initial_values.equippable.walkspeedmult = components.equippable.walkspeedmult
+	end
+	if components.tool then
+		if initial_values.tool == nil then
+			initial_values.tool = {}
+		end
+		initial_values.tool.actions = {}
+		for action, effectiveness in pairs(components.tool.actions) do
+			initial_values.tool.actions[action.id] = effectiveness
+		end
+	end
+	if components.cooldown then
+		if initial_values.cooldown == nil then
+			initial_values.cooldown = {}
+		end
+		initial_values.cooldown.cooldown_duration = components.cooldown.cooldown_duration
+	end
+	if components.waterproofer then
+		if initial_values.waterproofer == nil then
+			initial_values.waterproofer = {}
+		end
+		initial_values.waterproofer.effectiveness = components.waterproofer.effectiveness
+	end
+	-- I don't think that's necessary...
+	--[[if components.planardamage then
+		if initial_values.planardamage == nil then
+			initial_values.planardamage = {}
+		end
+		initial_values.planardamage.basedamage = components.planardamage.basedamage
+		initial_values.planardamage.multiplier = components.planardamage:GetMultiplier()
+		initial_values.planardamage.bonus = components.planardamage:GetBonus()
+	end
+	if components.planardefense then
+		if initial_values.planardefense == nil then
+			initial_values.planardefense = {}
+		end
+		initial_values.planardefense.basedamage = components.planardefense.basedamage
+		initial_values.planardefense.multiplier = components.planardefense:GetMultiplier()
+		initial_values.planardefense.bonus = components.planardefense:GetBonus()
+	end]]
+	if components.damagereflect then
+		if initial_values.damagereflect == nil then
+			initial_values.damagereflect = {}
+		end
+		initial_values.damagereflect.defaultdamage = components.damagereflect.defaultdamage
+	end
+	--[[if components.preserver then
+		if initial_values.preserver == nil then
+			initial_values.preserver = {}
+		end
+		initial_values.preserver.perish_rate_multiplier = components.preserver.perish_rate_multiplier
+	end]]
+
+	--TODO: damagetypebonus, damagetyperesist
 end
 
 local function MoreModifiers()
@@ -94,6 +204,7 @@ end
 
 
 local function onchangecount(self,count)
+	devprint("onchangecount", self, count)
 	self.inst.replica.mod_modifier._count:set_local(count)
 	self.inst.replica.mod_modifier._count:set(count)
 end
@@ -162,6 +273,8 @@ local attributes_equipments = {
 	{"hat_light","hat","amulet_light","amulet","body","hand_light","hand","something_else"},				--sanityregeneration
 	{"hat_armor","hat","amulet_light","amulet","body_armor","body","something_else","backpack"},			--hungerreduction
 	{"backpack"},																							--preservation
+	{"hat_armor","hat_light","hat","amulet_light","amulet","body_armor","body","backpack","hand_tool",
+	 "hand_speed","hand_light","hand","something_else"},													--leveling
 }
 
 local equipment_modifiers = {
@@ -178,19 +291,19 @@ end
 
 --This is what it looks like populated if nothing was excluded
 --[[local equipment_modifiers = {
-	hat_armor = 		{2,4,6,7,8,15},
-	hat_light = 		{2,6,7,8,9,14},
-	hat = 				{2,6,7,8,14,15},
-	amulet_light = 		{1,2,6,7,8,9,10,14,15},
-	amulet = 			{1,2,6,7,8,9,14,15},
-	body_armor = 		{1,2,4,6,7,8,15},
-	body = 				{1,2,6,7,8,14,15},
-	backpack = 			{6,7,8,11,15,16},
-	hand_tool = 		{2,3,5,10,12,13},
-	hand_speed = 		{1,2,3,5,10,12,13},
-	hand_light =		{2,3,5,9,14},
-	hand = 				{2,3,5,10,12,13,14},
-	something_else = 	{1,2,6,7,8,14,15},
+	hat_armor = 		{2,4,6,7,8,15,17},
+	hat_light = 		{2,6,7,8,9,14,17},
+	hat = 				{2,6,7,8,14,15,17},
+	amulet_light = 		{1,2,6,7,8,9,10,14,15,17},
+	amulet = 			{1,2,6,7,8,9,14,15,17},
+	body_armor = 		{1,2,4,6,7,8,15,17},
+	body = 				{1,2,6,7,8,14,15,17},
+	backpack = 			{6,7,8,11,15,16,17},
+	hand_tool = 		{2,3,5,10,12,13,17},
+	hand_speed = 		{1,2,3,5,10,12,13,17},
+	hand_light =		{2,3,5,9,14,17},
+	hand = 				{2,3,5,10,12,13,14,17},
+	something_else = 	{1,2,6,7,8,14,15,17},
 } ]]
 
 --gives back the attributenumbers that the item can have when using realistic modifiers 
@@ -317,6 +430,7 @@ local ModFunctions = {
 	"ModSanityRegeneration",
 	"ModHungerReduction",
 	"ModPreservation",
+	"ModLeveling",
 }
 
 local function ReturnToBeginning(self,position,reroll_mod)
@@ -345,6 +459,8 @@ function Mod_Modifier:ChooseEquipment(position)
 	end
 	self.hasmods[position] = true
 	self.inst:AddTag("mod_modified")
+
+	initialvalues(self)
 
 	local att = string.upper(tostring(self.attributes[position]))
 	local mod = string.upper(tostring(self.modifiers[position]))
@@ -376,10 +492,6 @@ function Mod_Modifier:ModDurability(position,modifier)
 		ReturnToBeginning(self,position)
 		return
 	end
-	if self.initial_uses == nil then
-		initialdurability(self)
-	end
-
 	Durability(self,position,modifier)
 	self:EndFn(position)
 end
@@ -468,10 +580,33 @@ function Mod_Modifier:ModSpace(position,modifier)
 		return
 	end
 	local slots = containers.params[self.inst.prefab] and #containers.params[self.inst.prefab].widget.slotpos or self.inst.components.container.numslots
-	self.count = slots + modifier
+	-- Check if the item has the leveling attribute, if yes add them to the amount of slots
+	local leveling
+	for index, value in pairs(self.attributenumbers) do
+		if value == 17 then
+			leveling = index
+			break
+		end
+	end
+	local level_slots = 0
+	if leveling then
+		local leveling_modifier = self.numbers[leveling]
+		if leveling_modifier ~= 3 then
+			level_slots = self.inst.components.mod_modifier_leveler and self.inst.components.mod_modifier_leveler.slots
+			if not level_slots then
+				local bad_level = leveling_modifier > 3
+				local data_level = self.data.leveler and (bad_level and self.data.leveler.level or self.data.leveler.bad_level) or 0
+				level_slots = data_level * (bad_level and -1 or 1)
+			end
+		end
+	end
+	local diff = modifier + level_slots
+	-- A minimum of 1 slot
+	self.count = math.max(slots + diff, 1)
 	self:SetBackpackSpace()
 	self.remove_fn[position] = function(self)
-		self.count = slots
+		local slots_level =  self.inst.components.mod_modifier_leveler and self.inst.components.mod_modifier_leveler.slots or 0
+		self.count = slots + slots_level
 		self:SetBackpackSpace()
 	end
 	self.values_modified[position] = string.format(STRINGS.MOD_MODIFIER.VALUES.SPACE,(modifier > 0 and "+" or "")..tostring(modifier))
@@ -527,6 +662,15 @@ function Mod_Modifier:ModPreservation(position,modifier)
 		return
 	end
 	Preservation(self,position,modifier)
+	self:EndFn(position)
+end
+
+function Mod_Modifier:ModLeveling(position,modifier)
+	if CheckIfAlreadyHasAttribute(self.attributenumbers,17,position) then
+		ReturnToBeginning(self,position)
+		return
+	end
+	Leveling(self,position,modifier)
 	self:EndFn(position)
 end
 
@@ -766,7 +910,8 @@ local function CustomWidgetSetup(container,widget,count)
 	makereadonly(container, "numslots")
 end
 
-local function BackPackWith3Rows(container,widget,count,init_space)
+local function BackPackWith3RowsCustom(container,widget,count,init_space)
+	--devprint("BackPackWith3RowsCustom", container,widget,count,init_space)
 	init_space = widget.baseslots or init_space
 	widget.slotpos = {}
 
@@ -801,19 +946,80 @@ local function BackPackWith3Rows(container,widget,count,init_space)
 	CustomWidgetSetup(container,widget,count)
 end
 
-local normationytab = { [8] = -10,[12] = -35}
+local normationytab = { [8] = -10,[12] = -35, [14] = 10}
+local normationytab2 = { [6] = 0, [8] = 0,[12] = -25, [14] = 10}
+
+local function BackPackWith3Rows(container,widget,count,init_space)
+	init_space = widget.baseslots or init_space
+	widget.slotpos = {}
+
+
+	widget.pos = Vector3(10 - 25, -50, 0)
+	widget.bgscale = {x = 1.4, y = math.ceil(count/3) / (init_space/2), z = 0}
+	devprint(widget.pos)
+	devdumptable(widget.bgscale)
+
+	local maxycount = (count % 3 == 0 and count/3-1) or math.floor((count + 2)/3) - 1
+	devprint("maxycount", count, maxycount)
+	local adjust = normationytab2[init_space] or 0
+	local normationx = -213 + (75/2)
+	local normationy = -17 + (75*maxycount/2) + adjust
+
+	if count % 3 == 0 then
+		for y = 0, (count / 3 - 1) do
+			table.insert(widget.slotpos, Vector3(normationx, -75 * y + 22 + normationy, 0))
+			table.insert(widget.slotpos, Vector3(normationx + 75, -75 * y + 22 + normationy, 0))
+			table.insert(widget.slotpos, Vector3(normationx -75, -75 * y + 22 + normationy, 0))
+		end
+	elseif count % 3 == 1 then
+		for y = 0, ((count - 4 ) / 3) do
+			table.insert(widget.slotpos, Vector3(normationx, -75 * y + 22 + normationy, 0))
+			table.insert(widget.slotpos, Vector3(normationx + 75, -75 * y + 22 + normationy, 0))
+			table.insert(widget.slotpos, Vector3(normationx -75, -75 * y + 22 + normationy, 0))
+		end
+		table.insert(widget.slotpos, Vector3(normationx, -75 * ((count+2)/3 -1) + 22 + normationy, 0))
+	else
+		for y = 0, ((count - 5 ) / 3) do
+			table.insert(widget.slotpos, Vector3(normationx, -75 * y + 22 + normationy, 0))
+			table.insert(widget.slotpos, Vector3(normationx + 75, -75 * y + 22 + normationy, 0))
+			table.insert(widget.slotpos, Vector3(normationx -75, -75 * y + 22 + normationy, 0))
+		end
+		table.insert(widget.slotpos, Vector3(normationx + -37.5, -75 * ((count+1)/3 -1) + 22 + normationy, 0))
+		table.insert(widget.slotpos, Vector3(normationx + 37.5, -75 * ((count+1)/3 -1) + 22 + normationy, 0))
+	end
+
+	CustomWidgetSetup(container,widget,count)
+end
+
+
+local function RemoveExcessItems(container, count)
+	if container.numslots > count then
+		for i = count + 1, container.numslots do
+			local item = container.slots[i]
+			if item then
+				container:DropItemBySlot(i)
+			end
+		end
+	end
+end
+
 
 function Mod_Modifier:SetBackpackSpace()
+	devprint("Mod_Modifier:SetBackpackSpace", self.count)
 	local container = self.inst.components.container
+	RemoveExcessItems(container, self.count)
 	local widget = shallowcopy(container.widget)
 
 	local init_space = containers.params[self.inst.prefab] and #containers.params[self.inst.prefab].widget.slotpos or 8
-	local space_y = math.ceil(self.count/2) / (init_space/2)
 
 	if widget.is3rows == true then
-		BackPackWith3Rows(container,widget,self.count,init_space) --make it compatible with backpacks that have 3 rows, need to set is3rows to true
+		BackPackWith3RowsCustom(container,widget,self.count,init_space) --make it compatible with backpacks that have 3 rows, need to set is3rows to true
+	elseif self.count > 18 then
+		BackPackWith3Rows(container,widget,self.count,init_space)
 		return
 	end
+
+	local space_y = math.ceil(self.count/2) / (init_space/2)
 
 	local widgetpos = 1
 	widget.pos = Vector3(10 - 25 * widgetpos, -50, 0)	
@@ -1035,8 +1241,6 @@ function Mod_Modifier:OnLoad(data)
 				self.modifiers[k] = attributes[self.attributes[k]][self.numbers[k]]
 			end
 		end
-
-		initialdurability(self)
 
 		for k,v in pairs(self.hasmods) do
 			if v == true then

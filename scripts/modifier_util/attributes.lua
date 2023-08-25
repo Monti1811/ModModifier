@@ -179,7 +179,18 @@ local attributes = {
 		"Sustaining",
 		"Conserving",
 		"Prolonging",
-	}
+	},
+
+	leveling = {
+		"Struggling",
+		"Mistaken",
+		"Unchanging",
+		"Aspirant",
+		"Adventurous",
+		"Veteran",
+		"Unparalleled",
+	},
+
 }
 
 local more_modifiers_table = {
@@ -199,7 +210,8 @@ local more_modifiers_table = {
 	leech = 				{"Vampire","Dracula",},
 	sanityregeneration = 	{"Euphoric","Heavenly",},
 	hungerreduction = 		{"Glutted","Bursting",},
-	preservation = 			{"Preserving","Refreshing",}
+	preservation = 			{"Preserving","Refreshing",},
+	leveling = 				{"Dreadbirther","Legendary",},
 }
 
 return {attributes = attributes , more_modifiers_table = more_modifiers_table}

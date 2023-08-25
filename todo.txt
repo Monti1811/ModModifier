@@ -9,12 +9,16 @@ more modifier ideas:
 HOWTO:
 add new attributes:
 	-add AttributeBool to modinfo.lua
-	-add strings in VALUES, RECIPES and ATTRIBUTES
+	-add strings in VALUES, RECIPES, ATTRIBUTES and MODIFIERS
+
+	-increase number in init_tuning.lua l.44
+	-add attribute to GLOBAL.TUNING.MOD_MODIFIER.ANVILITEMLIST in init_tuning.lua l.48
+	-add attribute to GLOBAL.TUNING.MOD_MODIFIER.ATTRIBUTES_NAMES in init_tuning.lua l.69
+
 	-add file that does the mod in modifier_util.lua and require it in mod_modifier.lua
-	-add attribute to GLOBAL.TUNING.MOD_MODIFIER.ANVILITEMLIST
-	-add attribute to GLOBAL.TUNING.MOD_MODIFIER.ATTRIBUTES_NAMES
 	-add the realistic equipments to attributes_equipments in mod_modifier.lua
 	-add attribute name to ModFunctions in mod_modifier.lua
 	-add function named like attribute in ModFunctions in mod_modifier.lua
+
 	-add values of attribute to modifier_tuning.lua
 	-add names of attributes to attributes and more_modifiers_table in attributes.lua
