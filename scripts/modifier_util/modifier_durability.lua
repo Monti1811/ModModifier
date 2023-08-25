@@ -2,11 +2,11 @@ local function ChangeDurability(self,modifier,remove)
 	if self.inst.components.finiteuses then
 		local old_percent = self.inst.components.finiteuses:GetPercent()
 		local old_max = self.inst.components.finiteuses.total
-		--devprint("ChangeDurability",self.inst,modifier,self.initial_uses,self.initial_uses*(modifier-1),old_max + self.initial_uses * (modifier-1),old_percent)
+		--devprint("ChangeDurability",self.inst,modifier,self.initial_values.finiteuses.total,self.initial_values.finiteuses.total*(modifier-1),old_max + self.initial_values.finiteuses.total * (modifier-1),old_percent)
 		if remove then
-			self.inst.components.finiteuses:SetMaxUses(old_max + self.initial_uses * modifier)
+			self.inst.components.finiteuses:SetMaxUses(old_max + self.initial_values.finiteuses.total * modifier)
 		else
-			self.inst.components.finiteuses:SetMaxUses(old_max + self.initial_uses * (modifier-1))
+			self.inst.components.finiteuses:SetMaxUses(old_max + self.initial_values.finiteuses.total * (modifier-1))
 		end
 		if not self.onloaded or old_percent == 1 then
 			--devprint("not onloaded or 100%",not self.onloaded,old_percent == 1)
@@ -17,16 +17,16 @@ local function ChangeDurability(self,modifier,remove)
 		local old_current = self.inst.components.fueled.currentfuel
 		local old_max = self.inst.components.fueled.maxfuel
 		local old_percent = self.inst.components.fueled:GetPercent()
-		--devprint("ChangeDurability fueled",self.inst,modifier,self.initial_uses,self.initial_uses*(modifier-1),old_max + self.initial_uses * (modifier-1),old_percent)
+		--devprint("ChangeDurability fueled",self.inst,modifier,self.initial_values.fueled.total,self.initial_values.fueled.total*(modifier-1),old_max + self.initial_values.fueled.total * (modifier-1),old_percent)
 		if remove then
-			self.inst.components.fueled:InitializeFuelLevel(old_max + self.initial_uses * modifier)
+			self.inst.components.fueled:InitializeFuelLevel(old_max + self.initial_values.fueled.total * modifier)
 		else
 			if modifier < 3 then
-				self.inst.components.fueled.maxfuel = old_max + self.initial_uses * (modifier-1)
+				self.inst.components.fueled.maxfuel = old_max + self.initial_values.fueled.total * (modifier-1)
 			end
-			self.inst.components.fueled:InitializeFuelLevel(old_max + self.initial_uses * (modifier-1))
+			self.inst.components.fueled:InitializeFuelLevel(old_max + self.initial_values.fueled.total * (modifier-1))
 		end
-		--devprint(old_current,old_max, old_max + self.initial_uses * (modifier-1), self.inst.components.fueled.maxfuel)
+		--devprint(old_current,old_max, old_max + self.initial_values.fueled.total * (modifier-1), self.inst.components.fueled.maxfuel)
 		if self.onloaded and old_current ~= old_max then
 			--devprint("not onloaded or 100%",not self.onloaded,old_percent == 1)
 			self.inst.components.fueled.currentfuel = old_current
@@ -37,15 +37,15 @@ local function ChangeDurability(self,modifier,remove)
 	if self.inst.components.perishable then
 		local old_max = self.inst.components.perishable.perishtime
 		--local old_current = self.inst.components.perishable.perishremainingtime
-		--devprint("ChangeDurability perishable",self.inst,modifier,self.initial_uses,self.initial_uses*(modifier-1),old_max + self.initial_uses * (modifier-1))
+		--devprint("ChangeDurability perishable",self.inst,modifier,self.initial_values.perishable.total,self.initial_values.perishable.total*(modifier-1),old_max + self.initial_values.perishable.total * (modifier-1))
 		if remove then
-			self.inst.components.perishable:SetNewMaxPerishTime(old_max + self.initial_uses * modifier)
+			self.inst.components.perishable:SetNewMaxPerishTime(old_max + self.initial_values.perishable.total * modifier)
 		else
 			if not self.onloaded then
 				--devprint("not onloaded perishable")
-				self.inst.components.perishable:SetNewMaxPerishTime(old_max + self.initial_uses * (modifier-1))
+				self.inst.components.perishable:SetNewMaxPerishTime(old_max + self.initial_values.perishable.total * (modifier-1))
 			else 
-				self.inst.components.perishable.perishtime = old_max + self.initial_uses * (modifier-1)
+				self.inst.components.perishable.perishtime = old_max + self.initial_values.perishable.total * (modifier-1)
 			end
 		end
 	end
@@ -58,13 +58,13 @@ local function ChangeDurability(self,modifier,remove)
 			if self.inst.components.armor:IsIndestructible() then
 				self.inst.components.armor:InitCondition(old_armor)
 			else
-				self.inst.components.armor:InitCondition(old_max + self.initial_uses * modifier,old_armor)
+				self.inst.components.armor:InitCondition(old_max + self.initial_values.armor.total * modifier,old_armor)
 			end
 		else			
 			if self.inst.components.armor:IsIndestructible() then
 				self.inst.components.armor:InitCondition(old_armor)
 			else
-				self.inst.components.armor:InitCondition(old_max + self.initial_uses * (modifier-1),old_armor)
+				self.inst.components.armor:InitCondition(old_max + self.initial_values.armor.total * (modifier-1),old_armor)
 			end
 		end
 		if self.onloaded and old_current ~= old_max then
