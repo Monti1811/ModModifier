@@ -36,15 +36,15 @@ local function AddEfficiency(self,position,modifier)
 			for _,v in pairs(actions) do
 				if self.inst.components.finiteuses.consumption[ACTIONS[v]] then
 					table.insert(curr_actions,v)
-					self.old_consumption[ACTIONS[v]] = self.old_consumption[ACTIONS[v]] or self.inst.components.finiteuses.consumption[ACTIONS[v]]
-					self.inst.components.finiteuses.consumption[ACTIONS[v]] = self.old_consumption[ACTIONS[v]] * (1/modifier)
+					self.old_consumption[v] = self.old_consumption[ACTIONS[v]] or self.initial_values.finiteuses.consumption[v]
+					self.inst.components.finiteuses.consumption[ACTIONS[v]] = self.old_consumption[v] * (1/modifier)
 				end
 			end
 		end
 		remove_fns.finiteuses = function(self)
 			for _,v in ipairs(curr_actions) do
-				self.old_consumption[ACTIONS[v]] = self.old_consumption[ACTIONS[v]] or self.inst.components.finiteuses.consumption[ACTIONS[v]]
-				self.inst.components.finiteuses.consumption[ACTIONS[v]] = self.old_consumption[ACTIONS[v]] * modifier
+				self.old_consumption[v] = self.old_consumption[v] or self.initial_values.finiteuses.consumption[v]
+				self.inst.components.finiteuses.consumption[ACTIONS[v]] = self.old_consumption[v] * modifier
 			end
 		end
 
@@ -58,8 +58,9 @@ local function AddEfficiency(self,position,modifier)
 		self.inst.replica.mod_modifier._attackspeed:set(modifier)
 		local origin_state
 		local function GiveAttackSpeed(inst, owner)
+			--Override the attack state of the owner such that the attackspeed is higher by making animations faster and setting the attackperiod
 			owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
-			if owner ~= nil and owner.components.combat ~= nil and owner.sg ~= nil and owner.sg.currentstate.name ~= "shield_block_end" and owner.equip_event_casted == nil then
+			if owner ~= nil and owner.components.combat ~= nil and owner.sg then
 				owner.components.combat:SetAttackPeriod(owner.components.combat.min_attack_period / modifier)
 				origin_state = owner.sg.sg.states["attack"]
 				local new_state = deepcopy(origin_state)
@@ -68,9 +69,18 @@ local function AddEfficiency(self,position,modifier)
 					_onenter(inst,...)
 					inst.sg:SetTimeout((inst.sg.timeout or 0.5)/modifier)
 					inst.AnimState:SetDeltaTimeMultiplier(modifier)
+					inst.anim_speed_changed = true
 				end
 				for _, v in pairs(new_state.timeline) do
 					v.time = v.time/modifier
+				end
+				local _onexit = new_state.onexit
+				new_state.onexit = function(inst,...)
+					_onexit(inst,...)
+					if inst.anim_speed_changed then
+						inst.AnimState:SetDeltaTimeMultiplier(1)
+						inst.anim_speed_changed = nil
+					end
 				end
 				owner.sg.sg.states["attack"] = new_state
 			end
@@ -80,6 +90,7 @@ local function AddEfficiency(self,position,modifier)
 			owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
 			if owner ~= nil and owner.components.combat ~= nil then
 				owner.components.combat:SetAttackPeriod(owner.components.combat.min_attack_period * modifier)
+				inst.AnimState:SetDeltaTimeMultiplier(1)
 				owner.sg.sg.states["attack"] = origin_state
 			end
 		end
@@ -99,10 +110,11 @@ local function AddEfficiency(self,position,modifier)
 		local remaining_actions = deepcopy(tool_actions)
 		for action in pairs(tool_actions) do
 			if self.inst.components.tool:CanDoAction(ACTIONS[action]) then
-				self.old_eff[ACTIONS[action]] = self.old_eff[ACTIONS[action]] or self.inst.components.tool.actions[ACTIONS[action]]
-				devprint("setting action effectivity",self.old_eff[ACTIONS[action]], (modifier), self.inst.components.tool.actions[ACTIONS[action]], self.old_eff[ACTIONS[action]] * (modifier))
-				if self.old_eff[ACTIONS[action]] then
-					self.inst.components.tool:SetAction(ACTIONS[action], self.old_eff[ACTIONS[action]] * modifier)
+				self.old_eff[action] = self.old_eff[action] or self.initial_values.tool.actions[action]
+				devprint("setting action effectivity",self.old_eff[action], (modifier), self.initial_values.tool.actions[action], self.old_eff[action] * (modifier))
+				if self.old_eff[action] then
+					local old_effectiveness = self.inst.components.tool.actions[ACTIONS[action]]
+					self.inst.components.tool:SetAction(ACTIONS[action], old_effectiveness + self.old_eff[action] * (modifier - 1))
 				end
 				remaining_actions[action] = nil
 			end
@@ -146,7 +158,7 @@ local function AddEfficiency(self,position,modifier)
 		end
 
 		remove_fns.tool = function(self)
-			local table = self.inst.components.tool and self.inst.components.tool.actions or self.toolsave 
+			local table = self.inst.components.tool and self.inst.components.tool.actions or self.toolsave
 			if table and type(table) == "table" then
 				for _,v in ipairs(self.data.actions) do
 					if table[ACTIONS[v]] ~= nil then
