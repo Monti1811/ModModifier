@@ -21,7 +21,7 @@ local function AddDamage(self,position,modifier)
 	self.inst.mod_modifier_equipfn[position] = GiveDamage
 	self.inst.mod_modifier_unequipfn[position] = TakeDamage
 
-	local owner = self.inst.components.inventoryitem.owner
+	local owner = self.inst.components.inventoryitem:GetGrandOwner()
 	if self.inst.components.equippable.isequipped == true and owner ~= nil then
 		GiveDamage(self.inst,owner)
 	end
