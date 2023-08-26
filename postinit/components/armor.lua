@@ -12,7 +12,7 @@ if GLOBAL.TUNING.MOD_MODIFIER.FINISHED ~= 0 then
                         self.condition = 0
                         if self.inst.components.equippable then
                             self.inst.components.equippable.restrictedtag = "this should not be equipped"
-                            local owner = self.inst.components.inventoryitem.owner
+                            local owner = self.inst.components.inventoryitem:GetGrandOwner()
                             if self.inst.components.equippable.isequipped == true and owner then
                                 local slot = self.inst.components.equippable.equipslot
                                 local item = owner.components.inventory:Unequip(slot)
