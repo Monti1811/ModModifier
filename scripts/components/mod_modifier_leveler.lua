@@ -63,6 +63,7 @@ function Mod_Modifier_Leveler:Init(level, exp, max_level)
     self:ApplyStatsForLevel(self.level, true)
     self.mod_modifier.mod_modifier_leveler_max_lvl:set((self.bad_leveler and -1 or 1) * self.max_level)
     self.mod_modifier.mod_modifier_leveler_curr_lvl:set((self.bad_leveler and -1 or 1) * self.level)
+    self.mod_modifier.mod_modifier_leveler_max_exp:set(self.max_exp)
 end
 
 function Mod_Modifier_Leveler:AddRefinableItem(prefab,value)
@@ -215,7 +216,6 @@ function Mod_Modifier_Leveler:ApplyStatsForLevel(level, onload)
         if not mod_modifier.onloaded or old_percent == 1 then
             components.finiteuses:SetPercent(old_percent)
         end
-        -- TODO: dont know if wanted: Change the consumption of finiteuses
     end
     if components.fueled then
         local old_current = components.fueled.currentfuel
@@ -404,7 +404,6 @@ function Mod_Modifier_Leveler:RemoveStats(old_level)
         if not mod_modifier.onloaded or old_percent == 1 then
             components.finiteuses:SetPercent(old_percent)
         end
-        -- TODO: dont know if wanted: Change the consumption of finiteuses
     end
     if components.fueled then
         local old_current = components.fueled.currentfuel
