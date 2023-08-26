@@ -20,23 +20,7 @@ local prefabs =
 local anvilitemlist = TUNING.MOD_MODIFIER.ANVILITEMLIST
 local highermodifier = TUNING.MOD_MODIFIER.HIGHER_CHANCES
 
-local attribute_list = {
-	speed = 1,
-	durability = 2,
-	damage = 3,
-	armor = 4,
-	range = 5,
-	coldinsulation = 6,
-	heatinsulation = 7,
-	waterproofer = 8,
-	glowingrange = 9,
-	efficiency = 10,
-	space = 11,
-	magic = 12,
-	leech = 13,
-	sanityregeneration = 14,
-	hungerreduction = 15,
-}
+local attribute_list = table.invert(TUNING.MOD_MODIFIER.ATTRIBUTES_NAMES)
 
 local function SetNewModifiers(item,slot,chosen_attribute,chances)
 	local mod_num = chances and weighted_random_choice(chances) or nil
