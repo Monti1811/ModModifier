@@ -1,6 +1,6 @@
 more modifier ideas:
 -crit chance
--leveling items
+-leveling items 	: DONE
 -dodge chance
 -like magic but for melee special abilities
 
@@ -11,7 +11,7 @@ add new attributes:
 	-add AttributeBool to modinfo.lua
 	-add strings in VALUES, RECIPES, ATTRIBUTES and MODIFIERS
 
-	-increase number in init_tuning.lua l.44
+	-increase ATTRIBUTES_AMOUNT in init_tuning.lua l.44
 	-add attribute to GLOBAL.TUNING.MOD_MODIFIER.ANVILITEMLIST in init_tuning.lua l.48
 	-add attribute to GLOBAL.TUNING.MOD_MODIFIER.ATTRIBUTES_NAMES in init_tuning.lua l.69
 
@@ -22,3 +22,7 @@ add new attributes:
 
 	-add values of attribute to modifier_tuning.lua
 	-add names of attributes to attributes and more_modifiers_table in attributes.lua
+
+	-add new picture of attribute to mod_modifier_images.tex
+
+	-actualize equipment_modifiers in anvil_forging.lua

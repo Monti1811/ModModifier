@@ -1,3 +1,8 @@
+Update 6.0:
+
+Now with 3 new modifier: Leveling, Critical Hit and Dodge Chance! Leveling makes your items stronger with each level, but only for those abilities they had at the beginning. Also, a bad modifier will make your items worse ;)
+Critical Hit will give you a chance to do 1.5x damage and dodge chance will give you the chance to dodge incoming attacks!
+
 Update 5.0:
 
 Revamped the treasure chases! Now in 3 difficulties, scaled to the age of the server! But pay attention, this time difficult treasure chases are really difficult! New enemies and also more intelligent enemies as they don't attack each other.

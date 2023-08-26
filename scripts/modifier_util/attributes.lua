@@ -191,6 +191,26 @@ local attributes = {
 		"Unparalleled",
 	},
 
+	crit = {
+		"Inept",
+		"Impotent",
+		"Unchanging",
+		"Striking",
+		"Accurate",
+		"Skillful",
+		"Meticulous",
+	},
+
+	dodge = {
+		"Awkward",
+		"Stumbling",
+		"Unchanging",
+		"Subtle",
+		"Misleading",
+		"Evasive",
+		"Elusive",
+	},
+
 }
 
 local more_modifiers_table = {
@@ -212,6 +232,9 @@ local more_modifiers_table = {
 	hungerreduction = 		{"Glutted","Bursting",},
 	preservation = 			{"Preserving","Refreshing",},
 	leveling = 				{"Dreadbirther","Legendary",},
+	crit = 					{"Scrupulous","Painstaking",},
+	dodge = 				{"Illusory","Hallucinatory",},
+
 }
 
 return {attributes = attributes , more_modifiers_table = more_modifiers_table}

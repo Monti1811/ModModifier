@@ -52,7 +52,9 @@ modimport("postinit/postinit_treasuremap_spawner.lua")
 
 --All components postinits
 modimport("postinit/components/armor.lua")
+modimport("postinit/components/attackdodger.lua")
 modimport("postinit/components/builder.lua")
+modimport("postinit/components/combat.lua")
 modimport("postinit/components/finiteuses.lua")
 modimport("postinit/components/grue.lua")
 modimport("postinit/components/hounded.lua")

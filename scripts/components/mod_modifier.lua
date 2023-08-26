@@ -22,6 +22,8 @@ local SanityRegeneration = require("modifier_util/modifier_sanityregeneration")
 local Hungerreduction = require("modifier_util/modifier_hungerreduction")
 local Preservation = require("modifier_util/modifier_preservation")
 local Leveling = require("modifier_util/modifier_leveling")
+local Crit = require("modifier_util/modifier_crit")
+local Dodge = require("modifier_util/modifier_dodge")
 
 local attributes_name = deepcopy(TUNING.MOD_MODIFIER.ATTRIBUTES_NAMES)
 local has_more_modifiers = TUNING.MOD_MODIFIER.MORE_MODIFIERS == 1
@@ -188,7 +190,6 @@ local function initialvalues(self)
 		initial_values.preserver.perish_rate_multiplier = components.preserver.perish_rate_multiplier
 	end]]
 
-	--TODO: damagetypebonus, damagetyperesist
 end
 
 local function MoreModifiers()
@@ -275,6 +276,8 @@ local attributes_equipments = {
 	{"backpack"},																							--preservation
 	{"hat_armor","hat_light","hat","amulet_light","amulet","body_armor","body","backpack","hand_tool",
 	 "hand_speed","hand_light","hand","something_else"},													--leveling
+	{"hand_tool","hand_speed","hand"},																		--crit
+	{"hat","amulet","body","hand_speed","hand","something_else"},											--dodge
 }
 
 local equipment_modifiers = {
@@ -293,17 +296,17 @@ end
 --[[local equipment_modifiers = {
 	hat_armor = 		{2,4,6,7,8,15,17},
 	hat_light = 		{2,6,7,8,9,14,17},
-	hat = 				{2,6,7,8,14,15,17},
+	hat = 				{2,6,7,8,14,15,17,19},
 	amulet_light = 		{1,2,6,7,8,9,10,14,15,17},
-	amulet = 			{1,2,6,7,8,9,14,15,17},
+	amulet = 			{1,2,6,7,8,9,14,15,17,19},
 	body_armor = 		{1,2,4,6,7,8,15,17},
-	body = 				{1,2,6,7,8,14,15,17},
+	body = 				{1,2,6,7,8,14,15,17,19},
 	backpack = 			{6,7,8,11,15,16,17},
-	hand_tool = 		{2,3,5,10,12,13,17},
-	hand_speed = 		{1,2,3,5,10,12,13,17},
-	hand_light =		{2,3,5,9,14,17},
-	hand = 				{2,3,5,10,12,13,14,17},
-	something_else = 	{1,2,6,7,8,14,15,17},
+	hand_tool = 		{2,3,5,10,12,13,17,18},
+	hand_speed = 		{1,2,3,5,10,12,13,17,18,19},
+	hand_light =		{2,3,5,9,14,17,18},
+	hand = 				{2,3,5,10,12,13,14,17,19},
+	something_else = 	{1,2,6,7,8,14,15,17,19},
 } ]]
 
 --gives back the attributenumbers that the item can have when using realistic modifiers 
@@ -431,6 +434,8 @@ local ModFunctions = {
 	"ModHungerReduction",
 	"ModPreservation",
 	"ModLeveling",
+	"ModCrit",
+	"ModDodge",
 }
 
 local function ReturnToBeginning(self,position,reroll_mod)
@@ -671,6 +676,24 @@ function Mod_Modifier:ModLeveling(position,modifier)
 		return
 	end
 	Leveling(self,position,modifier)
+	self:EndFn(position)
+end
+
+function Mod_Modifier:ModCrit(position,modifier)
+	if TUNING.MOD_MODIFIER.NO_SAME_MODS and CheckIfAlreadyHasAttribute(self.attributenumbers,18,position) then
+		ReturnToBeginning(self,position)
+		return
+	end
+	Crit(self,position,modifier)
+	self:EndFn(position)
+end
+
+function Mod_Modifier:ModDodge(position,modifier)
+	if TUNING.MOD_MODIFIER.NO_SAME_MODS and CheckIfAlreadyHasAttribute(self.attributenumbers,19,position) then
+		ReturnToBeginning(self,position)
+		return
+	end
+	Dodge(self,position,modifier)
 	self:EndFn(position)
 end
 
@@ -1252,7 +1275,7 @@ function Mod_Modifier:OnLoad(data)
 		-- Open backpacks that have a space modifier automatically when the game starts (they are normally closed as the widget is changed after opening)
 		self.inst:DoTaskInTime(0, function()
 			if table.contains(self.attributenumbers, 11) and self.inst.components.equippable and self.inst.components.equippable:IsEquipped() then
-				local owner = self.inst.components.inventoryitem.owner
+				local owner = self.inst.components.inventoryitem:GetGrandOwner()
 				if owner then
 					self.inst.components.container:Open()
 				end

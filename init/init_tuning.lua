@@ -41,7 +41,9 @@ MOD_MODIFIER.NO_SAME_MODS = GetModConfigData("NO_SAME_MODS")
 MOD_MODIFIER.RETICULE = GetModConfigData("RETICULE")
 MOD_MODIFIER.ANVIL_WIDGET = GetModConfigData("ANVIL_WIDGET")
 
-for i = 1,17 do
+local ATTRIBUTES_AMOUNT = 19
+
+for i = 1,ATTRIBUTES_AMOUNT do
     MOD_MODIFIER["ATTRIBUTE_"..i] = GetModConfigData("ATTRIBUTE_"..i)
 end
 
@@ -64,6 +66,8 @@ MOD_MODIFIER.ANVILITEMLIST = {
     slurper_pelt = 			{"hungerreduction",		15,	4},
     saltrock = 				{"preservation", 		16, 6},
     adamantit_ore = 		{"leveling", 		    17, 3},
+    goldnugget = 		    {"crit", 		        18, 10},
+    goose_feather = 		{"dodge", 		        19, 6},
 }
 
 MOD_MODIFIER.ATTRIBUTES_NAMES = {
@@ -85,12 +89,14 @@ MOD_MODIFIER.ATTRIBUTES_NAMES = {
     [15] = "hungerreduction",
     [16] = "preservation",
     [17] = "leveling",
+    [18] = "crit",
+    [19] = "dodge",
 }
 
 local attributes_name = MOD_MODIFIER.ATTRIBUTES_NAMES
 
 MOD_MODIFIER.ACTIVE_ATTRIBUTES = {}
-for i = 1,16 do
+for i = 1,ATTRIBUTES_AMOUNT do
     if MOD_MODIFIER["ATTRIBUTE_"..i] then
         table.insert(MOD_MODIFIER.ACTIVE_ATTRIBUTES,attributes_name[i])
     end

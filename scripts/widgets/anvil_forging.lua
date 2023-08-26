@@ -25,19 +25,19 @@ local function DEBUG_IMAGE(bool)
 end
 
 local equipment_modifiers = {
-    hat_armor = 		{2,4,6,7,8,15},
-    hat_light = 		{2,6,7,8,9,14},
-    hat = 				{2,6,7,8,14,15},
-    amulet_light = 		{1,2,6,7,8,9,10,14,15},
-    amulet = 			{1,2,6,7,8,9,14,15},
-    body_armor = 		{1,2,4,6,7,8,15},
-    body = 				{1,2,6,7,8,14,15},
-    backpack = 			{6,7,8,11,15,16},
-    hand_tool = 		{2,3,5,10,12,13},
-    hand_speed = 		{1,2,3,5,10,12,13},
-    hand_light =		{2,3,5,9,14},
-    hand = 				{2,3,5,10,12,13,14},
-    something_else = 	{1,2,6,7,8,14,15},
+    hat_armor = 		{2,4,6,7,8,15,17},
+    hat_light = 		{2,6,7,8,9,14,17},
+    hat = 				{2,6,7,8,14,15,17,19},
+    amulet_light = 		{1,2,6,7,8,9,10,14,15,17},
+    amulet = 			{1,2,6,7,8,9,14,15,17,19},
+    body_armor = 		{1,2,4,6,7,8,15,17},
+    body = 				{1,2,6,7,8,14,15,17,19},
+    backpack = 			{6,7,8,11,15,16,17},
+    hand_tool = 		{2,3,5,10,12,13,17,18},
+    hand_speed = 		{1,2,3,5,10,12,13,17,18,19},
+    hand_light =		{2,3,5,9,14,17,18},
+    hand = 				{2,3,5,10,12,13,14,17,19},
+    something_else = 	{1,2,6,7,8,14,15,17,19},
 }
 
 local attributes_name = TUNING.MOD_MODIFIER.ATTRIBUTES_NAMES
@@ -58,7 +58,7 @@ local function getTabFromKey(tab, key)
     end
 end
 
-for key, attribute in ipairs(TUNING.MOD_MODIFIER.ACTIVE_ATTRIBUTES) do
+for _, attribute in ipairs(TUNING.MOD_MODIFIER.ACTIVE_ATTRIBUTES) do
     local anviltabkey, anvil_tab = getTabFromKey(TUNING.MOD_MODIFIER.ANVILITEMLIST, attribute)
     local prefab = anviltabkey
     local data = Ingredient(prefab, anvil_tab[3] * TUNING.MOD_MODIFIER.ITEM_QUANTITY_CONFIG)
