@@ -1,4 +1,4 @@
-if GLOBAL.TUNING.MOD_MODIFIER.FINISHED ~= 0 then
+if TUNING.MOD_MODIFIER.FINISHED ~= 0 then
     AddClassPostConstruct("components/perishable", function(self)
         local old_onload = self.OnLoad
         self.OnLoad = function(self,data)

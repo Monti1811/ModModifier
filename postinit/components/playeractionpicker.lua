@@ -1,4 +1,4 @@
-if GLOBAL.TUNING.MOD_MODIFIER.RETICULE then
+if TUNING.MOD_MODIFIER.RETICULE then
 
     -- We need to still to let the player do the normal castspell for a target if they also have an aoe spell, this is done here
     local function getAOEAction(all_actions)

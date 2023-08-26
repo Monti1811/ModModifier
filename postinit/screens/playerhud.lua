@@ -15,13 +15,13 @@ AddClassPostConstruct("screens/playerhud", function(self)
             end
             self.controls.anvil_forging = self.controls.top_root:AddChild(AnvilForging(self.owner, container))
             self.controls.anvil_forging:SetPreviousDropdowns()
-            self.controls.anvil_forging:SetScale(GLOBAL.TUNING.MOD_MODIFIER.ANVIL_WIDGET)
+            self.controls.anvil_forging:SetScale(TUNING.MOD_MODIFIER.ANVIL_WIDGET)
             self.controls.anvil_forging:SetPosition(0, -450 + Y_AXIS)
             --Compability with UI Drag Zoom MirrorFlip[Client]
-            if GLOBAL.TUNING.DRAGZOOMUIMOD and GLOBAL.TUNING.DRAGZOOMUIMOD.processUI then
+            if TUNING.DRAGZOOMUIMOD and TUNING.DRAGZOOMUIMOD.processUI then
                 --self.controls.anvil_forging._DragZoomUIMod = {}
                 --self.controls.anvil_forging._DragZoomUIMod.disablezoom = true
-                GLOBAL.TUNING.DRAGZOOMUIMOD.processUI(self.controls.anvil_forging, "anvil_forging")
+                TUNING.DRAGZOOMUIMOD.processUI(self.controls.anvil_forging, "anvil_forging")
             end
             -- Set backpack button (necessary after reforging)
             if container and container.replica.container:IsEmpty() then

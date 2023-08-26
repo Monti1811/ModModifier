@@ -6,11 +6,11 @@ table.insert(TechTree.AVAILABLE_TECH, "ANVIL")
 GLOBAL.TECH.NONE.ANVIL = 0
 GLOBAL.TECH.ANVIL_ONE = {ANVIL = 1}
 
-for k, v in pairs(GLOBAL.TUNING.PROTOTYPER_TREES) do
+for k, v in pairs(TUNING.PROTOTYPER_TREES) do
     v.ANVIL = 0
 end
 
-GLOBAL.TUNING.PROTOTYPER_TREES.ANVIL_ONE = TechTree.Create({ANVIL = 1})
+TUNING.PROTOTYPER_TREES.ANVIL_ONE = TechTree.Create({ANVIL = 1})
 
 for i, v in pairs(GLOBAL.AllRecipes) do
     if v.level.ANVIL == nil then
@@ -47,7 +47,7 @@ local anvil = AddRecipe2("anvil",
         anvil_config,
         {"STRUCTURES", "PROTOTYPERS",})
 
-local anvilitemlist = GLOBAL.TUNING.MOD_MODIFIER.ANVILITEMLIST
+local anvilitemlist = TUNING.MOD_MODIFIER.ANVILITEMLIST
 
 --Adding the anvil as a prototyper
 AddPrototyperDef("anvil",{
@@ -104,7 +104,7 @@ if GetModConfigData("CRAFT_ORE_LUMINITE") then
 end
 
 local slots = {
-    Ingredient("hammer", GLOBAL.TUNING.MOD_MODIFIER.HAMMER_PRICE ),
+    Ingredient("hammer", TUNING.MOD_MODIFIER.HAMMER_PRICE ),
     Ingredient("adamantit_ore", 1 ),
     Ingredient("chlorophyte_ore", 1 ),
     Ingredient("luminite_ore", 1 ),
@@ -131,7 +131,7 @@ local function MakeRecipes(name,slot)
 	local recipe = AddRecipe(forging_name,
 	{
 		slots[slot],
-		Ingredient(name, math.floor(anvilitemlist[name][3]*GLOBAL.TUNING.MOD_MODIFIER.ITEM_QUANTITY_CONFIG)),
+		Ingredient(name, math.floor(anvilitemlist[name][3]*TUNING.MOD_MODIFIER.ITEM_QUANTITY_CONFIG)),
 	},
 	slot == 1 and ANVILTAB or ANVILTAB_HIDDEN,
 	GLOBAL.TECH.ANVIL_ONE,
@@ -147,7 +147,7 @@ local function MakeRecipes(name,slot)
 end
 
 for i = 7,9 do
-	for k = 1,GLOBAL.TUNING.MOD_MODIFIER.MAX_AMOUNT_MODIFIERS do
+	for k = 1,TUNING.MOD_MODIFIER.MAX_AMOUNT_MODIFIERS do
 		local recipe = AddRecipe("recycled_forge_"..i..k,
 			{
 				slots[k],
@@ -184,7 +184,7 @@ local function MakeRecipes(name, slot, bar)
     local config = {nounlock = true, atlas ="images/mod_modifier_images.xml", image = anvilitemlist[name][1]..".tex"}
     local recipe = AddRecipe2(forging_name,
             {
-                Ingredient(name, math.floor(anvilitemlist[name][3]*GLOBAL.TUNING.MOD_MODIFIER.ITEM_QUANTITY_CONFIG)),
+                Ingredient(name, math.floor(anvilitemlist[name][3]*TUNING.MOD_MODIFIER.ITEM_QUANTITY_CONFIG)),
                 slots[slot],
             },
             GLOBAL.TECH.ANVIL_ONE,config)
@@ -212,8 +212,8 @@ end
 
 
 for name,list in pairs(anvilitemlist) do
-    if GLOBAL.TUNING.MOD_MODIFIER["ATTRIBUTE_"..list[2]] then
-        for i = 1,GLOBAL.TUNING.MOD_MODIFIER.MAX_AMOUNT_MODIFIERS do
+    if TUNING.MOD_MODIFIER["ATTRIBUTE_"..list[2]] then
+        for i = 1, TUNING.MOD_MODIFIER.MAX_AMOUNT_MODIFIERS do
             MakeRecipes(name,i)
             STRINGS.NAMES[string.upper(name.."@"..i)] = string.format(STRINGS.MOD_MODIFIER.RECIPES.ATTRIBUTE,STRINGS.MOD_MODIFIER.ATTRIBUTES[string.upper(list[1])])
             for bar_num = 7, 9 do
@@ -236,9 +236,9 @@ local function RandomModRecipe(slot, realistic, bar)
     local recipe = AddRecipe2(forging_name,
             {
                 slots[slot],
-                Ingredient("rocks", 		math.floor(5 * GLOBAL.TUNING.MOD_MODIFIER.ITEM_QUANTITY_CONFIG)),
-                Ingredient("goldnugget", 	math.floor(3 * GLOBAL.TUNING.MOD_MODIFIER.ITEM_QUANTITY_CONFIG)),
-                Ingredient("nightmarefuel",	math.floor(5 * GLOBAL.TUNING.MOD_MODIFIER.ITEM_QUANTITY_CONFIG)),
+                Ingredient("rocks", 		math.floor(5 * TUNING.MOD_MODIFIER.ITEM_QUANTITY_CONFIG)),
+                Ingredient("goldnugget", 	math.floor(3 * TUNING.MOD_MODIFIER.ITEM_QUANTITY_CONFIG)),
+                Ingredient("nightmarefuel",	math.floor(5 * TUNING.MOD_MODIFIER.ITEM_QUANTITY_CONFIG)),
             },
             GLOBAL.TECH.ANVIL_ONE,config)
     if bar then
@@ -258,9 +258,9 @@ local function RandomModRecipe(slot, realistic, bar)
 end
 
 --Random attribute
-for k = 1,GLOBAL.TUNING.MOD_MODIFIER.MAX_AMOUNT_MODIFIERS do
+for k = 1,TUNING.MOD_MODIFIER.MAX_AMOUNT_MODIFIERS do
     --not realistic, only when you choose not realistic attributes
-    if not GLOBAL.TUNING.MOD_MODIFIER.REALISTIC then
+    if not TUNING.MOD_MODIFIER.REALISTIC then
         RandomModRecipe(k, false)
         for bar_num = 7, 9 do
             RandomModRecipe(k, false, bar_num)

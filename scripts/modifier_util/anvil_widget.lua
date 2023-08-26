@@ -114,12 +114,12 @@ local chance_modifier = {
 	400,
 	300,
 	100,
-	GLOBAL.TUNING.MOD_MODIFIER.CHANCE_8,
-	GLOBAL.TUNING.MOD_MODIFIER.CHANCE_9,
+	TUNING.MOD_MODIFIER.CHANCE_8,
+	TUNING.MOD_MODIFIER.CHANCE_9,
 
 }
 
-local highermodifier = GLOBAL.TUNING.MOD_MODIFIER.HIGHER_CHANCES
+local highermodifier = TUNING.MOD_MODIFIER.HIGHER_CHANCES
 
 local attribute_names = {
 	feather_robin_winter = "Speed",
@@ -206,7 +206,7 @@ AddClassPostConstruct("widgets/containerwidget", function(self)
 		if widget.bgscale ~= nil then
 			self.bganim:SetScale(widget.bgscale)
 		end
-		--[[if container.prefab == "anvil" and GLOBAL.TUNING.MOD_MODIFIER.BACKPACKS == 1 then
+		--[[if container.prefab == "anvil" and TUNING.MOD_MODIFIER.BACKPACKS == 1 then
 			self.button2 = self:AddChild(ImageButton("images/ui.xml", "button_small.tex", "button_small_over.tex", "button_small_disabled.tex", nil, nil, {1,1}, {0,0}))
 			self.button2.image:SetScale(1.07)
 		    self.button2.text:SetPosition(2,-2)

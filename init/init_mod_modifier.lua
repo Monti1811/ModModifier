@@ -17,7 +17,7 @@ local function AddModifier(inst)
     --got crashes related to desync of client and server
     --I created a list of all prefabs that can have the magic modifier, unfortunately it needs to be fixed as I don't
     --know of a way to to that dynamically.
-    if GLOBAL.TUNING.MOD_MODIFIER.RETICULE and possible_magic_items[inst.prefab] then
+    if TUNING.MOD_MODIFIER.RETICULE and possible_magic_items[inst.prefab] then
         if inst.components.mod_modifier_aoetargeting == nil then
             inst:AddComponent("mod_modifier_aoetargeting")
         end

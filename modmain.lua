@@ -15,7 +15,7 @@ function IsModifiable(inst)
 	if (inst.components.equippable ~= nil or inst.replica.equippable ~= nil)
 			and (inst.components.inventoryitem ~= nil or inst.replica.inventoryitem ~= nil)
 			and not inst:HasTag("heavy") and not inst:HasTag("slurper") then
-		if GLOBAL.TUNING.MOD_MODIFIER.BACKPACKS == 1 then
+		if TUNING.MOD_MODIFIER.BACKPACKS == 1 then
 			return true
 		elseif not inst:HasTag("backpack") then
 			return true

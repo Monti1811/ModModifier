@@ -16,7 +16,7 @@ AddComponentPostInit("playercontroller",function(self)
         return old_DoActionAutoEquip(self,buffaction,...)
     end
 
-    if GLOBAL.TUNING.MOD_MODIFIER.RETICULE then
+    if TUNING.MOD_MODIFIER.RETICULE then
         --If we want reticules to work correctly, we need to overwrite all functions that check aoe with our new component
         local old_IsAOETargeting = self.IsAOETargeting
         function self:IsAOETargeting(...)

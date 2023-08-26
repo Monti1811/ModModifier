@@ -14,7 +14,7 @@ local function TryTreasureMapSpawn(inst)
     local players = GLOBAL.AllPlayers
     for k,v in ipairs(players) do
         local luck = math.random()
-        if luck < GLOBAL.TUNING.MOD_MODIFIER.HUNTS_PROB then
+        if luck < TUNING.MOD_MODIFIER.HUNTS_PROB then
             local polly = GLOBAL.SpawnPrefab("polly_rogers")
             local x,y,z = v:GetPosition():Get()
             local offset = GLOBAL.FindWalkableOffset(GLOBAL.Vector3(x,y,z), 2 * GLOBAL.PI * math.random(), math.random(3,7), 8, true, false, NoHoles)

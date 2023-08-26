@@ -1,5 +1,5 @@
 
-if GLOBAL.TUNING.MOD_MODIFIER.RETICULE then
+if TUNING.MOD_MODIFIER.RETICULE then
     --Add a possibility to scale the reticule
     AddComponentPostInit("reticule",function(self)
         local old_CreateReticule = self.CreateReticule

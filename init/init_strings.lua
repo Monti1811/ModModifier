@@ -1,7 +1,7 @@
 --------------------------Strings----------------------------------------------
 
 local strings = require("modifier_strings/strings")
-STRINGS.MOD_MODIFIER = strings[GLOBAL.TUNING.MOD_MODIFIER.LANGUAGE]
+STRINGS.MOD_MODIFIER = strings[TUNING.MOD_MODIFIER.LANGUAGE]
 
 local names = {"ANVIL","ADAMANTIT_ORE","LUMINITE_ORE","CHLOROPHYTE_ORE","SCHATZKARTE","SCHATZTRUHE","RECYCLED_7","RECYCLED_8","RECYCLED_9", "TREASURECHASECHEST"}
 for _,NAME in ipairs(names) do

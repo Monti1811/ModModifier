@@ -13,7 +13,7 @@ for prefab, amount in pairs(treasure_map_droppers) do
         if inst.components.lootdropper == nil then
             inst:AddComponent("lootdropper")
         end
-        inst.components.lootdropper:AddChanceLoot("schatzkarte", GLOBAL.TUNING.MOD_MODIFIER.HUNTS_PROB*amount)
+        inst.components.lootdropper:AddChanceLoot("schatzkarte", TUNING.MOD_MODIFIER.HUNTS_PROB*amount)
     end)
 end
 
@@ -22,7 +22,7 @@ AddPrefabPostInit("mound", function(inst)
         return inst
     end
     inst:ListenForEvent("workfinished", function()
-        if math.random() < GLOBAL.TUNING.MOD_MODIFIER.HUNTS_PROB then
+        if math.random() < TUNING.MOD_MODIFIER.HUNTS_PROB then
             inst.components.lootdropper:SpawnLootPrefab("schatzkarte")
         end
     end)

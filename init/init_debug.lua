@@ -3,20 +3,20 @@ local output = false
 ------------------------------------Debug helpers------------------------------------------------------
 
 if not MODROOT:find("workshop-") then
-    GLOBAL.TUNING.MOD_MODIFIER.DEV_MODE = true
+    TUNING.MOD_MODIFIER.DEV_MODE = true
 end
 
 
 
-if not GLOBAL.TUNING.QUEST_COMPONENT or not GLOBAL.TUNING.QUEST_COMPONENT.DEV_MODE then
+if not TUNING.QUEST_COMPONENT or not TUNING.QUEST_COMPONENT.DEV_MODE then
     function GLOBAL.devprint(...)
-        if GLOBAL.TUNING.MOD_MODIFIER.DEV_MODE then
+        if TUNING.MOD_MODIFIER.DEV_MODE then
             print(...)
         end
     end
 
     function GLOBAL.devdumptable(...)
-        if GLOBAL.TUNING.MOD_MODIFIER.DEV_MODE then
+        if TUNING.MOD_MODIFIER.DEV_MODE then
             GLOBAL.dumptable(...)
         end
     end
@@ -57,7 +57,7 @@ if output then
 
     --Function to create an already nicely formatted list of all possible magic items
 
-    if GLOBAL.TUNING.MOD_MODIFIER.DEV_MODE then
+    if TUNING.MOD_MODIFIER.DEV_MODE then
         AddSimPostInit(function()
             if not GLOBAL.TheWorld.ismastersim then
                 return

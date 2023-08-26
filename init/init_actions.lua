@@ -1,3 +1,5 @@
+local ACTIONS = GLOBAL.ACTIONS
+
 ----------------------------Actions---------------------------------------------------
 
 local MODIFIER_REPAIR = GLOBAL.Action({ mount_valid=false, encumbered_valid=false })
@@ -47,9 +49,9 @@ if CONTROLLER_ACTIVATE == true then
         local inst = anvils[1]
         if doer and inst then
             if inst.components.container ~= nil then
-                GLOBAL.BufferedAction(doer, inst, GLOBAL.ACTIONS.FORGE_BACKPACK):Do()
+                GLOBAL.BufferedAction(doer, inst, ACTIONS.FORGE_BACKPACK):Do()
             elseif inst.replica.container ~= nil and not inst.replica.container:IsBusy() then
-                GLOBAL.SendRPCToServer(GLOBAL.RPC.DoWidgetButtonAction, GLOBAL.ACTIONS.FORGE_BACKPACK.code, inst, GLOBAL.ACTIONS.FORGE_BACKPACK.mod_name)
+                GLOBAL.SendRPCToServer(GLOBAL.RPC.DoWidgetButtonAction, ACTIONS.FORGE_BACKPACK.code, inst, ACTIONS.FORGE_BACKPACK.mod_name)
             end
         end
     end)
@@ -95,10 +97,10 @@ REFINE_WEAPON.priority = 15
 AddAction(REFINE_WEAPON)
 
 
-if GLOBAL.TUNING.MOD_MODIFIER.RETICULE then
+if TUNING.MOD_MODIFIER.RETICULE then
     --castaoe action changed to run from spellcaster
-    local old_CASTAOE = GLOBAL.ACTIONS.CASTAOE.fn
-    GLOBAL.ACTIONS.CASTAOE.fn = function(act,...)
+    local old_CASTAOE = ACTIONS.CASTAOE.fn
+    ACTIONS.CASTAOE.fn = function(act,...)
         local staff = act.invobject or act.doer.components.inventory:GetEquippedItem(EQUIPSLOTS.HANDS)
         local act_pos = act:GetActionPoint()
         if staff ~= nil and staff:HasTag("reticule_targeting") and act.invobject.components.spellcaster and staff.components.spellcaster:CanCast(act.doer, act.target, act_pos) then
@@ -118,8 +120,8 @@ if GLOBAL.TUNING.MOD_MODIFIER.RETICULE then
 
     local cast_strings = {[5] = "HEAL", [7] = "HEATCOLD", [9] = "SNARE+TENTACLE", }
 
-    local old_CASTAOE_strfn = GLOBAL.ACTIONS.CASTAOE.strfn
-    GLOBAL.ACTIONS.CASTAOE.strfn = function(act)
+    local old_CASTAOE_strfn = ACTIONS.CASTAOE.strfn
+    ACTIONS.CASTAOE.strfn = function(act)
         local modifier = act.invobject and act.invobject.replica.mod_modifier and getMagicNum(act.invobject.replica.mod_modifier)
         if modifier and cast_strings[modifier] then
             return cast_strings[modifier]
@@ -132,24 +134,24 @@ end
 
 --------------------------------------------Component Actions-------------------------------
 
-if GLOBAL.TUNING.MOD_MODIFIER.FINISHED ~= 0 then
+if TUNING.MOD_MODIFIER.FINISHED ~= 0 then
     AddComponentAction("USEITEM", "mod_modifier_repairer", function(inst, doer, target, actions, right)
         if right then
             if target:HasTag("mod_modified_repairable") then
-                table.insert(actions, GLOBAL.ACTIONS.MODIFIER_REPAIR)
+                table.insert(actions, ACTIONS.MODIFIER_REPAIR)
             end
         end
     end)
 end
 
-AddStategraphActionHandler("wilson", GLOBAL.ActionHandler(GLOBAL.ACTIONS.MODIFIER_REPAIR, "dolongaction"))
-AddStategraphActionHandler("wilson_client", GLOBAL.ActionHandler(GLOBAL.ACTIONS.MODIFIER_REPAIR, "dolongaction"))
+AddStategraphActionHandler("wilson", GLOBAL.ActionHandler(ACTIONS.MODIFIER_REPAIR, "dolongaction"))
+AddStategraphActionHandler("wilson_client", GLOBAL.ActionHandler(ACTIONS.MODIFIER_REPAIR, "dolongaction"))
 
 AddComponentAction("USEITEM", "mod_modifier", function(inst, doer, target, actions, right)
     if right then
         if inst:HasTag("mod_modified_7") or inst:HasTag("mod_modified_8") or inst:HasTag("mod_modified_9") then
             if target:HasTag("anvil") then
-                table.insert(actions, GLOBAL.ACTIONS.MODIFIER_RECYCLE)
+                table.insert(actions, ACTIONS.MODIFIER_RECYCLE)
             end
         end
     end
@@ -158,15 +160,15 @@ end)
 AddComponentAction("SCENE", "lootdropper", function(inst, doer, actions, right)
     if right and inst:HasTag("anvil") then
         if inst:HasTag("recyclable_item") then
-            table.insert(actions, GLOBAL.ACTIONS.MODIFIER_RECYCLE)
+            table.insert(actions, ACTIONS.MODIFIER_RECYCLE)
         end
     end
 end)
 
-AddStategraphActionHandler("wilson", GLOBAL.ActionHandler(GLOBAL.ACTIONS.MODIFIER_RECYCLE, "dolongestaction"))
-AddStategraphActionHandler("wilson_client", GLOBAL.ActionHandler(GLOBAL.ACTIONS.MODIFIER_RECYCLE, "dolongestaction"))
+AddStategraphActionHandler("wilson", GLOBAL.ActionHandler(ACTIONS.MODIFIER_RECYCLE, "dolongestaction"))
+AddStategraphActionHandler("wilson_client", GLOBAL.ActionHandler(ACTIONS.MODIFIER_RECYCLE, "dolongestaction"))
 
-if GLOBAL.TUNING.MOD_MODIFIER.RETICULE then
+if TUNING.MOD_MODIFIER.RETICULE then
     --So that items with the magic attribute can use the castaoe action
     AddComponentAction("POINT", "mod_modifier", function(inst, doer, pos, actions, right)
         if inst:HasTag("reticule_targeting") then
@@ -176,8 +178,8 @@ if GLOBAL.TUNING.MOD_MODIFIER.RETICULE then
                     (   inst.components.mod_modifier_aoetargeting ~= nil and inst.components.mod_modifier_aoetargeting.alwaysvalid or
                             (GLOBAL.TheWorld.Map:IsAboveGroundAtPoint(pos:Get()) and not GLOBAL.TheWorld.Map:IsGroundTargetBlocked(pos))
                     ) then
-                GLOBAL.RemoveByValue(actions, GLOBAL.ACTIONS.CASTSPELL) -- remove the normal castspell action
-                table.insert(actions, GLOBAL.ACTIONS.CASTAOE)
+                GLOBAL.RemoveByValue(actions, ACTIONS.CASTSPELL) -- remove the normal castspell action
+                table.insert(actions, ACTIONS.CASTAOE)
             end
         end
     end)
@@ -186,7 +188,7 @@ end
 --Remove prototyper action appearing
 AddComponentAction("SCENE", "prototyper", function(inst, doer, actions, right)
     if not right and inst.prefab == "anvil" then
-        GLOBAL.RemoveByValue(actions, GLOBAL.ACTIONS.OPEN_CRAFTING)
+        GLOBAL.RemoveByValue(actions, ACTIONS.OPEN_CRAFTING)
     end
 end)
 
@@ -212,8 +214,8 @@ AddStategraphActionHandler("wilson_client", GLOBAL.ActionHandler(REFINE_WEAPON, 
 -------------------------------------------- Action Strings -----------------------------------
 
 --Add new string to show forge instead of open
-local old_RUMMAGE_strfn = GLOBAL.ACTIONS.RUMMAGE.strfn
-GLOBAL.ACTIONS.RUMMAGE.strfn = function(act, ...)
+local old_RUMMAGE_strfn = ACTIONS.RUMMAGE.strfn
+ACTIONS.RUMMAGE.strfn = function(act, ...)
     if act.target ~= nil and act.target.prefab == "anvil" then
         return "ANVIL"
     end

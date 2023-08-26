@@ -8,7 +8,7 @@ local STRINGS = GLOBAL.STRINGS
 
 --Adding strings of the different languages for the quests so that I can use GLOBAL.GetQuestString
 local string = require "modifier_strings/strings_quests"
-local language = GLOBAL.TUNING.QUEST_COMPONENT.LANGUAGE or "en"
+local language = TUNING.QUEST_COMPONENT.LANGUAGE or "en"
 if string[language] == nil then
 	language = "en"
 end
@@ -660,11 +660,11 @@ local function RemoveQuest(tab,quest_name)
 	end
 end
 
-if GLOBAL.TUNING.MOD_MODIFIER.FINISHED == 0 then
+if TUNING.MOD_MODIFIER.FINISHED == 0 then
 	RemoveQuest(quests, "The Fixer")
 end
 
-if GLOBAL.TUNING.MOD_MODIFIER.MAX_AMOUNT_MODIFIERS < 3 then
+if TUNING.MOD_MODIFIER.MAX_AMOUNT_MODIFIERS < 3 then
 	RemoveQuest(quests, "The Ore Trader")
 end
 

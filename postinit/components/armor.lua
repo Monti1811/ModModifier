@@ -1,4 +1,4 @@
-if GLOBAL.TUNING.MOD_MODIFIER.FINISHED ~= 0 then
+if TUNING.MOD_MODIFIER.FINISHED ~= 0 then
     AddClassPostConstruct("components/armor", function(self)
         local old_setcondition = self.SetCondition
         self.SetCondition = function(self,amount)
@@ -6,7 +6,7 @@ if GLOBAL.TUNING.MOD_MODIFIER.FINISHED ~= 0 then
                 return
             end
             if self.inst.components.mod_modifier then
-                if GLOBAL.TUNING.MOD_MODIFIER.FINISHED == 2 or self.inst.components.mod_modifier.stays_after_being_consumed then
+                if TUNING.MOD_MODIFIER.FINISHED == 2 or self.inst.components.mod_modifier.stays_after_being_consumed then
                     self.condition = math.min(amount, self.maxcondition)
                     if self.condition <= 0 then
                         self.condition = 0

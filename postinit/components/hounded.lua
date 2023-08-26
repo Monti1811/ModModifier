@@ -1,5 +1,3 @@
-local TUNING = GLOBAL.TUNING
-
 local function CheckIfEnabled(enabled)
     if enabled == "never" then
         return false
