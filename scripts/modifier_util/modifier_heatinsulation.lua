@@ -18,7 +18,7 @@ local function AddHeatInsulation(self,position,modifier)
 	self.inst.mod_modifier_equipfn[position] = GiveHeatInsulation
 	self.inst.mod_modifier_unequipfn[position] = TakeHeatInsulation
 
-	local owner = self.inst.components.inventoryitem.owner
+	local owner = self.inst.components.inventoryitem:GetGrandOwner()
 	if self.inst.components.equippable.isequipped == true and owner ~= nil then
 		GiveHeatInsulation(self.inst,owner)
 	end

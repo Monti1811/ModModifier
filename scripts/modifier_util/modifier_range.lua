@@ -22,7 +22,7 @@ local function AddRange(self,position,modifier)
 	self.inst.mod_modifier_equipfn[position] = GiveRange
 	self.inst.mod_modifier_unequipfn[position] = TakeRange
 
-	local owner = self.inst.components.inventoryitem.owner
+	local owner = self.inst.components.inventoryitem:GetGrandOwner()
 	if self.inst.components.equippable.isequipped == true and owner ~= nil then
 		GiveRange(self.inst,owner)
 	end

@@ -156,7 +156,7 @@ local lightsources = {
 }
 
 local function AddGlowing(self,position,modifier)
-	local owner = self.inst.components.inventoryitem.owner
+	local owner = self.inst.components.inventoryitem:GetGrandOwner()
 	if TUNING.MOD_MODIFIER.GLOWING == 0 then
 		local function HeatRockLightOn(inst,owner,from_ground)
 			owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil

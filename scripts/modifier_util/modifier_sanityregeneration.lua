@@ -15,7 +15,7 @@ local function AddSanityRegeneration(self,position,modifier)
 	self.inst.mod_modifier_equipfn[position] = GiveSanityAura
 	self.inst.mod_modifier_unequipfn[position] = TakeSanityAura
 
-	local owner = self.inst.components.inventoryitem.owner
+	local owner = self.inst.components.inventoryitem:GetGrandOwner()
 	if self.inst.components.equippable.isequipped == true and owner ~= nil then
 		GiveSanityAura(self.inst,owner)
 	end

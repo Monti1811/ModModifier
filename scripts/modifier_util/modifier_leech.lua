@@ -27,7 +27,7 @@ local function AddLeechLife(self,position,modifier)
 	self.inst.mod_modifier_equipfn[position] = GiveLeechLife
 	self.inst.mod_modifier_unequipfn[position] = TakeLeechLife
 
-	local owner = self.inst.components.inventoryitem.owner
+	local owner = self.inst.components.inventoryitem:GetGrandOwner()
 	if self.inst.components.equippable.isequipped == true and owner ~= nil then
 		GiveLeechLife(self.inst,owner)
 	end

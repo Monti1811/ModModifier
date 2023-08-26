@@ -94,7 +94,7 @@ local function AddEfficiency(self,position,modifier)
 				owner.sg.sg.states["attack"] = origin_state
 			end
 		end
-		local owner = self.inst.components.inventoryitem.owner
+		local owner = self.inst.components.inventoryitem:GetGrandOwner()
 		if self.inst.components.equippable.isequipped == true and owner ~= nil then
 			GiveAttackSpeed(self.inst,owner)
 		end
