@@ -62,11 +62,12 @@ MODIFIER_RECYCLE.id = "MODIFIER_RECYCLE"
 MODIFIER_RECYCLE.fn =  function(act)
     local target = act.invobject or (act.target and act.target.components.container and act.target.components.container:GetItemInSlot(1))
     if target then
+        local act_pos = act.target and act.target:GetPosition()
         for i = 9,7,-1 do --go backwards from glitch to best so that you get the better recycled stuff
             if target:HasTag("mod_modified_"..i) then
                 local recycled = GLOBAL.SpawnPrefab("recycled_"..i)
                 if recycled then
-                    act.doer.components.inventory:GiveItem(recycled)
+                    act.doer.components.inventory:GiveItem(recycled, nil, act_pos)
                     target:DoTaskInTime(0,target.Remove)
                     return true
                 end
