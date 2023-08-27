@@ -15,7 +15,7 @@ local function ChangeLeveling(self, position, modifier, remove)
         if mod_number < 3 then
             mod_modifier_leveler.bad_leveler = true
             -- They are bad, they should get worse quicker!
-            mod_modifier_leveler.equip_exp = mod_modifier_leveler.equip_exp * 2
+            mod_modifier_leveler.equip_exp = mod_modifier_leveler.equip_exp * 4
             level, exp = self.data.leveler.bad_level, self.data.leveler.bad_exp
         end
         mod_modifier_leveler:Init(level, exp, modifier)
