@@ -7,9 +7,9 @@ local function AddLeechLife(self,position,modifier)
 			local target = data.target
 			if inst.components.health ~= nil and not (target:HasTag("wall") or target:HasTag("engineering")) then
 				local leech = modifier * damage --data.damageresolved
-	        	inst.components.health:DoDelta(leech, false, "batbat")
+	        	local healed_amount = inst.components.health:DoDelta(leech, false, "batbat")
 				if inst.components.sanity ~= nil then
-		        	inst.components.sanity:DoDelta(-.25 * leech)
+		        	inst.components.sanity:DoDelta(-.25 * healed_amount)
 				end
 	   		end
 	   	end
