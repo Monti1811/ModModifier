@@ -519,7 +519,7 @@ return {
 		},
 		TREASURECHASE = {
 			WIN = "Wir haben es vollbracht, der Schatz ist unser!",
-			ANOTHER_CHASE = "Ich habe noch einen anderen Schatz, den ich finden muss, vielleicht sollte ich diese erst machen...",
+			ANOTHER_CHASE = "Ich habe noch einen anderen Schatz, den ich finden muss, vielleicht sollte ich diesen erst machen...",
 			LOOK_MAP = "Ich sollte einen Blick auf die Karte werfen, um zu sehen, wo sich der Schatz befindet!",
 			ANNOUNCE_WIN = "Sie haben gewonnen!",
 			FINAL_WAVE = "Die letzte Welle beginnt jetzt! Töte alle Feinde!",

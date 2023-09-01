@@ -409,6 +409,13 @@ local function fn(Sim)
 			dig_up_fn(inst, 1, digger)
 		end
 	end)
+	-- Make it so only players are able to unearth the treasure
+	inst.components.workable:SetWorkMultiplierFn(function(inst, worker, numworks)
+		if not worker or not worker:HasTag("player") then
+			return 0
+		end
+		return 1
+	end)
 	--Don't reactivate it!!! It will make problems if you restart the server during a wave
 	--inst.components.workable.savestate = true
 	
