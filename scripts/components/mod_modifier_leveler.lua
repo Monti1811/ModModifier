@@ -280,15 +280,17 @@ function Mod_Modifier_Leveler:ApplyStatsForLevel(level, onload)
             self.slots = self.slots * -1
         end
         local has_space_attribute = table.contains(mod_modifier.attributenumbers, 11)
-        -- We don't want to set the new backpack values if the backpack has also the space modifier, as then it was already loaded during Load() of Mod_Modifier component
+        -- We don't want to set the new backpack values it it's during the load of the game and if the backpack has also the space modifier, as then it was already loaded during Load() of Mod_Modifier component
         if not (onload and has_space_attribute) and self.slots > 0 then
             local old_count = mod_modifier.count
             if not old_count then
                 old_count = containers.params[self.inst.prefab] and #containers.params[self.inst.prefab].widget.slotpos or self.inst.components.container.numslots or 0
             end
             components.container:Close()
+            -- The backpack should not get no or negative amount of slots ;)
             mod_modifier.count = math.max(old_count + self.slots, 1)
             mod_modifier:SetBackpackSpace()
+            -- Open the backpack again, needs to be delayed by one frame otherwise will not open
             self.inst:DoTaskInTime(0, function()
                 local owner = components.inventoryitem:GetGrandOwner()
                 if owner then
@@ -458,7 +460,7 @@ function Mod_Modifier_Leveler:RemoveStats(old_level)
     end
     --Only check backpacks, other types may make problems (see slingshot)
     if components.container and self.inst:HasTag("backpack") then
-        if self.slots > 0 then
+        if self.slots and self.slots > 0 then
             mod_modifier.count = mod_modifier.count - self.slots
             mod_modifier:SetBackpackSpace()
         end
@@ -520,7 +522,7 @@ function Mod_Modifier_Leveler:RemoveStats(old_level)
 end
 
 function Mod_Modifier_Leveler:OnRemoveFromEntity()
-    self:RemoveStats()
+    self:RemoveStats(self.level)
     self:RemoveEquippingExp()
     self:RemoveKillExp()
 end

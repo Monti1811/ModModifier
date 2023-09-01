@@ -138,6 +138,7 @@ local function initialvalues(self)
 			initial_values.equippable = {}
 		end
 		initial_values.equippable.walkspeedmult = components.equippable.walkspeedmult
+		initial_values.equippable.restrictedtag = components.equippable.restrictedtag
 	end
 	if components.tool then
 		if initial_values.tool == nil then
@@ -235,6 +236,14 @@ local Mod_Modifier = Class(function(self, inst)
     self.remove_fn = {}
 
     MoreModifiers()
+
+	--Compability with forge sewing kits
+	self.onrepair = function(inst)
+		if inst:HasTag("mod_modified_repairable") and inst.components.equippable then
+			inst.components.equippable.restrictedtag = self.initial_values.equippable.restrictedtag
+		end
+	end
+	self.inst:ListenForEvent("repair", self.onrepair)
 
 end,
 nil,
@@ -599,9 +608,9 @@ function Mod_Modifier:ModSpace(position,modifier)
 		if leveling_modifier ~= 3 then
 			level_slots = self.inst.components.mod_modifier_leveler and self.inst.components.mod_modifier_leveler.slots
 			if not level_slots then
-				local bad_level = leveling_modifier > 3
-				local data_level = self.data.leveler and (bad_level and self.data.leveler.level or self.data.leveler.bad_level) or 0
-				level_slots = data_level * (bad_level and -1 or 1)
+				local bad_level = leveling_modifier < 3
+				local data_level = self.data.leveler and (bad_level and self.data.leveler.bad_level or self.data.leveler.level) or 0
+				level_slots = math.floor(data_level/2) * (bad_level and -1 or 1)
 			end
 		end
 	end
@@ -758,19 +767,23 @@ function Mod_Modifier:EndFn(position)
 		self.inst:AddTag("mod_modified_"..tostring(self.numbers[position]))
 	end
 
-	if TUNING.MOD_MODIFIER.FINISHED == 0 then 
+	if TUNING.MOD_MODIFIER.FINISHED == 0 or (not self.inst.components.armor and not self.inst.components.finiteuses and not self.inst.components.fueled and not self.inst.components.perishable) then
 		return 
 	end
+
+	self.inst:AddTag("mod_modified_repairable")
+
+	local indestructible = TUNING.MOD_MODIFIER.FINISHED == 2 or (TUNING.MOD_MODIFIER.FINISHED == 1 and self.numbers[position] >= 7)
+
 	if self.inst.components.armor then
-		if TUNING.MOD_MODIFIER.FINISHED == 2 or (TUNING.MOD_MODIFIER.FINISHED == 1 and self.numbers[position] >= 7) then
+		if indestructible then
 			self.stays_after_being_consumed = true
 			OnEmpty(self.inst,"armor")
 		end
-		self.inst:AddTag("mod_modified_repairable")
 	end
 	if self.inst.components.finiteuses then
-		if TUNING.MOD_MODIFIER.FINISHED == 2 or (TUNING.MOD_MODIFIER.FINISHED == 1 and self.numbers[position] >= 7)then
-			self.inst.components.finiteuses.onfinished = function(inst)
+		if indestructible then
+			self.inst.components.finiteuses.onfinished = function()
 				if self.inst.components.equippable then
 					self.inst.components.equippable.restrictedtag = "this should not be equipped"
 					UnequipItem(self.inst)
@@ -788,10 +801,9 @@ function Mod_Modifier:EndFn(position)
 			OnEmpty(self.inst,"finiteuses")
 			self.stays_after_being_consumed = true
 		end
-		self.inst:AddTag("mod_modified_repairable")
 	end
 	if self.inst.components.fueled then
-		if TUNING.MOD_MODIFIER.FINISHED == 2 or (TUNING.MOD_MODIFIER.FINISHED == 1 and self.numbers[position] >= 7) then
+		if indestructible then
 			if self.inst:HasTag("dont_unequip_on_empty") then
 				return
 			elseif self.inst.prefab == "torch" then
@@ -818,7 +830,7 @@ function Mod_Modifier:EndFn(position)
 			local old_fn = self.inst.components.fueled.ontakefuelfn
 			self.inst.components.fueled.ontakefuelfn = function(inst,...)
 				if self.inst.components.equippable and self.inst:IsValid() then
-					self.inst.components.equippable.restrictedtag = nil
+					self.inst.components.equippable.restrictedtag = self.initial_values.equippable.restrictedtag
 				end
 				if old_fn ~= nil then
 					return old_fn(inst,...)
@@ -827,12 +839,11 @@ function Mod_Modifier:EndFn(position)
 			OnEmpty(self.inst,"fueled")
 			self.stays_after_being_consumed = true
 		end
-		self.inst:AddTag("mod_modified_repairable")
 	end
 	if self.inst.components.perishable then
-		if TUNING.MOD_MODIFIER.FINISHED == 2 or (TUNING.MOD_MODIFIER.FINISHED == 1 and self.numbers[position] >= 7) then
+		if indestructible then
 			self.inst.components.perishable.onperishreplacement = nil
-			self.inst.components.perishable.perishfn = function(inst)
+			self.inst.components.perishable.perishfn = function()
 				if self.inst.components.equippable then
 					self.inst.components.equippable.restrictedtag = "this should not be equipped"
 					UnequipItem(self.inst)
@@ -841,7 +852,6 @@ function Mod_Modifier:EndFn(position)
 			OnEmpty(self.inst,"perishable")
 			self.stays_after_being_consumed = true
 		end
-		self.inst:AddTag("mod_modified_repairable")
 	end
 	--self.reforged = false
 end
@@ -854,9 +864,6 @@ function Mod_Modifier:Repair(item)
 		if self.inst.components.finiteuses then
 			local old_percent = self.inst.components.finiteuses:GetPercent()
 			self.inst.components.finiteuses:SetPercent(math.min(old_percent + repair_value,1))
-			if self.inst.components.equippable then
-				self.inst.components.equippable.restrictedtag = nil
-			end
 			if self.toolsave then
 				self.inst.components.tool.actions = self.toolsave 
 				for k,v in pairs(self.inst.components.tool.actions)	do
@@ -867,24 +874,18 @@ function Mod_Modifier:Repair(item)
 		if self.inst.components.fueled then
 			local old_percent = self.inst.components.fueled:GetPercent()
 			self.inst.components.fueled:SetPercent(math.min(old_percent + repair_value,1))
-			if self.inst.components.equippable then
-				self.inst.components.equippable.restrictedtag = nil
-			end
 		end
 		if self.inst.components.perishable then
 			local old_perishtime = self.inst.components.perishable.perishtime
 			local old_perishtime_remaining = self.inst.components.perishable.perishremainingtime
-			self.inst.components.perishable:SetPerishTime(math.min(old_perishtime_remaining + repair_value * old_perishtime,old_perishtime))	
-			if self.inst.components.equippable then
-				self.inst.components.equippable.restrictedtag = nil
-			end
+			self.inst.components.perishable:SetPerishTime(math.min(old_perishtime_remaining + repair_value * old_perishtime,old_perishtime))
 		end
 		if self.inst.components.armor then
 			local old_percent = self.inst.components.armor:GetPercent()
 			self.inst.components.armor:SetPercent(math.min(old_percent + repair_value,1))
-			if self.inst.components.equippable then
-				self.inst.components.equippable.restrictedtag = nil
-			end
+		end
+		if self.inst.components.equippable then
+			self.inst.components.equippable.restrictedtag = self.initial_values.equippable.restrictedtag
 		end
 		if item.components.stackable then
 			if item.components.stackable:IsStack() then

@@ -93,18 +93,27 @@ end
 local function CustomWidgetSetup(container,widget)
 	container.widget = widget
 
+	local opener = container.opener
+
+	-- We need to kill the containerwidget as it would only be killed in 0.3 seconds, but
+	-- controls.containers[container.inst] is overwritten with the new containerwidget,
+	-- so the old containerwidget will not be removed
+	if ThePlayer and ThePlayer.HUD and ThePlayer.HUD.controls.containers then
+		local containerwidget = ThePlayer.HUD.controls.containers[container.inst]
+		if containerwidget then
+			containerwidget.inst:DoTaskInTime(0.3, function()
+				containerwidget:Kill()
+			end)
+		end
+	end
+	if opener then
+		container:DetachOpener()
+	end
+
 	container:SetNumSlots(widget.slotpos ~= nil and #widget.slotpos or 0)
 
-	if container.classified ~= nil then
-		-- If the container is already initialized (container.classified._slottasks ~= nil), which it mostly is, we want to reattach the opener to reload the classified
-		if container.classified._slottasks ~= nil then
-			local opener = container.opener
-			container:DetachOpener()
-			container:AttachOpener(opener)
-		else
-			container.classified:InitializeSlots(container:GetNumSlots())
-		end
-
+	if opener then
+		container:AttachOpener(opener)
 	end
 
 	if container.issidewidget then

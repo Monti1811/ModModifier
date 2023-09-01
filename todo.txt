@@ -1,9 +1,18 @@
 more modifier ideas:
--crit chance
+-crit chance		: DONE
 -leveling items 	: DONE
--dodge chance
+-dodge chance		: DONE
 -like magic but for melee special abilities
 
+
+bugs:
+
+
+
+	fixed:
+	-old backpack widget doesnt disappear
+    -klausrucksack has less space than it should (+2 slots, level 3/10)
+    -nightmare chester gives nightmare chester when killed during treasurechase
 
 
 HOWTO:

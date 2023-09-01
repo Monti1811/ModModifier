@@ -198,9 +198,7 @@ AddComponentAction("USEITEM","inventoryitem",function(inst, doer, target, action
     if target:HasTag("mod_modifier_leveler") and target:HasTag("refine_with_"..inst.prefab) and not target:HasTag("max_level") then
         if target:HasTag("mod_modified_repairable") then
             if not doer.components.playercontroller.isclientcontrollerattached and
-                    (
-                            doer.components.playercontroller:IsControlPressed(GLOBAL.CONTROL_FORCE_INSPECT)
-                    ) then
+                    doer.components.playercontroller:IsControlPressed(GLOBAL.CONTROL_FORCE_INSPECT) then
                 table.insert(actions, REFINE_WEAPON)
             end
         else
