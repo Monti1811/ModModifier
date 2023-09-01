@@ -242,17 +242,47 @@ local function chester_boss(enemy)
     Scale(enemy, 0.7)
     enemy.components.health:SetMaxHealth(400)
     table.insert(enemy.components.groundpounder.noTags, "enemy_ally")
+    -- Remove nightmarechester_eyebone from the possible loot
+    enemy:ListenForEvent("death", function()
+        TheWorld:DoTaskInTime(0, function()
+            if enemy:IsValid() then
+                local pos = enemy:GetPosition()
+                local minotaurchest = TheSim:FindEntities(pos.x,pos.y,pos.z,3, {"nightmarechester_eyebone"})
+                for _,v in ipairs(minotaurchest) do
+                    if v.prefab == "nightmarechester_eyebone" and v:IsValid() then
+                        v:Remove()
+                    end
+                end
+            end
+        end)
+    end)
 end
 
 local function glommer_boss(enemy)
     Scale(enemy, 0.7)
     enemy.components.health:SetMaxHealth(400)
+    -- Remove glommerfuelmachine_item from the possible loot
+    enemy:ListenForEvent("death", function()
+        TheWorld:DoTaskInTime(0, function()
+            if enemy:IsValid() then
+                local pos = enemy:GetPosition()
+                local minotaurchest = TheSim:FindEntities(pos.x,pos.y,pos.z,3, {"godly_item", "glommerfuelmachine"})
+                for _,v in ipairs(minotaurchest) do
+                    if v.prefab == "glommerfuelmachine_item" and v:IsValid() then
+                        v:Remove()
+                    end
+                end
+            end
+        end)
+    end)
 end
 
 local function hoodedwidow(enemy)
     Scale(enemy, 0.8)
     enemy.components.health:SetMaxHealth(4000)
+    RemoveLoot(enemy, {"widowsgrasp", "widowshead"})
 end
+
 
 local function rook(enemy)
     ReplaceDoAttack(enemy)
