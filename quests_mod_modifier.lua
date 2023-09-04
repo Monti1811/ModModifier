@@ -668,4 +668,5 @@ if TUNING.MOD_MODIFIER.MAX_AMOUNT_MODIFIERS < 3 then
 	RemoveQuest(quests, "The Ore Trader")
 end
 
-AddQuests(quests)
+AddQuests(quests, "Modifiers for Equippable Items")
+RegisterQuestModIcon("Modifiers for Equippable Items", "images/anvil.xml", "anvil.tex")

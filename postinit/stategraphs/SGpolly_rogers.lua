@@ -1,4 +1,4 @@
-
+local FRAMES = GLOBAL.FRAMES
 --Add falling polly rogers state that spawns a treasure map
 AddStategraphState("polly_rogers",
         GLOBAL.State{
@@ -9,6 +9,7 @@ AddStategraphState("polly_rogers",
                 if inst.components.locomotor ~= nil then
                     inst.components.locomotor:StopMoving()
                 end
+                inst.SoundEmitter:PlaySound("monkeyisland/pollyroger/hit")
                 inst.AnimState:PlayAnimation("fall_loop",true)
                 inst.Physics:SetMotorVelOverride(math.random(-2,2), -12, math.random(-2,2))
             end,
@@ -26,12 +27,12 @@ AddStategraphState("polly_rogers",
                     inst.SoundEmitter:PlaySound("monkeyisland/pollyroger/death")
                     GLOBAL.RemovePhysicsColliders(inst)
                     inst.components.lootdropper:FlingItem(GLOBAL.SpawnPrefab("schatzkarte"))
-                    inst:DoTaskInTime(22*GLOBAL.FRAMES, inst.Remove)
+                    inst:DoTaskInTime(22*FRAMES, inst.Remove)
                 end
             end,
 
             timeline = {
-                GLOBAL.TimeEvent(6 * GLOBAL.FRAMES, function(inst) inst.SoundEmitter:PlaySound(inst.sounds.flyin) end),
+                GLOBAL.TimeEvent(6 * FRAMES, function(inst) inst.SoundEmitter:PlaySound(inst.sounds.flyin) end),
             },
 
             onexit = function(inst)
@@ -41,7 +42,7 @@ AddStategraphState("polly_rogers",
                 end
                 inst.Physics:ClearMotorVelOverride()
                 inst.AnimState:PlayAnimation("death")
-                inst:DoTaskInTime(22*GLOBAL.FRAMES, inst.Remove)
+                inst:DoTaskInTime(22*FRAMES, inst.Remove)
             end,
         }
 )

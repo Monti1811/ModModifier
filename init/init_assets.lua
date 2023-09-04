@@ -17,11 +17,16 @@ Assets = {
     Asset("ANIM", "anim/recycled.zip"),
 
     Asset("ATLAS", "images/mod_modifier_images.xml"),
+    Asset("IMAGE", "images/mod_modifier_images.tex"),
     Asset("ATLAS", "images/map_icons/schatztruhe.xml"),
+    Asset("IMAGE", "images/map_icons/schatztruhe.tex"),
     Asset("ATLAS", "images/map_icons/anvil.xml"),
+    Asset("IMAGE", "images/map_icons/anvil.tex"),
     Asset("ATLAS", "images/map_icons/treasurechasechest.xml"),
+    Asset("IMAGE", "images/map_icons/treasurechasechest.tex"),
 
     Asset("ATLAS", "images/anvil.xml"),
+    Asset("IMAGE", "images/anvil.tex"),
 
     Asset("ATLAS", "images/loadingtip_anvil.xml"),
     Asset("IMAGE", "images/loadingtip_anvil.tex"),

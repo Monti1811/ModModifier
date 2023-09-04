@@ -29,7 +29,7 @@ AddComponentPostInit("playercontroller",function(self)
 
         local old_HasAOETargeting = self.HasAOETargeting
         function self:HasAOETargeting(...)
-            local item = self.inst.replica.inventory:GetEquippedItem(GLOBAL.EQUIPSLOTS.HANDS)
+            local item = self.inst.replica.inventory:GetEquippedItem(EQUIPSLOTS.HANDS)
             return item ~= nil
                     and item.components.mod_modifier_aoetargeting ~= nil
                     and item.components.mod_modifier_aoetargeting:IsEnabled()
@@ -38,7 +38,7 @@ AddComponentPostInit("playercontroller",function(self)
 
         --Helper function to check if this spell has a aoe spell and a normal target spell
         function self:HasDualAOETargeting()
-            local item = self.inst.replica.inventory:GetEquippedItem(GLOBAL.EQUIPSLOTS.HANDS)
+            local item = self.inst.replica.inventory:GetEquippedItem(EQUIPSLOTS.HANDS)
             return item ~= nil
                     and item.components.mod_modifier_aoetargeting ~= nil
                     and item.components.mod_modifier_aoetargeting:IsEnabled()
@@ -48,7 +48,7 @@ AddComponentPostInit("playercontroller",function(self)
 
         local old_TryAOETargeting = self.TryAOETargeting
         function self:TryAOETargeting(...)
-            local item = self.inst.replica.inventory:GetEquippedItem(GLOBAL.EQUIPSLOTS.HANDS)
+            local item = self.inst.replica.inventory:GetEquippedItem(EQUIPSLOTS.HANDS)
             if item ~= nil and item.components.mod_modifier_aoetargeting ~= nil and item.components.mod_modifier_aoetargeting:IsEnabled() then
                 item.components.mod_modifier_aoetargeting:StartTargeting()
             else

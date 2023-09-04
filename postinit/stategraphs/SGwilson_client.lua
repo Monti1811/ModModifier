@@ -6,7 +6,7 @@ AddStategraphPostInit("wilson_client", function(sg)
     local _onenter = _attack.onenter
     _attack.onenter = function(inst,...)
         _onenter(inst,...)
-        local weapon = inst.replica.inventory and inst.replica.inventory:GetEquippedItem(GLOBAL.EQUIPSLOTS.HANDS)
+        local weapon = inst.replica.inventory and inst.replica.inventory:GetEquippedItem(EQUIPSLOTS.HANDS)
         --devprint("on enter attack state", weapon, weapon and weapon.attack_speed_mod)
         if weapon and weapon:HasTag("faster_attacker") and weapon.replica.mod_modifier and weapon.replica.mod_modifier._attackspeed then
             local speed = weapon.replica.mod_modifier._attackspeed:value()
@@ -26,7 +26,7 @@ AddStategraphPostInit("wilson_client", function(sg)
             inst.AnimState:SetDeltaTimeMultiplier(1)
             inst.anim_speed_changed = nil
         end
-        local weapon = inst.replica.inventory and inst.replica.inventory:GetEquippedItem(GLOBAL.EQUIPSLOTS.HANDS)
+        local weapon = inst.replica.inventory and inst.replica.inventory:GetEquippedItem(EQUIPSLOTS.HANDS)
         if weapon and weapon:HasTag("faster_attacker") and weapon.replica.mod_modifier and weapon.replica.mod_modifier._attackspeed then
             local speed = weapon.replica.mod_modifier._attackspeed:value()
             for _, v in pairs(_attack.timeline) do

@@ -74,3 +74,6 @@ modimport("postinit/screens/playerhud.lua")
 --All stategraph postinits
 modimport("postinit/stategraphs/SGpolly_rogers.lua")
 modimport("postinit/stategraphs/SGwilson_client.lua")
+
+--Mod compability
+modimport("postinit/mod_compability.lua")

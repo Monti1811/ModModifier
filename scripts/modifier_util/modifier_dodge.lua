@@ -25,6 +25,8 @@ local function AddDodge(self,position,modifier)
     local mod_number = self.numbers[position]
     local had_dodge = true
 
+    local old_attackdodger
+
     local function AddKnockback(owner, attacker, chance)
         devprint("AddKnockback", owner, attacker, chance)
         local negative = chance < 0
@@ -52,10 +54,12 @@ local function AddDodge(self,position,modifier)
         return math.random() < chance
     end
 
+    -- TODO: maybe only add dodge if player didn't have attackdodger
     local function GiveDodge(inst,owner)
         owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
         if owner ~= nil then
             local attackdodger = owner.components.attackdodger
+            old_attackdodger = attackdodger
             if attackdodger == nil then
                 attackdodger = owner:AddComponent("attackdodger")
                 had_dodge = false
@@ -99,7 +103,11 @@ local function AddDodge(self,position,modifier)
                         attackdodger:SetCooldownTime(GetMin(attackdodger.mod_modifier_cooldowns))
                     end
                 else
-                    owner:RemoveComponent("attackdodger")
+                    if old_attackdodger then
+                        attackdodger = old_attackdodger
+                    else
+                        owner:RemoveComponent("attackdodger")
+                    end
                 end
             end
         end

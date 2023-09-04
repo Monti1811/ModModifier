@@ -72,11 +72,11 @@ if output then
                     --function()
                     local inst = GLOBAL.Prefabs[k] and GLOBAL.Prefabs[k].fn and GLOBAL.SpawnPrefab(k)
                     if inst then
-                        if IsModifiable(inst) and inst.components.equippable.equipslot == GLOBAL.EQUIPSLOTS.HANDS then
+                        if IsModifiable(inst) and inst.components.equippable.equipslot == EQUIPSLOTS.HANDS then
                             devprint("should be modifiable", inst.components.spellcaster == nil, inst.components.blinkstaff == nil,
                                     inst.components.finiteuses ~= nil,inst.components.fueled ~= nil,inst.components.perishable ~= nil,inst.components.armor ~= nil)
                         end
-                        if IsModifiable(inst) and inst.components.equippable.equipslot == GLOBAL.EQUIPSLOTS.HANDS
+                        if IsModifiable(inst) and inst.components.equippable.equipslot == EQUIPSLOTS.HANDS
                                 and inst.components.spellcaster == nil and inst.components.blinkstaff == nil
                                 and (inst.components.finiteuses ~= nil or inst.components.fueled ~= nil or inst.components.perishable ~= nil or inst.components.armor ~= nil)
                         then
