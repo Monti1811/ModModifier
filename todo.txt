@@ -9,10 +9,12 @@ bugs:
 
 
 
+
 	fixed:
 	-old backpack widget doesnt disappear
     -klausrucksack has less space than it should (+2 slots, level 3/10)
     -nightmare chester gives nightmare chester when killed during treasurechase
+    -backpack space that is additional with leveling not working correctly: items are not seen on client but still exist
 
 
 HOWTO:

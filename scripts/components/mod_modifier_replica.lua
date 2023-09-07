@@ -112,6 +112,14 @@ local function CustomWidgetSetup(container,widget)
 
 	container:SetNumSlots(widget.slotpos ~= nil and #widget.slotpos or 0)
 
+	if container.classified ~= nil then
+		-- If the container is already initialized (container.classified._slottasks ~= nil), we will not do anything as this is a case that may happen on the client
+		if container.classified._slottasks == nil then
+			container.classified:InitializeSlots(container:GetNumSlots())
+		end
+
+	end
+
 	if opener then
 		container:AttachOpener(opener)
 	end
@@ -190,6 +198,7 @@ end
 
 
 local function BackPackWith3RowsCustom(container,widget,count,init_space)
+	devprint("BackPackWith3RowsCustom", container,widget,count,init_space)
 	init_space = widget.baseslots or init_space
 	widget.slotpos = {}
 
@@ -226,6 +235,7 @@ local function BackPackWith3RowsCustom(container,widget,count,init_space)
 end
 
 function Mod_Modifier:SetBackpackSpace(count)
+
 	self.count = count or self.count
 	local container = self.inst.replica.container
 	if container == nil then return end
