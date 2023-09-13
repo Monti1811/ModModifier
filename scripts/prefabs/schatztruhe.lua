@@ -96,6 +96,7 @@ end
 
 local function SetDifficulty(inst, diff)
 	inst.diff = diff or getRandomDiff()
+	inst.components.named:SetName(string.format("%s (%s)", STRINGS.NAMES.SCHATZTRUHE, STRINGS.MOD_MODIFIER.NAMES["SCHATZKARTE_DIFF_"..inst.diff]))
 end
 
 local function ChangeCombat(enemy)
@@ -393,6 +394,8 @@ local function fn(Sim)
 	
     inst:AddComponent("inspectable")
     inst:AddComponent("maprevealer")
+
+	inst:AddComponent("named")
 
     inst.waves_started = false
 
