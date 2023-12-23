@@ -84,7 +84,7 @@ end
 function Mod_Modifier_AOETargeting:StartTargeting()
     if self.inst.components.reticule == nil then
 		local owner = ThePlayer
-		if owner and owner.components.playercontroller ~= nil then
+		if owner and owner.components.playercontroller ~= nil and owner.replica.inventory then
 			local inventoryitem = self.inst.replica.inventoryitem
 			if inventoryitem ~= nil and inventoryitem:IsGrandOwner(owner) then
 				self.inst:AddComponent("reticule")
@@ -100,7 +100,7 @@ end
 function Mod_Modifier_AOETargeting:StopTargeting()
     if self.inst.components.reticule ~= nil then
         self.inst:RemoveComponent("reticule")
-		if ThePlayer and ThePlayer.components.playercontroller ~= nil then
+		if ThePlayer and ThePlayer.components.playercontroller ~= nil and ThePlayer.replica.inventory then
 			ThePlayer.components.playercontroller:RefreshReticule()
 		end
     end
