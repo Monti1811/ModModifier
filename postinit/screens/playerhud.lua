@@ -2,7 +2,6 @@
 local ContainerWidget = require("widgets/containerwidget")
 local AnvilForging = require("widgets/anvil_forging")
 local Y_AXIS = GetModConfigData("ANVIL_WIDGET_POS_Y")
-Y_AXIS = 100
 
 -- We hook the OpenContainer function to open the entire widget when opening the anvil
 AddClassPostConstruct("screens/playerhud", function(self)

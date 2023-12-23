@@ -94,7 +94,7 @@ local function AddDodge(self,position,modifier)
         owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
         if owner ~= nil then
             local attackdodger = owner.components.attackdodger
-            if attackdodger ~= nil then
+            if attackdodger ~= nil and attackdodger.mod_modifier_stack then
                 attackdodger.mod_modifier_stack = attackdodger.mod_modifier_stack - 1
                 if attackdodger.mod_modifier_stack > 0 then
                     attackdodger.externaldodgeadditives:RemoveModifier(self.inst,"mod_modifier_"..self.inst.prefab..position)

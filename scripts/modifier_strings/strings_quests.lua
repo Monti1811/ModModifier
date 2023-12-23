@@ -153,8 +153,8 @@ return {
 		},
 		["The Ore Trader"] = {
 			"Goldklumpen",
-			"Adamantit-Stunden",
-			"Chlorophytenerde",
+			"Adamantiterz",
+			"Chlorophyterz",
 			NAME = "Der Erzhändler",
 			DESCRIPTION = "Der Schweinekönig hat verkündet, dass er 5 %s haben will! Wer als Erster seinen Wunsch erfüllt, wird mit einer großen Belohnung belohnt!",
 			COUNTER = "%s",

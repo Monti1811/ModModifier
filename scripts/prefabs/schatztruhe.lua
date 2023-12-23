@@ -196,10 +196,10 @@ local function Win(inst)
 		inst["check_wave"..inst.diff]:Cancel()
 		inst["check_wave"..inst.diff] = nil
 	end
-	SpawnPrefab("shadow_puff_large_front").Transform:SetPosition(inst:GetPosition():Get())
-	SpawnPrefab("collapse_small").Transform:SetPosition(inst:GetPosition():Get())
-	local chest = SpawnPrefab("treasurechasechest")
 	local pos = inst:GetPosition()
+	SpawnPrefab("shadow_puff_large_front").Transform:SetPosition(pos:Get())
+	SpawnPrefab("collapse_small").Transform:SetPosition(pos:Get())
+	local chest = SpawnPrefab("treasurechasechest")
 	chest.Transform:SetPosition(pos:Get())
 	if chest.components.container then
 		local list = treasure_list[inst.diff]
@@ -385,9 +385,9 @@ local function fn(Sim)
     inst.AnimState:SetBank("schatztruhe")
     inst.AnimState:SetBuild("schatztruhe")
     inst.AnimState:PlayAnimation("anim_loop")
-	
-	
+
 	inst.entity:SetPristine()
+
     if not TheWorld.ismastersim then
         return inst
     end	

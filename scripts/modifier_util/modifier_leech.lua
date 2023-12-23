@@ -33,7 +33,7 @@ local function AddLeechLife(self,position,modifier)
 	end
 	local value_heal = (math.floor(modifier * damage * 10))/10
 	local value_sanity = -(math.floor(modifier * damage * 2.5))/10
-	self.values_modified[position] = string.format(STRINGS.MOD_MODIFIER.VALUES.LEECH,(modifier >= 0 and "+" or "")..tostring(value_heal), tostring(value_sanity))
+	self.values_modified[position] = string.format(STRINGS.MOD_MODIFIER.VALUES.LEECH,(modifier >= 0 and "+" or "")..tostring(value_heal), (modifier < 0 and "+" or "")..tostring(value_sanity))
 end
 
 return AddLeechLife
