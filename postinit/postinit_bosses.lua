@@ -19,6 +19,7 @@ local bosses = {
     "shadow_rook",
     "shadow_knight",
     "shadow_bishop",
+    "sharkboi",
     "stalker_forest",
     "stalker",
     "stalker_atrium",
@@ -28,7 +29,7 @@ local bosses = {
 }
 
 TUNING.MOD_MODIFIER.ITEMBOSSES = {
-    "spear","nightsword","glasscutter","ruins_bat","hambat","tentaclespike","nightstick","batbat","spear_wathgrithr","trident","whip","moonglassaxe","multitool_axe_pickaxe","malbatross_beak","cane","boomerang","icestaff","firestaff","staff_tornado","wathgrithrhat","hivehat","beefalohat","beehat","armorslurper","trunkvest_summer","bushhat","catcoonhat","spicepack","blueamulet","greenamulet","sweatervest","greenstaff","eyebrellahat","watermelonhat","featherhat","hawaiianshirt","footballhat","blue_mushroomhat","red_mushroomhat","green_mushroomhat","deserthat","armorgrass","beargervest","icehat","icepack","lantern","amulet","armorwood","yellowamulet","armormarble","minerhat","molehat","opalstaff","armor_sanity","purpleamulet","piggyback","trunkvest_winter","earmuffshat","raincoat","armordragonfly","seedpouch","slurtlehat","armorsnurtleshell","spiderhat","yellowstaff","reflectivevest","walrushat","telestaff","orangestaff","orangeamulet","ruinshat","armorruins","tophat","umbrella","winterhat","krampus_sack","eyemaskhat","shieldofterror","voidclothhat","armor_voidcloth","voidcloth_umbrella","voidcloth_scythe","armor_lunarplant","staff_lunarplant","lunarplanthat","sword_lunarplant","pickaxe_lunarplant","pickaxe_lunarplant",
+    "spear","nightsword","glasscutter","ruins_bat","hambat","tentaclespike","nightstick","batbat","spear_wathgrithr","trident","whip","moonglassaxe","multitool_axe_pickaxe","malbatross_beak","cane","boomerang","icestaff","firestaff","staff_tornado","wathgrithrhat","hivehat","beefalohat","beehat","armorslurper","trunkvest_summer","bushhat","catcoonhat","spicepack","blueamulet","greenamulet","sweatervest","greenstaff","eyebrellahat","watermelonhat","featherhat","hawaiianshirt","footballhat","blue_mushroomhat","red_mushroomhat","green_mushroomhat","deserthat","armorgrass","beargervest","icehat","icepack","lantern","amulet","armorwood","yellowamulet","armormarble","minerhat","molehat","opalstaff","armor_sanity","purpleamulet","piggyback","trunkvest_winter","earmuffshat","raincoat","armordragonfly","seedpouch","slurtlehat","armorsnurtleshell","spiderhat","yellowstaff","reflectivevest","walrushat","telestaff","orangestaff","orangeamulet","ruinshat","armorruins","tophat","umbrella","winterhat","krampus_sack","eyemaskhat","shieldofterror","voidclothhat","armor_voidcloth","voidcloth_umbrella","voidcloth_scythe","armor_lunarplant","staff_lunarplant","lunarplanthat","sword_lunarplant","pickaxe_lunarplant","pickaxe_lunarplant","spear_wathgrithr_lightning","spear_wathgrithr_lightning_charged"
 }
 
 local function GetBossItem()

@@ -245,6 +245,8 @@ local Mod_Modifier = Class(function(self, inst)
 	end
 	self.inst:ListenForEvent("repair", self.onrepair)
 
+	self.post_fns = {}
+
 end,
 nil,
 {
@@ -750,11 +752,14 @@ local function OnEmpty(inst,comp)
 	if inst.components[comp] then
 		if inst.components[comp].was_empty_loaded == true then
 			inst.components[comp]:SetPercent(0)
+			devprint("setting to 0", inst, inst.components[comp]:GetPercent())
+			devprint(debugstack())
 		end
 	end
 end
 
 
+-- TODO: EndFn is called multiple times if multiple modifiers exist
 function Mod_Modifier:EndFn(position)
 	for k,v in ipairs(values_transmitted) do
 		local val = self[v][position]
@@ -779,6 +784,9 @@ function Mod_Modifier:EndFn(position)
 		if indestructible then
 			self.stays_after_being_consumed = true
 			OnEmpty(self.inst,"armor")
+		elseif self.inst.components.armor.keeponfinished then
+			print("inserting post_fn armor", debugstack())
+			table.insert(self.post_fns, function() OnEmpty(self.inst,"armor") end)
 		end
 	end
 	if self.inst.components.finiteuses then
@@ -800,6 +808,8 @@ function Mod_Modifier:EndFn(position)
 			end
 			OnEmpty(self.inst,"finiteuses")
 			self.stays_after_being_consumed = true
+		elseif self.inst.components.finiteuses.onfinished ~= self.inst.Remove then
+			table.insert(self.post_fns, function() OnEmpty(self.inst,"finiteuses") end)
 		end
 	end
 	if self.inst.components.fueled then
@@ -838,6 +848,8 @@ function Mod_Modifier:EndFn(position)
 			end
 			OnEmpty(self.inst,"fueled")
 			self.stays_after_being_consumed = true
+		elseif self.inst.components.fueled.depleted ~= self.inst.Remove then
+			table.insert(self.post_fns, function() OnEmpty(self.inst,"fueled") end)
 		end
 	end
 	if self.inst.components.perishable then
@@ -1286,6 +1298,14 @@ function Mod_Modifier:OnLoad(data)
 		--devprint("doing GetEquipment", self.inst)
 		-- Save the realistic attributes the item can have for the client to check
 		self:GetEquipment()
+
+
+		-- Do some actions that need to done after everything is correctly loaded
+		devprint("post_fns", self.inst, self.post_fns)
+		devdumptable(self.post_fns)
+		for _, fn in ipairs(self.post_fns) do
+			fn()
+		end
 		
 	end
 end

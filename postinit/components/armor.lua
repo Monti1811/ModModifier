@@ -10,6 +10,7 @@ if TUNING.MOD_MODIFIER.FINISHED ~= 0 then
                     self.condition = math.min(amount, self.maxcondition)
                     if self.condition <= 0 then
                         self.condition = 0
+                        -- Unequip the item and make it unequippable
                         if self.inst.components.equippable then
                             self.inst.components.equippable.restrictedtag = "this should not be equipped"
                             local owner = self.inst.components.inventoryitem:GetGrandOwner()
