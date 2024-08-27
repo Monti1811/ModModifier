@@ -17,7 +17,7 @@ for k,v in pairs(string[language]) do
 end
 
 custom_functions["create x y times with rarity z with att a in slot b"] = function(player,amount,item,rarity,slot,attribute,quest_name)
-	rarity = type(rarity) == "number" and {rarity = true} or rarity
+	rarity = type(rarity) == "number" and {[rarity] = true} or rarity
 	devprint("custom_functions[\"create x y times with rarity z with att a in slot b\"]", player,amount,item,rarity,slot,attribute,quest_name)
 	local amnt = GetCurrentAmount(player,quest_name)
 	local function OnForged(inst,data)
