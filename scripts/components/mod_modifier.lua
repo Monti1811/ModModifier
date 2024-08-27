@@ -752,8 +752,6 @@ local function OnEmpty(inst,comp)
 	if inst.components[comp] then
 		if inst.components[comp].was_empty_loaded == true then
 			inst.components[comp]:SetPercent(0)
-			devprint("setting to 0", inst, inst.components[comp]:GetPercent())
-			devprint(debugstack())
 		end
 	end
 end
@@ -1301,8 +1299,6 @@ function Mod_Modifier:OnLoad(data)
 
 
 		-- Do some actions that need to done after everything is correctly loaded
-		devprint("post_fns", self.inst, self.post_fns)
-		devdumptable(self.post_fns)
 		for _, fn in ipairs(self.post_fns) do
 			fn()
 		end

@@ -15,17 +15,21 @@ local offsets = {
 }
 
 local function CheckForPassable(pt)
+    -- Island adventure check because treasures can otherwise spawn on the water
     if rawget(_G, "IsOnWater") ~= nil and IsOnWater(pt.x, pt.y, pt.z, true, nil, true, true) then
         return false
     end
     for k, v in ipairs(offsets) do
-        local passable = TheWorld.Map:IsPassableAtPoint(pt.x + v[1],pt.y + v[2],pt.z)
+        local passable = TheWorld.Map:IsPassableAtPoint(pt.x + v[1],pt.y + v[2],pt.z, nil, true)
         if not passable then
             return false
         end
     end
     local structures = TheSim:FindEntities(pt.x, pt.y, pt.z, 3, nil, nil, {"structure","birdblocker"})
     if #structures > 0 then
+        return false
+    end
+    if TheWorld.Map:GetTileAtPoint(pt.x, pt.y, pt.z) == WORLD_TILES.FARMING_SOIL then
         return false
     end
     return true
