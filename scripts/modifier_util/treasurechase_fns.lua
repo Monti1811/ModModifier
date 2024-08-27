@@ -22,6 +22,7 @@ end
 
 local function RemoveLoot(enemy, tab)
     local lootdropper = enemy.components.lootdropper
+    if lootdropper == nil then return end
     for _, prefab in ipairs(tab) do
         table.removearrayvalue(lootdropper.loot, prefab)
     end
@@ -30,6 +31,7 @@ end
 
 local function RemoveLootTableVal(enemy, tab, only_one)
     local lootdropper = enemy.components.lootdropper
+    if lootdropper == nil then return end
     local old_GenerateLoot = lootdropper.GenerateLoot
     lootdropper.GenerateLoot = function(self, ...)
         local loot = old_GenerateLoot(self, ...)
