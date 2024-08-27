@@ -60,7 +60,7 @@ local function AddEfficiency(self,position,modifier)
 		local function GiveAttackSpeed(inst, owner)
 			--Override the attack state of the owner such that the attackspeed is higher by making animations faster and setting the attackperiod
 			owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
-			if owner ~= nil and owner.components.combat ~= nil and owner.sg then
+			if owner ~= nil and owner.components.combat ~= nil and owner.sg and owner:HasTag("player") then
 				owner.components.combat:SetAttackPeriod(owner.components.combat.min_attack_period / modifier)
 				origin_state = owner.sg.sg.states["attack"]
 				local new_state = deepcopy(origin_state)
@@ -88,7 +88,7 @@ local function AddEfficiency(self,position,modifier)
 		self.inst.mod_modifier_equipfn[position] = GiveAttackSpeed
 		self.inst.mod_modifier_unequipfn[position] = function(inst, owner)
 			owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
-			if owner ~= nil and owner.components.combat ~= nil then
+			if owner ~= nil and owner.components.combat ~= nil and owner.sg and owner:HasTag("player") then
 				owner.components.combat:SetAttackPeriod(owner.components.combat.min_attack_period * modifier)
 				inst.AnimState:SetDeltaTimeMultiplier(1)
 				owner.sg.sg.states["attack"] = origin_state
