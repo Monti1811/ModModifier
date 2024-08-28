@@ -358,6 +358,33 @@ local function monkey(enemy)
     enemy:PushEvent("ms_forcenightmarestate", { duration = 10000000 })
 end
 
+local function mermguard(enemy)
+    -- Upgrade as if mermking is there
+    local guard_on_mermking_created_anywhere_fn = enemy.event_listening["onmermkingcreated_anywhere"][TheWorld][1]
+    if guard_on_mermking_created_anywhere_fn then
+        guard_on_mermking_created_anywhere_fn()
+    end
+    TheWorld.event_listeners["onmermkingcreated_anywhere"][enemy] = nil
+    TheWorld.event_listeners["onmermkingdestroyed_anywhere"][enemy] = nil
+    enemy.event_listening["onmermkingcreated_anywhere"][TheWorld] = nil
+    enemy.event_listening["onmermkingdestroyed_anywhere"][TheWorld] = nil
+    for task in pairs(enemy.pendingtasks) do
+        if task.period == 0 then
+            task:Cancel()
+        end
+    end
+end
+
+local function daywalker2(enemy)
+    enemy.OnItemUsed = function() return true  end
+    enemy:DoTaskInTime(0, function()
+        enemy:SetEquip("swing", "object")
+        enemy:SetEquip("tackle", "spike")
+        enemy:SetEquip("cannon", "cannon")
+    end)
+    daywalker(enemy)
+end
+
 
 return {
     lightninggoat = lightninggoat,
@@ -383,4 +410,7 @@ return {
     mossling = mossling,
     lavae = lavae,
     monkey = monkey,
+    mermguard_lunar = mermguard,
+    mermguard_shadow = mermguard,
+    daywalker2 = daywalker2,
 }

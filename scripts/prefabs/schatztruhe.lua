@@ -156,6 +156,7 @@ local function DebugMakeEnemies(inst, enemy_table)
 		MakeEnemyKind(enemy)
 		local pos_spawn = GetSpawnPoint(inst:GetPosition()) or inst:GetPosition()
 		enemy.Transform:SetPosition(pos_spawn:Get())
+		enemy.components.combat:SetTarget(FindClosestPlayerToInst(enemy, 30, true))
 	end
 	if enemy_table then
 		for _, prefab in ipairs(enemy_table) do

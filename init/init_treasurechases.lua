@@ -98,7 +98,10 @@ TUNING.MOD_MODIFIER.TREASURE_LIST = {
         {"armor_lunarplant", 0.1, 1},
         {"lunarplanthat", 0.1, 1},
         {"staff_lunarplant", 0.1, 1},
-        {"gift", 0.01, 1, krampus_sack_fn}
+        {"gift", 0.01, 1, krampus_sack_fn},
+        {"ancientfruit_nightvision", 0.1, 3},
+        {"ancientfruit_gem", 0.1, 3},
+        {"moon_mushroomhat", 0.05, 1},
     },
 
     --hard =
@@ -124,6 +127,7 @@ TUNING.MOD_MODIFIER.TREASURE_LIST = {
         {"armor_voidcloth", 0.1, 2},
         {"voidcloth_scythe", 0.1, 1},
         {"voidcloth_umbrella", 0.1, 1},
+        {"chestupgrade_stacksize", 0.05, 1},
     },
 }
 
@@ -151,6 +155,7 @@ TUNING.MOD_MODIFIER.TREASURECHASE_OPPONENT_LIST = {
 
             "spiderqueen",
             "warg",
+            "leif",
 
         },
 
@@ -179,6 +184,7 @@ TUNING.MOD_MODIFIER.TREASURECHASE_OPPONENT_LIST = {
             "molebat",
             "squid",
             "monkey",
+            "crabking_mob",
         },
 
     },
@@ -215,6 +221,9 @@ TUNING.MOD_MODIFIER.TREASURECHASE_OPPONENT_LIST = {
             "shadowthrall_horns",
             "shadowthrall_hands",
             "fused_shadeling",
+            "mermguard_lunar",
+            "mermguard_shadow",
+            "crabking_mob_knight",
         },
 
         opponents = {
@@ -236,6 +245,7 @@ TUNING.MOD_MODIFIER.TREASURECHASE_OPPONENT_LIST = {
             "pigguard",
             "ghost",
             "slurper",
+            "otter",
         },
 
     },
@@ -275,6 +285,7 @@ TUNING.MOD_MODIFIER.TREASURECHASE_OPPONENT_LIST = {
             "shadowthrall_horns",
             "shadowthrall_hands",
             "fused_shadeling",
+            "crabking_mob_knight",
         },
 
         opponents = {
@@ -295,6 +306,8 @@ TUNING.MOD_MODIFIER.TREASURECHASE_OPPONENT_LIST = {
             "mushgnome",
             "lightninggoat",
             "krampus",
+            "mermguard_lunar",
+            "mermguard_shadow",
         },
 
     },
