@@ -129,8 +129,10 @@ local function AddEfficiency(self,position,modifier)
 					else
 						inst.components.finiteuses:SetConsumption(action, amount * (1/modifier) )
 					end
+					self.initial_values.finiteuses.consumption[action.id] = amount
 				end
 				self.inst.components.tool:SetAction(action,1 * modifier)
+				self.initial_values.tool.actions[action.id] = 1
 			end
 
 			if self.data.actions[1] ~= nil then
@@ -168,6 +170,8 @@ local function AddEfficiency(self,position,modifier)
 					if self.inst.components.finiteuses then
 						self.inst.components.finiteuses.consumption[ACTIONS[v]] = nil
 					end
+					self.initial_values.tool.actions[v] = nil
+					self.initial_values.finiteuses.consumption[v] = nil
 				end
 			end
 			self.data.actions = nil
