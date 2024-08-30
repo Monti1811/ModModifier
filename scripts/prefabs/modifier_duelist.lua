@@ -153,7 +153,8 @@ local function fn()
     inst.components.follower:KeepLeaderOnAttacked()
     inst.components.follower.keepleaderduringminigame = true
 
-    inst:AddComponent("skinner")
+    -- Causes problems with the skinner, removed for now, shouldn't also matter
+    --inst:AddComponent("skinner")
 
     inst:AddComponent("timer")
     inst:ListenForEvent("timerdone",OnTimerDone)
