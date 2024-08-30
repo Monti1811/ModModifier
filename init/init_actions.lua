@@ -174,7 +174,8 @@ if TUNING.MOD_MODIFIER.RETICULE then
     AddComponentAction("POINT", "mod_modifier", function(inst, doer, pos, actions, right)
         if inst:HasTag("reticule_targeting") then
             if right and
-                    (   inst.components.mod_modifier_aoetargeting == nil or inst.components.mod_modifier_aoetargeting:IsEnabled()
+                    (   inst.components.mod_modifier_aoetargeting == nil or inst.components.mod_modifier_aoetargeting:IsEnabled() and
+                      not doer.components.playercontroller:IsAOETargeting()
                     ) and
                     (   inst.components.mod_modifier_aoetargeting ~= nil and inst.components.mod_modifier_aoetargeting.alwaysvalid or
                             (GLOBAL.TheWorld.Map:IsAboveGroundAtPoint(pos:Get()) and not GLOBAL.TheWorld.Map:IsGroundTargetBlocked(pos))

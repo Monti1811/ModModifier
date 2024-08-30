@@ -23,6 +23,7 @@ local Mod_Modifier_AOETargeting = Class(function(self, inst)
     self.targetprefab = nil
     self.alwaysvalid = false
 	self.allowwater = false
+	self.allowriding = true
 	self.deployradius = 0
     self.range = 8
 	self.shouldrepeatcastfn = nil
@@ -55,6 +56,10 @@ end
 
 function Mod_Modifier_AOETargeting:SetAllowWater(val)
 	self.allowwater = val ~= false
+end
+
+function Mod_Modifier_AOETargeting:SetAllowRiding(val)
+	self.allowriding = val ~= false
 end
 
 function Mod_Modifier_AOETargeting:SetRange(range)

@@ -46,6 +46,7 @@ local function CanSetOnFire(caster,target,pos)
 end
 
 local function AddSpellFire(inst,pos)
+    inst:AddComponent("spellcaster")
     inst.components.spellcaster:SetSpellFn(makefire)
     inst.components.spellcaster.canuseontargets = true
     --inst.components.spellcaster.canuseonpoint_water = true
@@ -242,6 +243,7 @@ local function teleport_func(inst, target)
 end
 
 local function AddSpellTeleport(inst,pos)
+    inst:AddComponent("spellcaster")
     inst.components.spellcaster:SetSpellFn(teleport_func)
     inst.components.spellcaster.canuseontargets = true
     inst.components.spellcaster.canusefrominventory = true
@@ -293,6 +295,7 @@ local function createlight(staff, target, pos)
 end
 
 local function AddSpellLight(inst)
+    inst:AddComponent("spellcaster")
     inst.components.spellcaster:SetSpellFn(createlight)
     inst.components.spellcaster.canuseonpoint = true
     inst.components.spellcaster.canuseonpoint_water = true
@@ -354,10 +357,8 @@ local function AddSpellHeal(inst)
         inst:AddTag("reticule_targeting")
         inst.components.mod_modifier_aoetargeting:SetEnabled(true)
     end
-
-    inst.components.spellcaster:SetSpellFn(HealPlayers)
-    inst.components.spellcaster.canuseonpoint = true
-    inst.components.spellcaster.canuseonpoint_water = true
+    inst:AddComponent("aoespell")
+    inst.components.aoespell:SetSpellFn(HealPlayers)
     inst.UseUses = UseUses
 end
 
@@ -373,6 +374,7 @@ local function createlightning(inst,target,pos)
 end
 
 local function AddSpellLightning(inst)
+    inst:AddComponent("spellcaster")
     inst.components.spellcaster:SetSpellFn(createlightning)
     inst.components.spellcaster.canuseontargets = true
     inst.components.spellcaster.canonlyuseonlocomotorspvp = true
@@ -416,17 +418,19 @@ local function AddSpellHeatCold(inst)
         inst.components.mod_modifier_aoetargeting:SetEnabled(true)
     end
 
-    inst.components.spellcaster:SetSpellFn(SpawnSpell)
-    inst.components.spellcaster.canuseonpoint = true
+    inst:AddComponent("aoespell")
+    inst.components.aoespell:SetSpellFn(SpawnSpell)
     inst.UseUses = UseUses
 end
 
 --------------------------------------------------------------------------------------
 local function SummonDuelist(inst,target,pos)
+    print("SummonDuelist",inst,target,pos)
     if pos == nil then
         return
     end
     local caster = inst.components.inventoryitem.owner
+    print("caster",caster)
     if caster ~= nil then
         local has_duelist = caster.components.petleash:HasPetWithTag("modifier_duelist")
         if not has_duelist then
@@ -445,13 +449,15 @@ end
 
 local function CanCastSummonDuelist(caster,target,pos)
     if caster and caster.components.petleash then
-        if caster.components.petleash.numpets >= caster.components.petleash.maxpets then
-            return false, "SUMMON"
+        if caster.components.petleash.numpets < caster.components.petleash.maxpets then
+            return true
         end
     end
+    return false, "SUMMON"
 end
 
 local function AddSpellSummon(inst)
+    inst:AddComponent("spellcaster")
     inst.components.spellcaster:SetSpellFn(SummonDuelist)
     inst.components.spellcaster:SetCanCastFn(CanCastSummonDuelist)
     inst.components.spellcaster.canuseonpoint = true
@@ -560,8 +566,7 @@ local function GetTentaclePoint(pos)
     end
 end
 
-local function MultiSpell(inst,target,pos,doer)
-    devprint("MultiSpell", inst, target, pos)
+local function SnareSpell(inst, target, pos, doer)
     if target then
         local x, y, z = target.Transform:GetWorldPosition()
         local islarge = target:HasTag("largecreature")
@@ -576,19 +581,21 @@ local function MultiSpell(inst,target,pos,doer)
                 return
             end
         end
-    else
-        --perhaps shadow tentacles that dont attack players
-        if pos == nil then
-            return
-        end
-        for _ = 1,30 do
-            local tent_pos = GetTentaclePoint(pos)
-            if tent_pos then
-                SpawnTentacle(tent_pos)
-            end
-        end
-        inst:UseUses(0.4)
     end
+end
+
+local function TentacleSpell(inst, doer, pos)
+    --perhaps shadow tentacles that dont attack players
+    if pos == nil then
+        return
+    end
+    for _ = 1,30 do
+        local tent_pos = GetTentaclePoint(pos)
+        if tent_pos then
+            SpawnTentacle(tent_pos)
+        end
+    end
+    inst:UseUses(0.4)
 end
 
 local function AddReticuleTentacle(inst)
@@ -611,9 +618,11 @@ local function AddSpellMulti(inst)
         inst:AddTag("reticule_targeting")
         inst.components.mod_modifier_aoetargeting:SetEnabled(true)
     end
-    inst.components.spellcaster:SetSpellFn(MultiSpell)
+    inst:AddComponent("aoespell")
+    inst.components.aoespell:SetSpellFn(TentacleSpell)
+    inst:AddComponent("spellcaster")
+    inst.components.spellcaster:SetSpellFn(SnareSpell)
     inst.components.spellcaster.canuseontargets = true
-    inst.components.spellcaster.canuseonpoint = true
     inst.components.spellcaster.canonlyuseoncombat = true
     inst.UseUses = UseUses
 end
@@ -621,21 +630,20 @@ end
 --------------------------------------------------------------------------------------
 
 local spell_tab = {
-    SpellFire = AddSpellFire,                   --Set something on fire
-    SpellTeleport = AddSpellTeleport,           --Teleport something away
+    Fire = AddSpellFire,                   --Set something on fire
+    Teleport = AddSpellTeleport,           --Teleport something away
     Spell3 = function() end,                    --nothing
-    SpellLight = AddSpellLight,                 --A heating/freezing light
-    SpellHeal = AddSpellHeal,                   --A heal spell
-    SpellLightning = AddSpellLightning,         --A lighning bolt
-    SpellHeatCold = AddSpellHeatCold,           --Like deers from klaus fight
-    SpellSummon = AddSpellSummon,               --Summon Spell for a better duelist like maxwell
-    ["SpellSnare+Tentacle"] = AddSpellMulti,    --Multi Spell: Snare from Stalker, shadow tentacle from ancient guardian
+    Light = AddSpellLight,                 --A heating/freezing light
+    Heal = AddSpellHeal,                   --A heal spell
+    Lightning = AddSpellLightning,         --A lighning bolt
+    HeatCold = AddSpellHeatCold,           --Like deers from klaus fight
+    Summon = AddSpellSummon,               --Summon Spell for a better duelist like maxwell
+    ["Snare+Tentacle"] = AddSpellMulti,    --Multi Spell: Snare from Stalker, shadow tentacle from ancient guardian
 }
 
 local function AddMagic(self,position,modifier)
-    if spell_tab["Spell"..modifier] then
-        self.inst:AddComponent("spellcaster")
-        spell_tab["Spell"..modifier](self.inst,position)
+    if spell_tab[modifier] then
+        spell_tab[modifier](self.inst,position)
     end
     self.remove_fn[position] = function(self)
         if TUNING.MOD_MODIFIER.RETICULE and self.inst.components.mod_modifier_aoetargeting then
@@ -646,6 +654,7 @@ local function AddMagic(self,position,modifier)
             end
         end
         self.inst:RemoveComponent("spellcaster")
+        self.inst:RemoveComponent("aoespell")
     end
     local string_modified = string.format(STRINGS.MOD_MODIFIER.VALUES.MAGIC,STRINGS.MOD_MODIFIER.MAGIC[string.upper(modifier)] or modifier or "")
     local string_to_add

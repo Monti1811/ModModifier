@@ -123,3 +123,15 @@ for prefab,slot in pairs(all_slot_items) do
         MOD_MODIFIER.SLOT_ITEMS[prefab] = slot
     end
 end
+
+MOD_MODIFIER.SPELLS = {
+    Fire = 1,
+    Teleport = 2,
+    Unchanging = 3,
+    Light = 4,
+    Heal = 5,
+    Lightning = 6,
+    HeatCold = 7,
+    Summon = 8,
+    ["Snare+Tentacle"] = 9,
+}

@@ -12,8 +12,13 @@ if TUNING.MOD_MODIFIER.RETICULE then
     AddComponentPostInit("playeractionpicker", function(self)
         local old_DoGetMouseActions = self.DoGetMouseActions
         function self:DoGetMouseActions(position, target, spellbook, ...)
+            if position == nil then
+                if GLOBAL.TheInput:GetHUDEntityUnderMouse() ~= nil then
+                    return
+                end
+            end
             local lmb, rmb = old_DoGetMouseActions(self, position, target, spellbook, ...)
-            if rmb == nil then
+            if lmb == nil then
                 local isaoetargeting = self.inst.components.playercontroller:IsAOETargeting()
                 local wantsdualaoetargeting = not isaoetargeting and self.inst.components.playercontroller:HasDualAOETargeting()
                 if position == nil then
@@ -37,6 +42,17 @@ if TUNING.MOD_MODIFIER.RETICULE then
                 end
             end
             return lmb, rmb
+        end
+        local old_GetRightClickActions = self.GetRightClickActions
+        function self:GetRightClickActions(position, target, spellbook, ...)
+            local actions = old_GetRightClickActions(self, position, target, spellbook, ...)
+            if #actions > 0 and actions[1].action == GLOBAL.ACTIONS.CASTAOE then
+                local isaoetargeting = self.inst.components.playercontroller:IsAOETargeting()
+                if not isaoetargeting then
+                    table.remove(actions, 1)
+                end
+            end
+            return actions
         end
     end)
 end

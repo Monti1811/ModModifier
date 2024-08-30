@@ -631,7 +631,8 @@ end
 
 function Mod_Modifier:ModMagic(position,modifier)
 	if (self.inst.components.equippable and self.inst.components.equippable.equipslot ~= EQUIPSLOTS.HANDS)
-			or self.inst.components.spellcaster ~= nil 
+			or self.inst.components.spellcaster ~= nil
+			or self.inst.components.aoespell ~= nil
 			or self.inst.components.blinkstaff ~= nil
 			or (self.inst.components.finiteuses == nil 
 				and self.inst.components.fueled == nil 
