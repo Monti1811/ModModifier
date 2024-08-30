@@ -67,6 +67,7 @@ modimport("postinit/components/sewing.lua")
 --All prefab postinits
 modimport("postinit/prefabs/world.lua")
 modimport("postinit/prefabs/player.lua")
+modimport("postinit/prefabs/dumbbells.lua")
 
 --All screen postinits
 modimport("postinit/screens/playerhud.lua")
