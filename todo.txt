@@ -3,6 +3,7 @@ more modifier ideas:
 -leveling items 	: DONE
 -dodge chance		: DONE
 -like magic but for melee special abilities
+-toxic				: DONE
 
 
 bugs:
@@ -23,11 +24,11 @@ add new attributes:
 	-add strings in VALUES, RECIPES, ATTRIBUTES and MODIFIERS
 
 	-increase ATTRIBUTES_AMOUNT in init_tuning.lua l.44
-	-add attribute to GLOBAL.TUNING.MOD_MODIFIER.ANVILITEMLIST in init_tuning.lua l.48
-	-add attribute to GLOBAL.TUNING.MOD_MODIFIER.ATTRIBUTES_NAMES in init_tuning.lua l.69
+	-add attribute to GLOBAL.TUNING.MOD_MODIFIER.ANVILITEMLIST in init_tuning.lua l.50
+	-add attribute to GLOBAL.TUNING.MOD_MODIFIER.ATTRIBUTES_NAMES in init_tuning.lua l.74
+	-add the realistic equipments to GLOBAL.TUNING.MOD_MODIFIER.EQUIPMENT_MODIFIERS in init_tuning.lua l.98
 
 	-add file that does the mod in modifier_util.lua and require it in mod_modifier.lua
-	-add the realistic equipments to attributes_equipments in mod_modifier.lua
 	-add attribute name to ModFunctions in mod_modifier.lua
 	-add function named like attribute in ModFunctions in mod_modifier.lua
 
@@ -35,5 +36,3 @@ add new attributes:
 	-add names of attributes to attributes and more_modifiers_table in attributes.lua
 
 	-add new picture of attribute to mod_modifier_images.tex
-
-	-actualize equipment_modifiers in anvil_forging.lua

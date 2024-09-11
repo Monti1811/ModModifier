@@ -1,6 +1,7 @@
 PrefabFiles = {
 	"modifier_ores",
 	"modifier_duelist",
+	"modifier_poisonbubble",
 
 	"anvil",
 	"schatzkarte",

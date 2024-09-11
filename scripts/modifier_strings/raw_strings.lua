@@ -154,6 +154,14 @@ return {
 			Illusory = "Illusory",
 			Hallucinatory = "Hallucinatory",
 			Test = "test",
+			Healing = "Healing",
+			Curative = "Curative",
+			Bitter = "Bitter",
+			Paralytic = "Paralytic",
+			Intoxicating = "Intoxicating",
+			Deadly = "Deadly",
+			Virulent = "Virulent",
+			Mephitic = "Mephitic",
 		},
 		VALUES = {
 			SPEED = "Speed: %s%%",
@@ -182,6 +190,7 @@ return {
 			LEVELING = "Level: %s/%s Exp: %s/%s",
 			CRIT = "Critical Hit Chance: %s%%",
 			DODGE = "Dodge Chance: %s%%",
+			TOXIC = "Toxic: %s damage over 30 seconds (%s%% chance)",
 		},
 		ANVIL = {
 			MISSING = "I still need %s %s more!",
@@ -219,6 +228,7 @@ return {
 			LEVELING = "Items can be leveled and will grow stronger with each level",
 			CRIT = "Your attacks may produce a critical hit that hits for 1.5x damage when equipped",
 			DODGE = "Dodge chance when item is equipped",
+			TOXIC = "Damage per second effect when enemy is hit with item or hits you when item is equipped",
 			RECYCLED_FORGE_7 = "Forge with higher chance of better modifiers",
 			RECYCLED_FORGE_8 = "Forge with higher chance of better modifiers",
 			RECYCLED_FORGE_9 = "Forge with higher chance of better modifiers",
@@ -249,6 +259,7 @@ return {
 			LEVELING = "Leveling",
 			CRIT = "Critical Hit",
 			DODGE = "Dodge",
+			TOXIC = "Toxic",
 		},
 		WIDGET = {
 			CHANCES = "Click to show the chances \n of getting a certain modifier",
@@ -480,6 +491,14 @@ return {
 			Painstaking = "Sorgfältiger",
 			Illusory = "Illusorischer",
 			Hallucinatory = "Halluzinatorischer",
+			Healing = "Heilsamer",
+			Curative = "Kurativer",
+			Bitter = "Bitterer",
+			Paralytic = "Paralytischer",
+			Intoxicating = "Berauschender",
+			Deadly = "Tödlicher",
+			Virulent = "Virulenter",
+			Mephitic = "Mephitischer",
 		},
 		VALUES = {
 			SPEED = "Geschwindigkeit: %s%%",
@@ -508,6 +527,7 @@ return {
 			LEVELING = "Level: %s/%s Exp: %s/%s",
 			CRIT = "Kritische Trefferchance: %s%%",
 			DODGE = "Ausweichchance: %s%%",
+			TOXIC = "Giftig: %s Schaden über 30 Sekunden (%s%% Chance)",
 		},
 		ANVIL = {
 			MISSING = "Ich brauche noch %s %s mehr!",
@@ -554,6 +574,7 @@ return {
 			LEVELING = "Gegenstände können gelevelt werden und werden mit jeder Stufe stärker",
 			CRIT = "Deine Angriffe können einen kritischen Treffer verursachen, der 1,5x Schaden verursacht, wenn du ausgerüstet bist.",
 			DODGE = "Chance auf Ausweichen, wenn der Gegenstand ausgerüstet ist",
+			TOXIC = "Schaden-pro-Sekunde-Effekt, wenn der Gegner mit dem Gegenstand getroffen wird oder dich trifft, wenn der Gegenstand ausgerüstet ist",
 		},
 		ATTRIBUTES = {
 			SPEED = "Geschwindigkeit",
@@ -575,6 +596,7 @@ return {
 			LEVELING = "Leveling",
 			CRIT = "Kritischer Treffer",
 			DODGE = "Ausweichen",
+			TOXIC = "Giftig",
 		},
 		WIDGET = {
 			CHANCES = "Anklicken, um die Chancen \nauf einen bestimmten Modifikator anzuzeigen",
@@ -806,6 +828,14 @@ return {
 			Painstaking = "煞费苦心",
 			Illusory = "虚幻",
 			Hallucinatory = "幻觉",
+			Healing = "治疗",
+			Curative = "治疗",
+			Bitter = "苦",
+			Paralytic = "麻痹",
+			Intoxicating = "令人陶醉",
+			Deadly = "致命",
+			Virulent = "毒性",
+			Mephitic = "梅菲特",
 		},
 		VALUES = {
 			SPEED = "速度: %s%%",
@@ -834,6 +864,7 @@ return {
 			LEVELING = "级别：%s/%s Exp：%s/%s",
 			CRIT = "临界命中几率：%s%%",
 			DODGE = "闪避几率：%s%%",
+			TOXIC = "毒性：30 秒内造成 %s 伤害（%s%%几率）",
 		},
 		ANVIL = {
 			MISSING = "我还需要 %s %s 更多!",
@@ -880,6 +911,7 @@ return {
 			LEVELING = "物品可以升级，每升一级都会变得更强",
 			CRIT = "装备后，您的攻击可能会造成 1.5 倍伤害的关键一击",
 			DODGE = "装备物品时的闪避几率",
+			TOXIC = "当敌人被装备的物品击中或装备物品后击中你时，每秒造成的伤害效果",
 		},
 		ATTRIBUTES = {
 			SPEED = "速度",
@@ -901,6 +933,7 @@ return {
 			LEVELING = "夷为平地",
 			CRIT = "关键一击",
 			DODGE = "道奇",
+			TOXIC = "有毒",
 		},
 		WIDGET = {
 			CHANCES = "点击显示获得某个修改器的几率",
@@ -1132,6 +1165,14 @@ return {
 			Painstaking = "Кропотливая работа",
 			Illusory = "Иллюзорный",
 			Hallucinatory = "Галлюцинатор",
+			Healing = "Исцеление",
+			Curative = "Лечебный",
+			Bitter = "Горький",
+			Paralytic = "Паралитик",
+			Intoxicating = "Пьянящий",
+			Deadly = "Смертельный",
+			Virulent = "Вирулент",
+			Mephitic = "Мефитик",
 		},
 		VALUES = {
 			SPEED = "Скорость: %s%%",
@@ -1160,6 +1201,7 @@ return {
 			LEVELING = "Уровень: %s/%s Exp: %s/%s",
 			CRIT = "Шанс критического попадания: %s%%",
 			DODGE = "Шанс уклонения: %s%%",
+			TOXIC = "Токсичность: %s урона в течение 30 секунд (шанс %s%%)",
 		},
 		ANVIL = {
 			MISSING = "Мне все еще нужно %s %s больше!",
@@ -1206,6 +1248,7 @@ return {
 			LEVELING = "Предметы можно выравнивать, и с каждым уровнем они будут становиться сильнее",
 			CRIT = "Ваши атаки могут привести к критическому попаданию, наносящему 1.5x урона, если вы экипированы",
 			DODGE = "Шанс уклонения при использовании предмета",
+			TOXIC = "Эффект урона в секунду, когда противник поражен предметом или поражает вас, когда предмет экипирован",
 		},
 		ATTRIBUTES = {
 			SPEED = "Скорость",
@@ -1227,6 +1270,7 @@ return {
 			LEVELING = "Нивелир",
 			CRIT = "Критическое попадание",
 			DODGE = "Додж",
+			TOXIC = "Токсичные",
 		},
 		WIDGET = {
 			CHANCES = "Нажмите, чтобы показать шансы \n на получение определенного модификатора",

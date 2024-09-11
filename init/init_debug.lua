@@ -4,9 +4,11 @@ local output = false
 
 if not MODROOT:find("workshop-") then
     TUNING.MOD_MODIFIER.DEV_MODE = true
+    GLOBAL.CHEATS_ENABLED = true
+    GLOBAL.CHEATS_ENABLE_DPRINT = true
+    GLOBAL.require( 'debugkeys' )
+    GLOBAL.require( 'debugprint' )
 end
-
-
 
 if not TUNING.QUEST_COMPONENT or not TUNING.QUEST_COMPONENT.DEV_MODE then
     function GLOBAL.devprint(...)

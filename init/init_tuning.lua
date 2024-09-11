@@ -41,7 +41,7 @@ MOD_MODIFIER.NO_SAME_MODS = GetModConfigData("NO_SAME_MODS")
 MOD_MODIFIER.RETICULE = GetModConfigData("RETICULE")
 MOD_MODIFIER.ANVIL_WIDGET = GetModConfigData("ANVIL_WIDGET")
 
-local ATTRIBUTES_AMOUNT = 19
+local ATTRIBUTES_AMOUNT = 20
 
 for i = 1,ATTRIBUTES_AMOUNT do
     MOD_MODIFIER["ATTRIBUTE_"..i] = GetModConfigData("ATTRIBUTE_"..i)
@@ -68,6 +68,7 @@ MOD_MODIFIER.ANVILITEMLIST = {
     adamantit_ore = 		{"leveling", 		    17, 3},
     goldnugget = 		    {"crit", 		        18, 10},
     goose_feather = 		{"dodge", 		        19, 6},
+    acorn = 				{"toxic", 		        20, 15},
 }
 
 MOD_MODIFIER.ATTRIBUTES_NAMES = {
@@ -91,6 +92,23 @@ MOD_MODIFIER.ATTRIBUTES_NAMES = {
     [17] = "leveling",
     [18] = "crit",
     [19] = "dodge",
+    [20] = "toxic",
+}
+
+MOD_MODIFIER.EQUIPMENT_MODIFIERS = {
+    hat_armor = 		{2,4,6,7,8,15,17,20},
+    hat_light = 		{2,6,7,8,9,14,17},
+    hat = 				{2,6,7,8,14,15,17,19,20},
+    amulet_light = 		{1,2,6,7,8,9,10,14,15,17},
+    amulet = 			{1,2,6,7,8,9,14,15,17,19},
+    body_armor = 		{1,2,4,6,7,8,15,17,20},
+    body = 				{1,2,6,7,8,14,15,17,19,20},
+    backpack = 			{6,7,8,11,15,16,17},
+    hand_tool = 		{2,3,5,10,12,13,17,18,20},
+    hand_speed = 		{1,2,3,5,10,12,13,17,18,19,20},
+    hand_light =		{2,3,5,9,14,17,18},
+    hand = 				{2,3,5,10,12,13,14,17,19,20},
+    something_else = 	{1,2,6,7,8,14,15,17,19,20},
 }
 
 local attributes_name = MOD_MODIFIER.ATTRIBUTES_NAMES

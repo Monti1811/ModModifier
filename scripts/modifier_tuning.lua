@@ -250,5 +250,18 @@ return {
 			ILLUSORY =  	0.75 * RANGE_MOD,
 			HALLUCINATORY = 1 * RANGE_MOD,
 		},
+
+		TOXIC = {
+
+			HEALING = 		-10 * RANGE_MOD,
+			CURATIVE = 		-5 * RANGE_MOD,
+			UNCHANGING = 	0,
+			BITTER = 		1 * RANGE_MOD,
+			PARALYTIC = 	2 * RANGE_MOD,
+			INTOXICATING = 	4 * RANGE_MOD,
+			DEADLY =  		8 * RANGE_MOD,
+			VIRULENT =  	16 * RANGE_MOD,
+			MEPHITIC = 		32 * RANGE_MOD,
+		},
 	}
 }

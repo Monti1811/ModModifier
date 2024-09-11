@@ -211,6 +211,16 @@ local attributes = {
 		"Elusive",
 	},
 
+	toxic = {
+		"Healing",
+		"Curative",
+		"Unchanging",
+		"Bitter",
+		"Paralytic",
+		"Intoxicating",
+		"Deadly",
+	},
+
 }
 
 local more_modifiers_table = {
@@ -234,6 +244,7 @@ local more_modifiers_table = {
 	leveling = 				{"Dreadbirther","Legendary",},
 	crit = 					{"Scrupulous","Painstaking",},
 	dodge = 				{"Illusory","Hallucinatory",},
+	toxic =  			 	{"Virulent","Mephitic",},
 
 }
 

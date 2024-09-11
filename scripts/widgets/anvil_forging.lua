@@ -24,21 +24,7 @@ local function DEBUG_IMAGE(bool)
     return nil, nil
 end
 
-local equipment_modifiers = {
-    hat_armor = 		{2,4,6,7,8,15,17},
-    hat_light = 		{2,6,7,8,9,14,17},
-    hat = 				{2,6,7,8,14,15,17,19},
-    amulet_light = 		{1,2,6,7,8,9,10,14,15,17},
-    amulet = 			{1,2,6,7,8,9,14,15,17,19},
-    body_armor = 		{1,2,4,6,7,8,15,17},
-    body = 				{1,2,6,7,8,14,15,17,19},
-    backpack = 			{6,7,8,11,15,16,17},
-    hand_tool = 		{2,3,5,10,12,13,17,18},
-    hand_speed = 		{1,2,3,5,10,12,13,17,18,19},
-    hand_light =		{2,3,5,9,14,17,18},
-    hand = 				{2,3,5,10,12,13,14,17,19},
-    something_else = 	{1,2,6,7,8,14,15,17,19},
-}
+local equipment_modifiers = TUNING.MOD_MODIFIER.EQUIPMENT_MODIFIERS
 
 local attributes_name = TUNING.MOD_MODIFIER.ATTRIBUTES_NAMES
 

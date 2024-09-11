@@ -11,6 +11,7 @@ Assets = {
     Asset("ANIM", "anim/adamantit.zip"),
     Asset("ANIM", "anim/chlorophyte_ore.zip"),
     Asset("ANIM", "anim/luminite_ore.zip"),
+    Asset("ANIM", "anim/poison.zip"),
     Asset("ANIM", "anim/schatztruhe.zip"),
     Asset("ANIM", "anim/schatzkarte.zip"),
     Asset("ANIM", "anim/ui_anim_modifier.zip"),

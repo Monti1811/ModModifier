@@ -24,6 +24,7 @@ local Preservation = require("modifier_util/modifier_preservation")
 local Leveling = require("modifier_util/modifier_leveling")
 local Crit = require("modifier_util/modifier_crit")
 local Dodge = require("modifier_util/modifier_dodge")
+local Toxic = require("modifier_util/modifier_toxic")
 
 local attributes_name = deepcopy(TUNING.MOD_MODIFIER.ATTRIBUTES_NAMES)
 local has_more_modifiers = TUNING.MOD_MODIFIER.MORE_MODIFIERS == 1
@@ -266,6 +267,7 @@ local amulets = {
 	linkinpark = true,
 }
 
+--[[
 --attribute numbers that a certain type of equipment can have
 local attributes_equipments = {
 	{"amulet_light","amulet","body_armor","body","hand_speed","something_else",}, 							--speed
@@ -289,36 +291,49 @@ local attributes_equipments = {
 	 "hand_speed","hand_light","hand","something_else"},													--leveling
 	{"hand_tool","hand_speed","hand"},																		--crit
 	{"hat","amulet","body","hand_speed","hand","something_else"},											--dodge
+	{"hand_tool","hand_speed","hand","hat_armor","hat","body_armor","body","something_else"}, 				--toxic
 }
+]]
 
-local equipment_modifiers = {
-	hat_armor = {},hat_light = {},hat = {},amulet_light = {},amulet = {},body_armor = {},body = {},backpack = {},hand_tool = {},
-	hand_speed = {},hand_light = {},hand = {},something_else = {},
-} 
-for num,tab in ipairs(attributes_equipments) do
-	if TUNING.MOD_MODIFIER["ATTRIBUTE_"..num] then
-		for _,equip in ipairs(tab) do
-			table.insert(equipment_modifiers[equip],num)
+local equipment_modifiers = TUNING.MOD_MODIFIER.EQUIPMENT_MODIFIERS
+
+function Mod_Modifier:GetItemType()
+	local equipment
+	if self.inst.components.armor ~= nil then
+		if self.inst:HasTag("hat") then
+			equipment = "hat_armor"
+		elseif self.inst.components.equippable.equipslot == EQUIPSLOTS.BODY then
+			equipment = "body_armor"
 		end
+	elseif self.inst.components.equippable.equipslot == EQUIPSLOTS.HANDS then
+		if self.inst:HasTag("tool") or inherentaction(self.inst) == true or self.inst.components.brush ~= nil or self.inst:HasTag("wateringcan") then
+			equipment = "hand_tool"
+		elseif self.inst.components.equippable.walkspeedmult ~= nil then
+			equipment = "hand_speed"
+		elseif self.inst.prefab == "torch" or self.inst.prefab == "lantern" then
+			equipment = "hand_light"
+		else
+			equipment = "hand"
+		end
+	elseif self.inst.prefab == "minerhat" or self.inst.prefab == "alterguardianhat" then
+		equipment = "hat_light"
+	elseif self.inst.prefab == "yellowamulet" then
+		equipment = "amulet_light"
+	elseif amulets[self.inst.prefab] == true then
+		equipment = "amulet"
+	elseif self.inst:HasTag("backpack") then
+		equipment = "backpack"
+	elseif self.inst.components.equippable.equipslot == EQUIPSLOTS.BODY then
+		equipment = "body"
+	elseif self.inst:HasTag("hat") then
+		equipment = "hat"
+	else
+		equipment = "something_else"
 	end
+	self.equipment_type = equipment
+	self.inst.replica.mod_modifier._realistic_attributes:set(equipment)
+	return equipment
 end
-
---This is what it looks like populated if nothing was excluded
---[[local equipment_modifiers = {
-	hat_armor = 		{2,4,6,7,8,15,17},
-	hat_light = 		{2,6,7,8,9,14,17},
-	hat = 				{2,6,7,8,14,15,17,19},
-	amulet_light = 		{1,2,6,7,8,9,10,14,15,17},
-	amulet = 			{1,2,6,7,8,9,14,15,17,19},
-	body_armor = 		{1,2,4,6,7,8,15,17},
-	body = 				{1,2,6,7,8,14,15,17,19},
-	backpack = 			{6,7,8,11,15,16,17},
-	hand_tool = 		{2,3,5,10,12,13,17,18},
-	hand_speed = 		{1,2,3,5,10,12,13,17,18,19},
-	hand_light =		{2,3,5,9,14,17,18},
-	hand = 				{2,3,5,10,12,13,14,17,19},
-	something_else = 	{1,2,6,7,8,14,15,17,19},
-} ]]
 
 --gives back the attributenumbers that the item can have when using realistic modifiers 
 function Mod_Modifier:GetEquipment()
@@ -329,56 +344,9 @@ function Mod_Modifier:GetEquipment()
 			return attributenumbers
 		end
 	end
-	local attributenumbers
-	local equipment
-	if self.inst.components.armor ~= nil then
-		if self.inst:HasTag("hat") then
-			attributenumbers = equipment_modifiers.hat_armor
-			equipment = "hat_armor"
-		elseif self.inst.components.equippable.equipslot == EQUIPSLOTS.BODY then
-			attributenumbers = equipment_modifiers.body_armor
-			equipment = "body_armor"
-		end
-	elseif self.inst.components.equippable.equipslot == EQUIPSLOTS.HANDS then
-		if self.inst:HasTag("tool") or inherentaction(self.inst) == true or self.inst.components.brush ~= nil or self.inst:HasTag("wateringcan") then
-			attributenumbers = equipment_modifiers.hand_tool
-			equipment = "hand_tool"
-		elseif self.inst.components.equippable.walkspeedmult ~= nil then
-			attributenumbers = equipment_modifiers.hand_speed
-			equipment = "hand_speed"
-		elseif self.inst.prefab == "torch" or self.inst.prefab == "lantern" then
-			attributenumbers = equipment_modifiers.hand_light
-			equipment = "hand_light"
-		else
-			attributenumbers = equipment_modifiers.hand
-			equipment = "hand"
-		end
-	elseif self.inst.prefab == "minerhat" or self.inst.prefab == "alterguardianhat" then
-		attributenumbers = equipment_modifiers.hat_light
-		equipment = "hat_light"
-	elseif self.inst.prefab == "yellowamulet" then
-		attributenumbers = equipment_modifiers.amulet_light
-		equipment = "amulet_light"
-	elseif amulets[self.inst.prefab] == true then
-		attributenumbers = equipment_modifiers.amulet
-		equipment = "amulet"
-	elseif self.inst:HasTag("backpack") then
-		attributenumbers = equipment_modifiers.backpack
-		equipment = "backpack"
-	elseif self.inst.components.equippable.equipslot == EQUIPSLOTS.BODY then
-		attributenumbers = equipment_modifiers.body
-		equipment = "body"
-	elseif self.inst:HasTag("hat") then
-		attributenumbers = equipment_modifiers.hat
-		equipment = "hat"
-	else
-		attributenumbers = equipment_modifiers.something_else
-		equipment = "something_else"
-	end
-	attributenumbers = attributenumbers or equipment_modifiers.something_else
-	equipment = equipment or "something_else"
+	local equipment = self:GetItemType()
+	local attributenumbers = equipment_modifiers[equipment] or equipment_modifiers.something_else
 	--devprint("GetEquipment", self.inst, attributenumbers, equipment)
-	self.inst.replica.mod_modifier._realistic_attributes:set(equipment)
 	return attributenumbers
 end
 
@@ -447,6 +415,7 @@ local ModFunctions = {
 	"ModLeveling",
 	"ModCrit",
 	"ModDodge",
+	"ModToxic",
 }
 
 local function ReturnToBeginning(self,position,reroll_mod)
@@ -706,6 +675,15 @@ function Mod_Modifier:ModDodge(position,modifier)
 		return
 	end
 	Dodge(self,position,modifier)
+	self:EndFn(position)
+end
+
+function Mod_Modifier:ModToxic(position,modifier)
+	if TUNING.MOD_MODIFIER.NO_SAME_MODS and CheckIfAlreadyHasAttribute(self.attributenumbers,20,position) then
+		ReturnToBeginning(self,position)
+		return
+	end
+	Toxic(self,position,modifier)
 	self:EndFn(position)
 end
 
@@ -1284,6 +1262,9 @@ function Mod_Modifier:OnLoad(data)
 		end
 		self.onloaded = nil
 
+		-- Save the realistic attributes the item can have for the client to check
+		self:GetEquipment()
+
 		-- Open backpacks that have a space modifier automatically when the game starts (they are normally closed as the widget is changed after opening)
 		self.inst:DoTaskInTime(0, function()
 			if table.contains(self.attributenumbers, 11) and self.inst.components.equippable and self.inst.components.equippable:IsEquipped() then
@@ -1295,8 +1276,7 @@ function Mod_Modifier:OnLoad(data)
 
 		end)
 		--devprint("doing GetEquipment", self.inst)
-		-- Save the realistic attributes the item can have for the client to check
-		self:GetEquipment()
+
 
 
 		-- Do some actions that need to done after everything is correctly loaded

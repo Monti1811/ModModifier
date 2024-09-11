@@ -616,4 +616,5 @@ Title("Attribute Settings", ""),
     AttributeBool("Leveling",17),
     AttributeBool("Critical Hit",18),
     AttributeBool("Dodge",19),
+    AttributeBool("Toxic",20),
 }
