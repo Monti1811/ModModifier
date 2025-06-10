@@ -61,8 +61,12 @@ local function AddEfficiency(self,position,modifier)
 			--Override the attack state of the owner such that the attackspeed is higher by making animations faster and setting the attackperiod
 			owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
 			if owner ~= nil and owner.components.combat ~= nil and owner.sg and owner:HasTag("player") then
-				owner.components.combat:SetAttackPeriod(owner.components.combat.min_attack_period / modifier)
 				origin_state = owner.sg.sg.states["attack"]
+				if origin_state == nil then
+					dprint("[Mod Modifier] WARNING: No attack state found for",owner.prefab)
+					return
+				end
+				owner.components.combat:SetAttackPeriod(owner.components.combat.min_attack_period / modifier)
 				local new_state = deepcopy(origin_state)
 				local _onenter = new_state.onenter
 				new_state.onenter = function(inst,...)
@@ -82,7 +86,9 @@ local function AddEfficiency(self,position,modifier)
 						inst.anim_speed_changed = nil
 					end
 				end
-				owner.sg.sg.states["attack"] = new_state
+				if new_state ~= nil then
+					owner.sg.sg.states["attack"] = new_state
+				end
 			end
 		end
 		self.inst.mod_modifier_equipfn[position] = GiveAttackSpeed
@@ -169,9 +175,9 @@ local function AddEfficiency(self,position,modifier)
 					end
 					if self.inst.components.finiteuses then
 						self.inst.components.finiteuses.consumption[ACTIONS[v]] = nil
+						self.initial_values.finiteuses.consumption[v] = nil
 					end
 					self.initial_values.tool.actions[v] = nil
-					self.initial_values.finiteuses.consumption[v] = nil
 				end
 			end
 			self.data.actions = nil
