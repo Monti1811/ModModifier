@@ -1,3 +1,7 @@
+Update 6.1:
+
+Added new modifier "Toxic", which poisons your enemies. But if you get a bad modifier, your poison was wrongly mixed so it will heal the enemy! If you get the worst modifier, you will somehow be able to even poison yourself...
+
 Update 6.0:
 
 Now with 3 new modifier: Leveling, Critical Hit and Dodge Chance! Leveling makes your items stronger with each level, but only for those abilities they had at the beginning. Also, a bad modifier will make your items worse ;)
