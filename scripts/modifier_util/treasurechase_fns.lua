@@ -22,7 +22,6 @@ end
 
 local function RemoveLoot(enemy, tab)
     local lootdropper = enemy.components.lootdropper
-    if lootdropper == nil then return end
     for _, prefab in ipairs(tab) do
         table.removearrayvalue(lootdropper.loot, prefab)
     end
@@ -45,6 +44,14 @@ local function RemoveLootTableVal(enemy, tab, only_one)
             end
         end
         return loot
+    end
+end
+
+local function RemoveLootSafe(enemy, tab, only_one)
+    if LootTables[enemy.prefab] ~= nil then
+        RemoveLootTableVal(enemy, tab, only_one)
+    elseif enemy.components.lootdropper and enemy.components.lootdropper.loot then
+        RemoveLoot(enemy, tab)
     end
 end
 
@@ -86,14 +93,14 @@ end
 
 local function deerclops(enemy)
     Scale(enemy, 0.8)
-    RemoveLoot(enemy, {"deerclops_eyeball", "chesspiece_deerclops_sketch"})
+    RemoveLootSafe(enemy, {"deerclops_eyeball", "chesspiece_deerclops_sketch"})
     --enemy.components.combat:SetDefaultDamage(150)
 end
 
 local function bearger(enemy)
     Scale(enemy, 0.7)
     enemy:RemoveTag("hibernation")
-    RemoveLootTableVal(enemy, {"bearger_fur", "chesspiece_bearger_sketch"})
+    RemoveLootSafe(enemy, {"bearger_fur", "chesspiece_bearger_sketch"})
     table.insert(enemy.components.groundpounder.noTags, "enemy_ally")
     enemy.components.health:SetMaxHealth(4000)
     if enemy.components.timer:TimerExists("Yawn") then
@@ -115,7 +122,7 @@ end
 
 local function dragonfly(enemy)
     Scale(enemy, 0.7)
-    RemoveLootTableVal(enemy, {"lavae_egg", "dragon_scales", "orangegem", "yellowgem", "greengem", "dragonflyfurnace_blueprint", "chesspiece_dragonfly_sketch",})
+    RemoveLootSafe(enemy, {"lavae_egg", "dragon_scales", "orangegem", "yellowgem", "greengem", "dragonflyfurnace_blueprint", "chesspiece_dragonfly_sketch",})
     enemy:DoTaskInTime(2,function()
         for _, node in ipairs(enemy.brain.bt.root.children) do
             --Stop dragonfly from leaving fight
@@ -135,7 +142,7 @@ end
 
 local function beequeen(enemy)
     Scale(enemy, 0.8)
-    RemoveLootTableVal(enemy, {"royal_jelly", "hivehat", "bundlewrap_blueprint", "chesspiece_beequeen_sketch",})
+    RemoveLootSafe(enemy, {"royal_jelly", "hivehat", "bundlewrap_blueprint", "chesspiece_beequeen_sketch",})
     enemy:DoTaskInTime(2,function()
         local flee_node
         local pos
@@ -157,7 +164,7 @@ end
 
 local function minotaur(enemy)
     Scale(enemy, 0.7)
-    RemoveLootTableVal(enemy, {"minotaurhorn", "chesspiece_minotaur_sketch",})
+    RemoveLootSafe(enemy, {"minotaurhorn", "chesspiece_minotaur_sketch",})
     local function OnDeath()
         TheWorld:DoTaskInTime(0,function()
             if enemy:IsValid() then
@@ -193,7 +200,7 @@ end
 local function alterguardian_phase3(enemy)
     --TODO: Laser attacks other enemies
     Scale(enemy, 0.8)
-    RemoveLootTableVal(enemy, {"alterguardianhatshard", "chesspiece_guardianphase3_sketch", "moonglass_charged",})
+    RemoveLootSafe(enemy, {"alterguardianhatshard", "chesspiece_guardianphase3_sketch", "moonglass_charged",})
     enemy.event_listeners["phasetransition"] = nil
     enemy.event_listening["phasetransition"] = nil
     enemy.components.health:SetMaxHealth(4000)
@@ -282,7 +289,7 @@ end
 local function hoodedwidow(enemy)
     Scale(enemy, 0.8)
     enemy.components.health:SetMaxHealth(4000)
-    RemoveLoot(enemy, {"widowsgrasp", "widowshead"})
+    RemoveLootSafe(enemy, {"widowsgrasp", "widowshead"})
 end
 
 
