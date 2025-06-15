@@ -392,6 +392,25 @@ local function daywalker2(enemy)
     daywalker(enemy)
 end
 
+local function worm_boss(enemy)
+    Scale(enemy, 0.8)
+    enemy.components.health:SetMaxHealth(4000)
+end
+
+local function alterguardian_phase1_lunarrift(enemy)
+    Scale(enemy, 0.7)
+    enemy:ListenForEvent("minhealth", function()
+        if not POPULATING then
+            enemy:DoTaskInTime(2, function()
+                SpawnPrefab("shadow_puff_large_front").Transform:SetPosition(enemy:GetPosition():Get())
+                enemy:Remove()
+            end)
+        end
+    end)
+    enemy.components.health:SetMaxHealth(4000)
+    enemy.event_listeners["phasetransition"] = nil
+    enemy.event_listening["phasetransition"] = nil
+end
 
 return {
     lightninggoat = lightninggoat,
@@ -420,4 +439,6 @@ return {
     mermguard_lunar = mermguard,
     mermguard_shadow = mermguard,
     daywalker2 = daywalker2,
+    worm_boss = worm_boss,
+    alterguardian_phase1_lunarrift = alterguardian_phase1_lunarrift,
 }

@@ -78,6 +78,7 @@ TUNING.MOD_MODIFIER.TREASURE_LIST = {
         {"telestaff", 0.1, 1},
         {"minerhat", 0.1, 1},
         {"walrus_tusk", 0.1, 1},
+        {"flotationcushion", 0.1, 1},
     },
 
     --medium =
@@ -102,6 +103,7 @@ TUNING.MOD_MODIFIER.TREASURE_LIST = {
         {"ancientfruit_nightvision", 0.1, 3},
         {"ancientfruit_gem", 0.1, 3},
         {"moon_mushroomhat", 0.05, 1},
+        {"rabbitkinghorn", 0.05, 1},
     },
 
     --hard =
@@ -126,8 +128,11 @@ TUNING.MOD_MODIFIER.TREASURE_LIST = {
         {"voidclothhat", 0.1, 2},
         {"armor_voidcloth", 0.1, 2},
         {"voidcloth_scythe", 0.1, 1},
+        {"voidcloth_boomerang", 0.1, 1},
+        {"shadow_battleaxe", 0.05, 1},
         {"voidcloth_umbrella", 0.1, 1},
         {"chestupgrade_stacksize", 0.05, 1},
+        {"gelblob_storage_kit", 0.05, 1},
     },
 }
 
@@ -224,6 +229,8 @@ TUNING.MOD_MODIFIER.TREASURECHASE_OPPONENT_LIST = {
             "mermguard_lunar",
             "mermguard_shadow",
             "crabking_mob_knight",
+            "ruinsnightmare",
+            "shadowthrall_mouth",
         },
 
         opponents = {
@@ -262,6 +269,8 @@ TUNING.MOD_MODIFIER.TREASURECHASE_OPPONENT_LIST = {
             "bearger",
             "dragonfly",
             "beequeen",
+            "worm_boss",
+            "alterguardian_phase1_lunarrift",
             --"alterguardian_phase1", --TODO
             --"alterguardian_phase2", --TODO
             --"alterguardian_phase3", --TODO
@@ -286,6 +295,9 @@ TUNING.MOD_MODIFIER.TREASURECHASE_OPPONENT_LIST = {
             "shadowthrall_hands",
             "fused_shadeling",
             "crabking_mob_knight",
+            "ruinsnightmare",
+            "shadowthrall_mouth",
+            "chest_mimic_revealed",
         },
 
         opponents = {
@@ -448,6 +460,7 @@ TUNING.MOD_MODIFIER.TREASURECHASE_DIFF_ENEMIES = {
 }
 
 --TODO: Fix alterguardian killing everything in their way...
+local UpvalueHacker = require("modifier_util/upvaluehacker")
 --[[
 --Stop laser and spikes from damaging other enemies
 local UpvalueHacker = require("modifier_util/upvaluehacker")
@@ -463,6 +476,7 @@ AddSimPostInit(function()
 	table.insert(DAMAGE_CANT_TAGS_SPIKES, "enemy_ally")
 
 end)
+]]
 
 AddStategraphPostInit("alterguardian_phase1", function(sg)
 	local DAMAGE_CANT_TAGS_ROLL = UpvalueHacker.GetUpvalue(sg.states["roll_stop"].timeline[3].fn, "DoAOEAttack", "TARGET_CANT_TAGS")
@@ -471,4 +485,4 @@ AddStategraphPostInit("alterguardian_phase1", function(sg)
 	table.insert(ROLL_CANT_TAGS, "enemy_ally")
 end)
 
-]]
+
