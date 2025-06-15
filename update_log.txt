@@ -1,4 +1,4 @@
-Update 6.1:
+Update 7.0:
 
 Added new modifier "Toxic", which poisons your enemies. But if you get a bad modifier, your poison was wrongly mixed so it will heal the enemy! If you get the worst modifier, you will somehow be able to even poison yourself...
 
