@@ -386,7 +386,7 @@ local function SetExpectedAttribute(self, att, isRandomMod, slot)
     end
     if TUNING.MOD_MODIFIER.REALISTIC == 0 and not isRandomMod then
         if item and item.replica.mod_modifier then
-            local possible_attributes = equipment_modifiers[item.replica.mod_modifier._realistic_attributes:value()]
+            local possible_attributes = equipment_modifiers[item.replica.mod_modifier.realistic_attributes]
             if possible_attributes then
                 local att_num = attribute_to_num[TUNING.MOD_MODIFIER.ANVILITEMLIST[att][1]]
                 if not table.contains(possible_attributes, att_num) then
@@ -411,7 +411,7 @@ local function SetExpectedAttribute(self, att, isRandomMod, slot)
             --devprint("randommodrealistic")
             local attributes = ""
             if item and item.replica.mod_modifier then
-                local possible_attributes = equipment_modifiers[item.replica.mod_modifier._realistic_attributes:value()]
+                local possible_attributes = equipment_modifiers[item.replica.mod_modifier.realistic_attributes]
                 if possible_attributes then
                     --devdumptable(possible_attributes)
                     local first = true

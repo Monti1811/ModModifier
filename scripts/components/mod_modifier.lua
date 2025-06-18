@@ -212,6 +212,12 @@ local function onchangecount(self,count)
 	self.inst.replica.mod_modifier._count:set(count)
 end
 
+local function onchangeequipmenttype(self,equipment)
+	devprint("onchangeequipmenttype", self, equipment)
+	self.inst.replica.mod_modifier._realistic_attributes:set_local(equipment)
+	self.inst.replica.mod_modifier._realistic_attributes:set(equipment)
+end
+
 local Mod_Modifier = Class(function(self, inst)
 
     self.inst = inst
@@ -252,6 +258,7 @@ end,
 nil,
 {
 	count = onchangecount,
+	--equipment_type = onchangeequipmenttype,
 })
 
 
@@ -297,15 +304,28 @@ local attributes_equipments = {
 
 local equipment_modifiers = TUNING.MOD_MODIFIER.EQUIPMENT_MODIFIERS
 
+function Mod_Modifier:SetClientRealisticAttributes(type)
+	type = type or self.equipment_type
+	local val = TUNING.MOD_MODIFIER.ITEMTYPES[type]
+	devprint("SetClientRealisticAttributes", self.inst, type, val)
+	self.inst.replica.mod_modifier._realistic_attributes:set(val)
+end
+
+local function isBodySlot(eslot)
+	return TUNING.MOD_MODIFIER.BODY_SLOTS[eslot]
+end
+
 function Mod_Modifier:GetItemType()
 	local equipment
+	-- Need to look at replica instead of components if used together with extra equip slots
+	local equipslot = self.inst.replica.equippable:EquipSlot()
 	if self.inst.components.armor ~= nil then
 		if self.inst:HasTag("hat") then
 			equipment = "hat_armor"
-		elseif self.inst.components.equippable.equipslot == EQUIPSLOTS.BODY then
+		else
 			equipment = "body_armor"
 		end
-	elseif self.inst.components.equippable.equipslot == EQUIPSLOTS.HANDS then
+	elseif equipslot == EQUIPSLOTS.HANDS then
 		if self.inst:HasTag("tool") or inherentaction(self.inst) == true or self.inst.components.brush ~= nil or self.inst:HasTag("wateringcan") then
 			equipment = "hand_tool"
 		elseif self.inst.components.equippable.walkspeedmult ~= nil then
@@ -323,7 +343,7 @@ function Mod_Modifier:GetItemType()
 		equipment = "amulet"
 	elseif self.inst:HasTag("backpack") then
 		equipment = "backpack"
-	elseif self.inst.components.equippable.equipslot == EQUIPSLOTS.BODY then
+	elseif isBodySlot(equipslot) then
 		equipment = "body"
 	elseif self.inst:HasTag("hat") then
 		equipment = "hat"
@@ -331,7 +351,11 @@ function Mod_Modifier:GetItemType()
 		equipment = "something_else"
 	end
 	self.equipment_type = equipment
-	self.inst.replica.mod_modifier._realistic_attributes:set(equipment)
+	self.inst:DoTaskInTime(0, function()
+		self:SetClientRealisticAttributes()
+	end)
+
+
 	return equipment
 end
 
@@ -340,7 +364,7 @@ function Mod_Modifier:GetEquipment()
 	if self.custom_realistic_attributes ~= nil then
 		local attributenumbers = equipment_modifiers[self.custom_realistic_attributes]
 		if attributenumbers ~= nil then
-			self.inst.replica.mod_modifier._realistic_attributes:set(self.custom_realistic_attributes)
+			self:SetClientRealisticAttributes(self.custom_realistic_attributes)
 			return attributenumbers
 		end
 	end

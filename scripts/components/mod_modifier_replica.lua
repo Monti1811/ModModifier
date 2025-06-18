@@ -15,6 +15,12 @@ local function OnReticuleDirty(inst)
 	inst.replica.mod_modifier:AddReticule(inst.replica.mod_modifier._reticule:value())
 end
 
+local function OnRealisticAttributesDirty(inst)
+	local val = inst.replica.mod_modifier._realistic_attributes:value() or 1
+	devprint("OnRealisticAttributesDirty", val, TUNING.MOD_MODIFIER.ITEMTYPES_INVERTED[val])
+	inst.replica.mod_modifier.realistic_attributes = TUNING.MOD_MODIFIER.ITEMTYPES_INVERTED[val]
+end
+
 local netvars = {modifiers = true,numbers = false,values_modified = true,attributes = true,}
 
 local Mod_Modifier = Class(function(self, inst)
@@ -38,7 +44,8 @@ local Mod_Modifier = Class(function(self, inst)
 	self._scale:set(1)
 	self._attackspeed = net_float(inst.GUID,"mod_modifier.attackspeed","attackspeed_dirty")
 	self._attackspeed:set(1)
-	self._realistic_attributes = net_string(inst.GUID,"mod_modifier.realistic_attributes")
+	self._realistic_attributes = net_smallbyte(inst.GUID,"mod_modifier.realistic_attributes", "realistic_attributes_dirty")
+	self.realistic_attributes = "something_else"
 
 	--Leveling attribute
 	self.mod_modifier_leveler_curr_exp = net_float(self.inst.GUID, "mod_modifier_leveler.curr_exp")
@@ -49,8 +56,9 @@ local Mod_Modifier = Class(function(self, inst)
 	self.inst:ListenForEvent("scale_dirty", OnScaleDirty)
 	if not TheWorld.ismastersim then
 		self.inst:ListenForEvent("count_dirty", OnCountDirty)
-		self.inst:ListenForEvent("reticule_dirty", OnReticuleDirty) --can only be listened to on the client, if listened to on the 
-	end																--client and server only the server function runs (no idea why!)
+		self.inst:ListenForEvent("reticule_dirty", OnReticuleDirty) --can only be listened to on the client, if listened to on the client and server only the server function runs (no idea why!)
+		self.inst:ListenForEvent("realistic_attributes_dirty", OnRealisticAttributesDirty)
+	end
 	
 end)
 

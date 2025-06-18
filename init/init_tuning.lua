@@ -153,3 +153,26 @@ MOD_MODIFIER.SPELLS = {
     Summon = 8,
     ["Snare+Tentacle"] = 9,
 }
+
+MOD_MODIFIER.ITEMTYPES = {
+    hat_armor = 1,
+    hat_light = 2,
+    hat = 3,
+    amulet_light = 4,
+    amulet = 5,
+    body_armor = 6,
+    body = 7,
+    hand_speed = 8,
+    hand_tool = 9,
+    hand_light = 10,
+    hand = 11,
+    backpack = 12,
+    something_else = 13,
+}
+
+MOD_MODIFIER.ITEMTYPES_INVERTED = table.invert(MOD_MODIFIER.ITEMTYPES)
+
+MOD_MODIFIER.BODY_SLOTS = {
+    [EQUIPSLOTS.BODY] = true,
+}
+
