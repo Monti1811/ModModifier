@@ -583,7 +583,7 @@ function Mod_Modifier:ModEfficiency(position,modifier)
 end
 
 function Mod_Modifier:ModSpace(position,modifier)
-	if self.inst.components.container == nil or CheckIfAlreadyHasAttribute(self.attributenumbers,11,position) 
+	if TUNING.MOD_MODIFIER.BACKPACKS == 2 or self.inst.components.container == nil or CheckIfAlreadyHasAttribute(self.attributenumbers,11,position)
 		or self.inst:HasTag("backpack") == false then
 		ReturnToBeginning(self,position)
 		return

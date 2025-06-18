@@ -3,7 +3,9 @@ local Spells = require("modifier_util/modifier_magic")
 
 local function OnCountDirty(inst)
 	inst.replica.mod_modifier.count = inst.replica.mod_modifier._count:value()
-	inst.replica.mod_modifier:SetBackpackSpace()
+	if TUNING.MOD_MODIFIER.BACKPACKS ~= 2 then
+		inst.replica.mod_modifier:SetBackpackSpace()
+	end
 end
 
 local function OnScaleDirty(inst)

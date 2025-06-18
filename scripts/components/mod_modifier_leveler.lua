@@ -274,7 +274,7 @@ function Mod_Modifier_Leveler:ApplyStatsForLevel(level, onload)
         end
     end
     --Only check backpacks, other types may make problems (see slingshot)
-    if components.container and self.inst:HasTag("backpack") then
+    if components.container and self.inst:HasTag("backpack") and TUNING.MOD_MODIFIER.BACKPACKS ~= 2 then
         self.slots = math.floor(level/2)
         if self.bad_leveler then
             self.slots = self.slots * -1
