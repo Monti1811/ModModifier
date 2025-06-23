@@ -9,6 +9,15 @@ if TUNING.MOD_MODIFIER.RETICULE then
         end
     end
 
+    local mod_AOEs = {
+        [GLOBAL.STRINGS.ACTIONS.CASTAOE["HEAL"]] = true,
+        [GLOBAL.STRINGS.ACTIONS.CASTAOE["HEATCOLD"]] = true,
+        [GLOBAL.STRINGS.ACTIONS.CASTAOE["SNARE+TENTACLE"]] = true,
+    }
+    local function isModAOEAction(action)
+        return mod_AOEs[action:GetActionString()] ~= nil
+    end
+
     AddComponentPostInit("playeractionpicker", function(self)
         local old_DoGetMouseActions = self.DoGetMouseActions
         function self:DoGetMouseActions(position, target, spellbook, ...)
@@ -48,7 +57,7 @@ if TUNING.MOD_MODIFIER.RETICULE then
             local actions = old_GetRightClickActions(self, position, target, spellbook, ...)
             if #actions > 0 and actions[1].action == GLOBAL.ACTIONS.CASTAOE then
                 local isaoetargeting = self.inst.components.playercontroller:IsAOETargeting()
-                if not isaoetargeting then
+                if not isaoetargeting and isModAOEAction(actions[1]) then
                     table.remove(actions, 1)
                 end
             end
