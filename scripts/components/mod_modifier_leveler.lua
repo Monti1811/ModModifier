@@ -193,7 +193,7 @@ local tool_actions = {
 }
 
 function Mod_Modifier_Leveler:ApplyStatsForLevel(level, onload)
-    --devprint("Mod_Modifier_Leveler:ApplyStatsForLevel", self.inst, level, self.applied_stats, self.stat_modifier * level, self.bad_leveler)
+    devprint("Mod_Modifier_Leveler:ApplyStatsForLevel", self.inst, level, self.applied_stats, self.stat_modifier * level, self.bad_leveler)
     if self.applied_stats then
         return
     end
@@ -382,7 +382,7 @@ function Mod_Modifier_Leveler:ApplyStatsForLevel(level, onload)
 end
 
 function Mod_Modifier_Leveler:RemoveStats(old_level)
-    --devprint("Mod_Modifier_Leveler:RemoveStats", self.applied_stats, self.level, self.stat_modifier * self.level, self.bad_leveler)
+    devprint("Mod_Modifier_Leveler:RemoveStats", self.applied_stats, self.level, self.stat_modifier * self.level, self.bad_leveler)
     local level = old_level or self.level - 1
     if not self.applied_stats then
         return
@@ -434,7 +434,7 @@ function Mod_Modifier_Leveler:RemoveStats(old_level)
         if components.armor:IsIndestructible() then
             components.armor:InitCondition(old_armor - initial_values.armor.absorb_percent * modifier)
         else
-            components.armor:InitCondition(old_max - initial_values.armor.total * modifier, old_armor + initial_values.armor.absorb_percent * modifier)
+            components.armor:InitCondition(old_max - initial_values.armor.total * modifier, old_armor - initial_values.armor.absorb_percent * modifier * 0.25)
         end
         if mod_modifier.onloaded and old_current ~= old_max then
             components.armor:SetCondition(old_current)
