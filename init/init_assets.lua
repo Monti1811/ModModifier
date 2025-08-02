@@ -8,7 +8,7 @@ ReloadPreloadAssets()
 Assets = {
 
     Asset("ANIM", "anim/anvil.zip"),
-    Asset("ANIM", "anim/adamantit.zip"),
+    Asset("ANIM", "anim/adamantit_ore.zip"),
     Asset("ANIM", "anim/chlorophyte_ore.zip"),
     Asset("ANIM", "anim/luminite_ore.zip"),
     Asset("ANIM", "anim/poison.zip"),

@@ -168,7 +168,7 @@ local function fn()
 
 	inst.AnimState:SetBank("anvil")
 	inst.AnimState:SetBuild("anvil")
-	inst.AnimState:PlayAnimation("idle")
+	inst.AnimState:PlayAnimation("idle_loop")
 	inst.Transform:SetScale(0.4, 0.4, 0.4)
 	
 	inst:AddTag("structure")
@@ -187,6 +187,9 @@ local function fn()
     		and not (GetGameModeProperty("non_item_equips") and item.components.equippable ~= nil)
     		and (self.itemtestfn == nil or self:itemtestfn(item, slot))
     	return bool
+	end
+	inst.components.container.Has = function(self, item, amount, iscrafting, ...)
+		return false, 0
 	end
 	inst.components.container.skipopensnd = true
 	inst.components.container.skipclosesnd = true

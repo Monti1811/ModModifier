@@ -16,7 +16,7 @@ local function make_ore(name,anim,repairvalue)
 
     inst.AnimState:SetBank(anim or name.."_ore")
     inst.AnimState:SetBuild(anim or name.."_ore")
-    inst.AnimState:PlayAnimation("idle")
+    inst.AnimState:PlayAnimation("idle_loop")
 
     inst.AnimState:SetScale(0.8, 0.8)
 
@@ -57,7 +57,7 @@ local function make_ore(name,anim,repairvalue)
 end
 
 local function adamantit_ore()
-    local inst = make_ore("adamantit","adamantit",1)
+    local inst = make_ore("adamantit",nil,1)
     return inst
 end
 
