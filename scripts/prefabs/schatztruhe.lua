@@ -242,7 +242,7 @@ local function Win(inst)
 	end
 
 	for _, player in ipairs(AllPlayers) do
-		if inst:IsNear(player, 40) then
+		if inst:IsNear(player, 70) then
 			if player.components.talker then
 				player.components.talker:Say(STRINGS.MOD_MODIFIER.TREASURECHASE.WIN)
 			end
@@ -271,9 +271,7 @@ local function CheckWave(inst,num,digger)
 		digger = digger or FindClosestPlayerToInst(inst, 40, true)
 		local isdead = 0
 		for _,v in ipairs(inst["wave"..num]) do
-			if not v:IsValid() or not v.components.health or v.components.health:IsDead() then
-				isdead = isdead + 1
-			elseif v:IsValid() and v.components.combat then
+			if v:IsValid() and v.components.combat and v.components.health and not v.components.health:IsDead() then
 				if digger then
 					v.components.combat:SetTarget(digger)
 				end
@@ -281,6 +279,8 @@ local function CheckWave(inst,num,digger)
 					SpawnPrefab("small_puff").Transform:SetPosition(v.Transform:GetWorldPosition())
 					v.Transform:SetPosition(v.treasurechase_loc:Get())
 				end
+			else
+				isdead = isdead + 1
 			end
 		end
 		--[[for k,v in ipairs(inst["wave"..num]) do

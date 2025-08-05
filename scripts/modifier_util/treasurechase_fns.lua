@@ -99,7 +99,13 @@ end
 
 local function bearger(enemy)
     Scale(enemy, 0.7)
-    enemy:RemoveTag("hibernation")
+    enemy:DoTaskInTime(0, function()
+        enemy:RemoveTag("hibernation")
+    end)
+    if enemy.worldstatewatching and enemy.worldstatewatching.season then
+        enemy:StopWatchingWorldState("season",enemy.worldstatewatching.season[1])
+    end
+    enemy.components.sleeper:SetSleepTest(function() return false end)
     RemoveLootSafe(enemy, {"bearger_fur", "chesspiece_bearger_sketch"})
     table.insert(enemy.components.groundpounder.noTags, "enemy_ally")
     enemy.components.health:SetMaxHealth(4000)
@@ -382,6 +388,18 @@ local function mermguard(enemy)
     end
 end
 
+local function shadowthrall_mouth(enemy)
+    enemy:DoTaskInTime(2,function()
+        for _, node in ipairs(enemy.brain.bt.root.children) do
+            --Remove automatic stealthing
+            if node.name == "Sequence" and node.children[1].name == "combatstealth" then
+                node.children[1].fn = function() return false end
+            end
+        end
+        enemy.sg:GoToState("idle")
+    end)
+end
+
 local function daywalker2(enemy)
     enemy.OnItemUsed = function() return true  end
     enemy:DoTaskInTime(0, function()
@@ -438,6 +456,7 @@ return {
     monkey = monkey,
     mermguard_lunar = mermguard,
     mermguard_shadow = mermguard,
+    shadowthrall_mouth = shadowthrall_mouth,
     daywalker2 = daywalker2,
     worm_boss = worm_boss,
     alterguardian_phase1_lunarrift = alterguardian_phase1_lunarrift,
