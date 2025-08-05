@@ -460,11 +460,17 @@ function Mod_Modifier:ChooseEquipment(position)
 	if self.inst:IsValid() == false or self.inst.components.inventoryitem == nil or self.inst.components.equippable == nil then 
 		return 
 	end
-	self.modifiers[position] = attributes[self.attributes[position]][self.numbers[position]]
-	if self.attributes[position] == nil or self.modifiers[position] == nil then 
-		print("[Modifier] Attribute or Modifier is nil",self.attributes[position],self.modifiers[position])
+
+	if self.attributes[position] == nil or self.numbers[position] == nil or attributes[self.attributes[position]] == nil then
+		print("[Modifier] Attribute or number or attributes table is nil",self.attributes[position],self.numbers[position], self.attributes[position] and attributes[self.attributes[position]])
 		ReturnToBeginning(self,position,true)
 		return 
+	end
+	self.modifiers[position] = attributes[self.attributes[position]][self.numbers[position]]
+	if self.modifiers[position] == nil then
+		print("[Modifier] Modifier is nil",self.attributes[position],self.numbers[position])
+		ReturnToBeginning(self,position,true)
+		return
 	end
 	self.hasmods[position] = true
 	self.inst:AddTag("mod_modified")
@@ -786,7 +792,6 @@ function Mod_Modifier:EndFn(position)
 			self.stays_after_being_consumed = true
 			OnEmpty(self.inst,"armor")
 		elseif self.inst.components.armor.keeponfinished then
-			print("inserting post_fn armor", debugstack())
 			table.insert(self.post_fns, function() OnEmpty(self.inst,"armor") end)
 		end
 	end
