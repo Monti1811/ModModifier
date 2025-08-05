@@ -74,12 +74,14 @@ end
 
 local function post_init(inst)
     inst:ListenForEvent("itemlose", function()
-        if inst.components.container:IsEmpty() then
-            local fx = SpawnPrefab("collapse_small")
-            fx.Transform:SetPosition(inst.Transform:GetWorldPosition())
-            fx:SetMaterial("wood")
-            inst:Remove()
-        end
+        inst:DoTaskInTime(1, function()
+            if inst.components.container:IsEmpty() then
+                local fx = SpawnPrefab("collapse_small")
+                fx.Transform:SetPosition(inst.Transform:GetWorldPosition())
+                fx:SetMaterial("wood")
+                inst:Remove()
+            end
+        end)
     end)
 
 end
