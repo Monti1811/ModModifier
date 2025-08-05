@@ -425,12 +425,12 @@ end
 
 --------------------------------------------------------------------------------------
 local function SummonDuelist(inst,target,pos)
-    print("SummonDuelist",inst,target,pos)
+    --devprint("SummonDuelist",inst,target,pos)
     if pos == nil then
         return
     end
     local caster = inst.components.inventoryitem.owner
-    print("caster",caster)
+    --devprint("caster",caster)
     if caster ~= nil then
         local has_duelist = caster.components.petleash:HasPetWithTag("modifier_duelist")
         if not has_duelist then

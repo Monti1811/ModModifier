@@ -125,6 +125,9 @@ local function AddToxic(self,position,modifier)
     end
 
     local function GiveToxic(inst,owner)
+        if mod_number == 3 then
+            return
+        end
         owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
         local event = GetEvent()
         inst:ListenForEvent(event, Poison, owner)
@@ -133,6 +136,9 @@ local function AddToxic(self,position,modifier)
         end
     end
     local function TakeToxic(inst,owner)
+        if mod_number == 3 then
+            return
+        end
         owner = owner or inst.components.inventoryitem:GetGrandOwner() or nil
         local event = GetEvent()
         inst:RemoveEventCallback(event, Poison, owner)
