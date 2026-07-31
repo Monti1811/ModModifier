@@ -11,18 +11,22 @@ PrefabFiles = {
 
 ----------------------------------Modifiable Check Function-----------------------------------------------
 
-function IsModifiable(inst)
-	--need to check for component and replica as it's used on the client and on the server
-	if (inst.components.equippable ~= nil or inst.replica.equippable ~= nil)
-			and (inst.components.inventoryitem ~= nil or inst.replica.inventoryitem ~= nil)
-			and not inst:HasTag("heavy") and not inst:HasTag("slurper") then
-		if TUNING.MOD_MODIFIER.BACKPACKS ~= 0 then
-			return true
-		elseif not inst:HasTag("backpack") then
-			return true
-		end
+function IsModifiable(inst, is_server)
+	local obj = is_server and inst.components or inst.replica
+
+	if obj.equippable == nil
+			or obj.inventoryitem == nil
+			or inst:HasTag("heavy")
+			or inst:HasTag("slurper") then
+		return false
 	end
-	return false
+
+	if TUNING.MOD_MODIFIER.BACKPACKS == 0
+			and inst:HasTag("backpack") then
+		return false
+	end
+
+	return true
 end
 
 ----------------------------------------------------------------------------------------------------------
