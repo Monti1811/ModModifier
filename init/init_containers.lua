@@ -51,7 +51,7 @@ end
 local function PlaceBackPackInAnvil(player, anvil)
     local backpack = GLOBAL.GetClosestInstWithTag("backpack",anvil,3)
     --devprint("PlaceBackPackInAnvil",player, anvil, backpack)
-    if backpack and backpack.components.equippable.isequipped == false then
+    if backpack and backpack.components.equippable and backpack.components.equippable.isequipped == false then
         if backpack.components.container:IsEmpty() then
             anvil.components.container:GiveItem(backpack)
         else
