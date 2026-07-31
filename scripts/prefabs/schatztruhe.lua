@@ -181,6 +181,10 @@ local function SpawnEnemies(inst,quantity,tab,wave)
 	for _ = 1,quantity do
 		local enemy_prefab = tab[math.random(1,#tab)]
 		local enemy = SpawnPrefab(enemy_prefab)
+		if enemy == nil then
+			devprint("SpawnEnemies: failed to spawn", enemy_prefab)
+			return
+		end
 		if treasurechase_fns[enemy_prefab] ~= nil then
 			treasurechase_fns[enemy_prefab](enemy)
 		end
