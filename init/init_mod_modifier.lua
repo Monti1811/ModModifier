@@ -38,7 +38,7 @@ local function AddModifier(inst)
         return inst
     end
 
-    if IsModifiable(inst) ~= true then
+    if IsModifiable(inst, true) ~= true then
         return
     end
 

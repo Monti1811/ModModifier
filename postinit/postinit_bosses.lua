@@ -38,7 +38,7 @@ local function GetBossItem()
     local prefab = TUNING.MOD_MODIFIER.ITEMBOSSES[math.random(1,#TUNING.MOD_MODIFIER.ITEMBOSSES)]
     if prefab then
         local boss_item = GLOBAL.SpawnPrefab(prefab)
-        if boss_item ~= nil and IsModifiable(boss_item) == true then
+        if boss_item ~= nil and IsModifiable(boss_item, true) == true then
             return boss_item
         end
         return GetBossItem()
