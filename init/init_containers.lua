@@ -30,7 +30,7 @@ local anvil =
 }
 
 function anvil.itemtestfn(container, item, slot)
-    return IsModifiable(item, GLOBAL.TheWord.ismastersim)
+    return IsModifiable(item, GLOBAL.TheWorld.ismastersim)
 end
 
 
