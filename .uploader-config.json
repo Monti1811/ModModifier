@@ -16,7 +16,7 @@
         "modicon.png",
 		"todo.txt",
 		"release/",
-        "images/**/*.png"
+        "*.png"
     ],
     "git_exclude": false,
     "change_note": "",
