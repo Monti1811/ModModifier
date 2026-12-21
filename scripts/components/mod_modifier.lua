@@ -305,6 +305,9 @@ local attributes_equipments = {
 local equipment_modifiers = TUNING.MOD_MODIFIER.EQUIPMENT_MODIFIERS
 
 function Mod_Modifier:SetClientRealisticAttributes(type)
+	if not self.inst:IsValid() or self.inst.replica.mod_modifier == nil then
+		return
+	end
 	type = type or self.equipment_type
 	local val = TUNING.MOD_MODIFIER.ITEMTYPES[type]
 	devprint("SetClientRealisticAttributes", self.inst, type, val)
