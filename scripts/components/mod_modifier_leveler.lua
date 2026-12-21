@@ -221,9 +221,9 @@ function Mod_Modifier_Leveler:ApplyStatsForLevel(level, onload)
         local old_current = components.fueled.currentfuel
         local old_max = components.fueled.maxfuel
         local old_percent = components.fueled:GetPercent()
-        components.fueled:InitializeFuelLevel(old_max + initial_values.fueled.total * modifier)
+        components.fueled:InitializeFuelLevel(math.max(1, old_max + initial_values.fueled.total * modifier))
         if mod_modifier.onloaded and old_current ~= old_max then
-            components.fueled.currentfuel = old_current
+            components.fueled.currentfuel = math.max(1, math.min(old_current, components.fueled.maxfuel))
         elseif mod_modifier.reforged then
             components.fueled:SetPercent(old_percent)
         end
@@ -411,9 +411,9 @@ function Mod_Modifier_Leveler:RemoveStats(old_level)
         local old_current = components.fueled.currentfuel
         local old_max = components.fueled.maxfuel
         local old_percent = components.fueled:GetPercent()
-        components.fueled:InitializeFuelLevel(old_max - initial_values.fueled.total * modifier)
+        components.fueled:InitializeFuelLevel(math.max(1, old_max - initial_values.fueled.total * modifier))
         if mod_modifier.onloaded and old_current ~= old_max then
-            components.fueled.currentfuel = old_current
+            components.fueled.currentfuel = math.max(1, math.min(old_current, components.fueled.maxfuel))
         elseif mod_modifier.reforged then
             components.fueled:SetPercent(old_percent)
         end

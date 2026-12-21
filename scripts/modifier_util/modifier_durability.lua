@@ -1,3 +1,9 @@
+local MIN_FUEL = 1
+
+local function clamp_fuel(value)
+	return math.max(MIN_FUEL, value or MIN_FUEL)
+end
+
 local function ChangeDurability(self,modifier,remove)
 	if self.inst.components.finiteuses then
 		local old_percent = self.inst.components.finiteuses:GetPercent()
@@ -18,18 +24,19 @@ local function ChangeDurability(self,modifier,remove)
 		local old_max = self.inst.components.fueled.maxfuel
 		local old_percent = self.inst.components.fueled:GetPercent()
 		--devprint("ChangeDurability fueled",self.inst,modifier,self.initial_values.fueled.total,self.initial_values.fueled.total*(modifier-1),old_max + self.initial_values.fueled.total * (modifier-1),old_percent)
+		local new_max = old_max + self.initial_values.fueled.total * (modifier-1)
 		if remove then
-			self.inst.components.fueled:InitializeFuelLevel(old_max + self.initial_values.fueled.total * modifier)
+			self.inst.components.fueled:InitializeFuelLevel(clamp_fuel(old_max + self.initial_values.fueled.total * modifier))
 		else
 			if modifier < 3 then
-				self.inst.components.fueled.maxfuel = old_max + self.initial_values.fueled.total * (modifier-1)
+				self.inst.components.fueled.maxfuel = clamp_fuel(new_max)
 			end
-			self.inst.components.fueled:InitializeFuelLevel(old_max + self.initial_values.fueled.total * (modifier-1))
+			self.inst.components.fueled:InitializeFuelLevel(clamp_fuel(new_max))
 		end
 		--devprint(old_current,old_max, old_max + self.initial_values.fueled.total * (modifier-1), self.inst.components.fueled.maxfuel)
 		if self.onloaded and old_current ~= old_max then
 			--devprint("not onloaded or 100%",not self.onloaded,old_percent == 1)
-			self.inst.components.fueled.currentfuel = old_current
+			self.inst.components.fueled.currentfuel = clamp_fuel(math.min(old_current, self.inst.components.fueled.maxfuel))
 		elseif self.reforged then
 			self.inst.components.fueled:SetPercent(old_percent)
 		end
